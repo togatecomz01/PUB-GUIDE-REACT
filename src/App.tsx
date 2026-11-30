@@ -1,7 +1,16 @@
+import { lazy, Suspense } from 'react';
 import GuideHome from './guide/GuideHome.tsx';
-import RequestPage from './guide/examples/request/RequestPage.tsx';
+
+const RequestPage = lazy(() => import('./guide/examples/request/RequestPage.tsx'));
 
 export default function App() {
   const example = new URLSearchParams(window.location.search).get('example');
-  return example === 'request' ? <RequestPage /> : <GuideHome />;
+  if (example === 'request') {
+    return (
+      <Suspense fallback={<p role="status">화면 예제를 불러오는 중…</p>}>
+        <RequestPage />
+      </Suspense>
+    );
+  }
+  return <GuideHome />;
 }

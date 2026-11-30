@@ -1,10 +1,11 @@
-import { useState } from 'react';
-import Tab from '../../../components/tabs/Tab/Tab.tsx';
-import TabClip from '../../../components/tabs/TabClip/TabClip.tsx';
+import { lazy, useState } from 'react';
 import { CodeBlock, PageTitle, PropTable, SourceFiles } from '../../ui/GuideUi.tsx';
 import TabsUsageGuide from './TabsUsageGuide.tsx';
 import ui from '../../ui/GuideUi.module.scss';
 import styles from '../../ui/ControlGuide.module.scss';
+
+const Tab = lazy(() => import('../../../components/tabs/Tab/Tab.tsx'));
+const TabClip = lazy(() => import('../../../components/tabs/TabClip/TabClip.tsx'));
 
 export default function TabsGuide({ clip = false }: { clip?: boolean }) {
   const [count, setCount] = useState(clip ? 6 : 2);

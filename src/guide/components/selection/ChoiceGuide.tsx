@@ -1,11 +1,12 @@
-import { useId, useState } from 'react';
-import Checkbox from '../../../components/selection/Checkbox/Checkbox.tsx';
-import Radio from '../../../components/selection/Radio/Radio.tsx';
-import Switch from '../../../components/selection/Switch/Switch.tsx';
+import { lazy, useId, useState } from 'react';
 import { CodeBlock, PageTitle, PreviewStage, PropTable, SourceFiles } from '../../ui/GuideUi.tsx';
 import ChoiceUsageGuide from './ChoiceUsageGuide.tsx';
 import ui from '../../ui/GuideUi.module.scss';
 import styles from '../../ui/ControlGuide.module.scss';
+
+const Checkbox = lazy(() => import('../../../components/selection/Checkbox/Checkbox.tsx'));
+const Radio = lazy(() => import('../../../components/selection/Radio/Radio.tsx'));
+const Switch = lazy(() => import('../../../components/selection/Switch/Switch.tsx'));
 
 type ChoiceKind = 'checkbox' | 'radio' | 'switch';
 const definitions = {

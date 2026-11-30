@@ -5,18 +5,9 @@ import BottomSheetSource from '../../../components/BottomSheet/BottomSheet.tsx?r
 import SheetOptionsSource from '../../../components/BottomSheet/SheetOptions/SheetOptions.tsx?raw';
 import HeaderSource from '../../../components/Header/Header.tsx?raw';
 import TextButtonSource from '../../../components/buttons/TextButton/TextButton.tsx?raw';
-import { FieldStructureGuide } from '../fields/FieldUsageGuide.tsx';
 import { figmaLink } from '../../colors/foundations.ts';
-import bankLogo from '../../assets/bank-example.png';
-import { Fragment, useState } from 'react';
+import { lazy } from 'react';
 import type { ComponentType } from 'react';
-import Icon, { iconNames } from '../../../components/Icon/Icon.tsx';
-import Badge from '../../../components/Badge/Badge.tsx';
-import TextButton from '../../../components/buttons/TextButton/TextButton.tsx';
-import FormButton from '../../../components/buttons/FormButton/FormButton.tsx';
-import Header from '../../../components/Header/Header.tsx';
-import { SheetCard, SheetOptions } from '../../../components/BottomSheet/BottomSheet.tsx';
-import Toast from '../../../components/Toast/Toast.tsx';
 import {
   CodeReadingGuide,
   PageTitle,
@@ -29,16 +20,39 @@ import type { ExpansionId } from './expansionData.ts';
 import ui from '../../ui/GuideUi.module.scss';
 import styles from './ExpansionGuide.module.scss';
 import preview from '../PreviewStates.module.scss';
-import sheetExample from './examples/BottomSheetExample.module.scss';
-const exampleCode = import.meta.glob<string | undefined>('./examples/*Example.tsx', {
+
+const IconGallery = lazy(() => import('./IconGallery.tsx'));
+const Badge = lazy(() => import('../../../components/Badge/Badge.tsx'));
+const TextButton = lazy(() => import('../../../components/buttons/TextButton/TextButton.tsx'));
+const FormButton = lazy(() => import('../../../components/buttons/FormButton/FormButton.tsx'));
+const Header = lazy(() => import('../../../components/Header/Header.tsx'));
+const SheetGallery = lazy(() => import('./SheetGallery.tsx'));
+const Toast = lazy(() => import('../../../components/Toast/Toast.tsx'));
+const FieldStructureGuide = lazy(() =>
+  import('../fields/FieldUsageGuide.tsx').then(({ FieldStructureGuide }) => ({
+    default: FieldStructureGuide,
+  })),
+);
+
+const exampleSources = import.meta.glob<string>('./examples/*Example.tsx', {
   query: '?raw',
   import: 'default',
-  eager: true,
 });
-const examples = import.meta.glob<ComponentType | undefined>('./examples/*Example.tsx', {
-  import: 'default',
-  eager: true,
-});
+const examples = import.meta.glob<{ default: ComponentType }>('./examples/*Example.tsx');
+
+const guidePages = Object.fromEntries(
+  expansionPages.map((page) => [
+    page.id,
+    lazy(async () => {
+      const key = './examples/' + page.example + 'Example.tsx';
+      const [example, source] = await Promise.all([examples[key]?.(), exampleSources[key]?.()]);
+      return {
+        default: () => <ExpansionPage page={page} Example={example?.default} source={source} />,
+      };
+    }),
+  ]),
+);
+
 const componentGroups: Partial<Record<ExpansionId, string>> = {
   formbutton: 'buttons/',
   textbutton: 'buttons/',
@@ -79,17 +93,7 @@ const readingGuides: Partial<Record<ExpansionId, { name: string; code: string; n
 };
 const tones = ['brand', 'error', 'success', 'warning', 'gray'] as const;
 function Gallery({ id }: { id: ExpansionId }) {
-  if (id === 'icon')
-    return (
-      <div className={styles.icons}>
-        {iconNames.map((name) => (
-          <div key={name}>
-            <Icon name={name} />
-            <code>{name}</code>
-          </div>
-        ))}
-      </div>
-    );
+  if (id === 'icon') return <IconGallery />;
   if (id === 'badge')
     return (
       <div className={styles.grid}>
@@ -201,60 +205,23 @@ function Gallery({ id }: { id: ExpansionId }) {
     );
   return null;
 }
-function SheetGallery() {
-  const [value, setValue] = useState('a');
-  const [bank, setBank] = useState<string>();
-  const bankGroups = [9, 6].map((count, section) =>
-    Array.from({ length: count }, (_, index) => ({
-      value: section + '-' + index,
-      label: '은행명',
-      image: bankLogo,
-    })),
-  );
-  const items = ['a', 'b', 'c'].map((value, index) => ({
-    value,
-    label: '은행명',
-    description: '계좌번호',
-    image: bankLogo,
-    disabled: index > 0,
-  }));
-  return (
-    <div className={styles.sheetGrid}>
-      <SheetCard title="타이틀 내용" actions={{ primary: { label: '버튼명' } }}>
-        <p>본문 내용이 들어갑니다.</p>
-      </SheetCard>
-      <SheetCard
-        title="타이틀 내용"
-        actions={{
-          primary: { label: '버튼명' },
-          secondary: { label: '버튼명' },
-        }}
-      >
-        <SheetOptions aria-label="계좌 예시" items={items} value={value} onValueChange={setValue} />
-      </SheetCard>
-      <SheetCard title="타이틀 내용">
-        {bankGroups.map((items, index) => (
-          <Fragment key={items.length}>
-            {index > 0 && <h3 className={sheetExample.bankHeading}>타이틀 내용</h3>}
-            <SheetOptions
-              kind="bank"
-              aria-label={'은행 예시 ' + (index + 1)}
-              items={items}
-              value={bank}
-              onValueChange={setBank}
-            />
-          </Fragment>
-        ))}
-      </SheetCard>
-    </div>
-  );
-}
 export default function ExpansionGuide({ id }: { id: ExpansionId }) {
-  const page = expansionPages.find((page) => page.id === id)!;
+  const GuidePage = guidePages[id];
+  return <GuidePage />;
+}
+
+function ExpansionPage({
+  page,
+  Example,
+  source,
+}: {
+  page: (typeof expansionPages)[number];
+  Example?: ComponentType;
+  source?: string;
+}) {
+  const { id } = page;
   const fileName = page.example + 'Example.tsx';
-  const key = './examples/' + fileName;
-  const Example = examples[key];
-  const code = exampleCode[key]
+  const code = source
     ?.replaceAll('../../../../components/', '../components/')
     .replace('../../../assets/bank-example.png', './bank-example.png')
     .trim();

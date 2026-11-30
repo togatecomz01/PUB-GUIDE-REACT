@@ -1,13 +1,14 @@
-import { useState } from 'react';
-import TextField from '../../../components/fields/TextField/TextField.tsx';
+import { lazy, useState } from 'react';
 import type { InputKind } from '../../../components/fields/TextField/TextField.tsx';
-import SearchField from '../../../components/fields/SearchField/SearchField.tsx';
 import type { FieldState } from '../../../components/fields/FieldFrame/FieldFrame.tsx';
 import { CodeBlock, PageTitle, PreviewStage, PropTable, SourceFiles } from '../../ui/GuideUi.tsx';
 import FieldUsageGuide from './FieldUsageGuide.tsx';
 import ui from '../../ui/GuideUi.module.scss';
 import styles from '../../ui/ControlGuide.module.scss';
 import preview from '../PreviewStates.module.scss';
+
+const TextField = lazy(() => import('../../../components/fields/TextField/TextField.tsx'));
+const SearchField = lazy(() => import('../../../components/fields/SearchField/SearchField.tsx'));
 
 const kinds: InputKind[] = ['basic', 'price', 'email', 'rrn', 'phone', 'code'];
 const exampleValues: Record<InputKind, string> = {

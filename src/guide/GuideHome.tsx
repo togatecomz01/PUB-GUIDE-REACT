@@ -1,18 +1,23 @@
-import { useEffect, useState } from 'react';
-import ComponentCatalog from './catalog/ComponentCatalog.tsx';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { componentItems } from './catalog/catalogData.ts';
-import CompositionGuide from './examples/CompositionGuide.tsx';
-import ExpansionGuide from './components/extra/ExpansionGuide.tsx';
 import { expansionPages } from './components/extra/expansionData.ts';
-import { ButtonGuide } from './components/button/ButtonGuide.tsx';
-import { ModalGuide } from './components/modal/ModalGuide.tsx';
-import ChoiceGuide from './components/selection/ChoiceGuide.tsx';
-import TabsGuide from './components/tabs/TabsGuide.tsx';
-import FieldGuide from './components/fields/FieldGuide.tsx';
-import ColorGuide from './colors/ColorGuide.tsx';
-import TransferGuide from './setup/TransferGuide.tsx';
 import { figmaLink } from './colors/foundations.ts';
 import styles from './GuideHome.module.scss';
+
+const ComponentCatalog = lazy(() => import('./catalog/ComponentCatalog.tsx'));
+const CompositionGuide = lazy(() => import('./examples/CompositionGuide.tsx'));
+const ExpansionGuide = lazy(() => import('./components/extra/ExpansionGuide.tsx'));
+const ButtonGuide = lazy(() =>
+  import('./components/button/ButtonGuide.tsx').then((module) => ({ default: module.ButtonGuide })),
+);
+const ModalGuide = lazy(() =>
+  import('./components/modal/ModalGuide.tsx').then((module) => ({ default: module.ModalGuide })),
+);
+const ChoiceGuide = lazy(() => import('./components/selection/ChoiceGuide.tsx'));
+const TabsGuide = lazy(() => import('./components/tabs/TabsGuide.tsx'));
+const FieldGuide = lazy(() => import('./components/fields/FieldGuide.tsx'));
+const ColorGuide = lazy(() => import('./colors/ColorGuide.tsx'));
+const TransferGuide = lazy(() => import('./setup/TransferGuide.tsx'));
 
 const navigation = [
   { id: 'components', title: '컴포넌트' },
@@ -105,21 +110,23 @@ export default function GuideHome() {
               ← 컴포넌트 목록
             </a>
           )}
-          {page === 'components' && <ComponentCatalog />}
-          {page === 'composition' && <CompositionGuide />}
-          {page === 'styles' && <TransferGuide />}
-          {page === 'color-base' && <ColorGuide />}
-          {page === 'color-semantic' && <ColorGuide semantic />}
-          {page === 'button' && <ButtonGuide />}
-          {page === 'modal' && <ModalGuide />}
-          {page === 'checkbox' && <ChoiceGuide kind="checkbox" />}
-          {page === 'radio' && <ChoiceGuide kind="radio" />}
-          {page === 'switch' && <ChoiceGuide kind="switch" />}
-          {page === 'tab' && <TabsGuide />}
-          {page === 'tabclip' && <TabsGuide clip />}
-          {page === 'textfield' && <FieldGuide />}
-          {page === 'searchfield' && <FieldGuide search />}
-          {expanded && <ExpansionGuide id={expanded.id} />}
+          <Suspense fallback={<p role="status">가이드를 불러오는 중…</p>}>
+            {page === 'components' && <ComponentCatalog />}
+            {page === 'composition' && <CompositionGuide />}
+            {page === 'styles' && <TransferGuide />}
+            {page === 'color-base' && <ColorGuide />}
+            {page === 'color-semantic' && <ColorGuide semantic />}
+            {page === 'button' && <ButtonGuide />}
+            {page === 'modal' && <ModalGuide />}
+            {page === 'checkbox' && <ChoiceGuide kind="checkbox" />}
+            {page === 'radio' && <ChoiceGuide kind="radio" />}
+            {page === 'switch' && <ChoiceGuide kind="switch" />}
+            {page === 'tab' && <TabsGuide />}
+            {page === 'tabclip' && <TabsGuide clip />}
+            {page === 'textfield' && <FieldGuide />}
+            {page === 'searchfield' && <FieldGuide search />}
+            {expanded && <ExpansionGuide id={expanded.id} />}
+          </Suspense>
         </main>
       </div>
     </div>
