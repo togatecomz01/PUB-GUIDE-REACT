@@ -1,8 +1,12 @@
+@use '../../../assets/styles/tokens/primitives' as *;
+@use '../../../assets/styles/tokens/semantic-colors' as *;
+
 .root {
   width: 100%;
   min-width: 0;
   font-family: 'Pretendard', sans-serif;
 }
+
 .list {
   display: flex;
   align-items: center;
@@ -10,53 +14,62 @@
   min-height: 64px;
   padding: 16px 24px;
   overflow-x: auto;
-  background: var(--bg-surface);
+  background: $bg-surface;
   scrollbar-width: none;
   overscroll-behavior-x: contain;
   cursor: default;
+
+  &[data-scrollable='true'] {
+    cursor: grab;
+    user-select: none;
+
+    .item:not(:disabled) {
+      cursor: inherit;
+    }
+  }
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  &[data-dragging='true'] {
+    cursor: grabbing;
+  }
 }
-.list[data-scrollable='true'] {
-  cursor: grab;
-  user-select: none;
-}
-.list[data-scrollable='true'] .item:not(:disabled) {
-  cursor: inherit;
-}
-.list::-webkit-scrollbar {
-  display: none;
-}
-.list[data-dragging='true'] {
-  cursor: grabbing;
-}
+
 .item {
   flex: 0 0 auto;
   height: 32px;
   padding: 4px 16px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 999px;
-  background: var(--fill-secondary);
-  color: var(--text-secondary);
+  border: 1px solid $border-subtle;
+  border-radius: $radius-full;
+  background: $fill-secondary;
+  color: $text-secondary;
   font:
-    400 14px/22px 'Pretendard',
+    $font-weight-400 #{$font-size-14}/ 22px 'Pretendard',
     sans-serif;
   letter-spacing: -0.2px;
   white-space: nowrap;
   cursor: pointer;
+
+  &[aria-selected='true'] {
+    border: 0;
+    background: $bg-inverse;
+    color: $text-inverse;
+    font-weight: $font-weight-500;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $border-focus;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    color: $text-disabled;
+    cursor: not-allowed;
+  }
 }
-.item[aria-selected='true'] {
-  border: 0;
-  background: var(--bg-inverse);
-  color: var(--text-inverse);
-  font-weight: 500;
-}
-.item:focus-visible {
-  outline: 2px solid var(--border-focus);
-  outline-offset: 2px;
-}
-.item:disabled {
-  color: var(--text-disabled);
-  cursor: not-allowed;
-}
+
 .panel {
   outline-offset: 2px;
 }

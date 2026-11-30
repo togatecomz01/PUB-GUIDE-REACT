@@ -56,11 +56,11 @@ export default function SegmentedControl({
   return (
     <div ref={root} className={cx(styles.frame, className)} onScrollCapture={measure}>
       <TabList {...props} styles={styles} fixedItems={isFluid} />
-      {isLeftFadeVisible && <span className={styles.fadeLeft} aria-hidden="true" />}
-      {isRightFadeVisible && <span className={styles.fadeRight} aria-hidden="true" />}
+      {isLeftFadeVisible && <span className={styles['fade-left']} aria-hidden="true" />}
+      {isRightFadeVisible && <span className={styles['fade-right']} aria-hidden="true" />}
       {isScrollButtonVisible && (
         <button
-          className={styles.scrollBack}
+          className={styles['scroll-back']}
           type="button"
           aria-label="앞쪽 메뉴 보기"
           onClick={scrollBack}
