@@ -24,20 +24,15 @@ export default function ActionButtons({
 }: ActionButtonsProps) {
   /* 주요·보조 구분에 맞는 버튼 종류 적용 */
   function render(action: Action, weak = false) {
-    const { label, className: buttonClass, ...props } = action;
+    const { label, ...props } = action;
     return (
-      <Button
-        {...props}
-        size={size}
-        variant={weak ? weakVariant : 'primary'}
-        className={cx(styles.button, buttonClass)}
-      >
+      <Button {...props} size={size} variant={weak ? weakVariant : 'primary'}>
         {label}
       </Button>
     );
   }
   return (
-    <div className={cx(styles.actions, layout === 'vertical' && styles.vertical, className)}>
+    <div className={cx(styles['action-group'], className)} data-layout={layout}>
       {layout === 'vertical' ? (
         <>
           {render(primary)}
