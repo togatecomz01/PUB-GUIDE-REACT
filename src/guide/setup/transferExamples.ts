@@ -20,15 +20,15 @@ export const allComponentsTree = `src/
 │  │  └─ FieldFrame/          레이블·안내문구 공통
 │  ├─ selection/
 │  │  ├─ Checkbox/·Radio/·Switch/
-│  │  └─ SelectionImages/     상태별 SVG 출력
+│  │  └─ SelectionImages/     상태별 SVG 목록·출력
 │  ├─ tabs/
 │  │  ├─ Tab/·TabClip/·SegmentedControl/
-│  │  └─ TabList/             탭 선택·키보드 이동
+│  │  └─ TabList/             탭 선택·키보드 이동·가로 드래그
 │  ├─ BottomSheet/SheetOptions/ 은행·계좌 선택 목록
 │  ├─ BottomCTA/·Badge/·…
 │  └─ internal/ActionButtons/  BottomCTA·BottomSheet 공통 버튼 배치
-├─ hooks/                      값 관리·다이얼로그·가로 드래그
-├─ utils/                      cx.ts·assets.ts (일반 함수·공통 이미지 목록)
+├─ hooks/                      useValue.ts·useDialog.ts
+├─ utils/                      cx.ts (클래스 조합)
 └─ assets/
    ├─ icons/
    │  ├─ ico_*.svg             일반 66 + Header 전용 5 SVG
@@ -105,10 +105,9 @@ export const dependencyRows = [
   },
   {
     component: 'Checkbox / Radio / Switch',
-    folders:
-      'selection/에서 사용할 컴포넌트 폴더 + selection/SelectionImages/ + utils/cx.ts + utils/assets.ts',
+    folders: 'selection/에서 사용할 컴포넌트 폴더 + selection/SelectionImages/ + utils/cx.ts',
     extra:
-      'assets/styles/mixins/_selection.scss + utils/assets.ts가 참조하는 체크박스·라디오·스위치 SVG 30개',
+      'assets/styles/mixins/_selection.scss + SelectionImages/assets.ts가 참조하는 체크박스·라디오·스위치 SVG 30개',
   },
   {
     component: 'TextField',
@@ -130,8 +129,7 @@ export const dependencyRows = [
   },
   {
     component: 'Tab / TabClip / SegmentedControl',
-    folders:
-      'tabs/에서 사용할 컴포넌트 폴더 + tabs/TabList/ + utils/cx.ts + hooks/useValue.ts + hooks/useHorizontalDrag.ts',
+    folders: 'tabs/에서 사용할 컴포넌트 폴더 + tabs/TabList/ + utils/cx.ts + hooks/useValue.ts',
     extra:
       'SegmentedControl에만 Icon/ + assets/icons/의 ico_*.svg 추가. Tab·TabClip은 SVG 파일이 필요하지 않음',
   },
@@ -146,11 +144,11 @@ export const commonCodeRows = [
     code: "import { cx } from '../../../utils/cx.ts';\n\n// buttons/FormButton/FormButton.tsx 내부: styles는 SCSS Modules, className은 전달받은 속성입니다.\n<button className={cx(styles['form-button'], className)}>확인</button>\n\n// cx('button', undefined) → 'button'\n// cx('button', 'wide') → 'button wide'",
   },
   {
-    file: 'utils/assets.ts',
+    file: 'components/selection/SelectionImages/assets.ts',
     when: '체크박스·라디오·스위치의 크기·상태별 SVG 연결을 확인하거나 수정할 때.',
     usedBy: 'Checkbox·Radio·Switch 내부',
     note: '페이지에서는 Checkbox·Radio·Switch를 사용합니다. 일반 아이콘 추가 방법은 아이콘 안내를 참고하세요.',
-    code: "import { checkboxImages } from '../../../utils/assets.ts';\n\n// Checkbox.tsx에서 사용하는 작은 사각형 체크박스의 이미지 목록\nconst images = checkboxImages.square.s;\n// images.off / images.on / images.offDisabled / images.onDisabled",
+    code: "import { checkboxImages } from '../SelectionImages/assets.ts';\n\n// Checkbox.tsx에서 사용하는 작은 사각형 체크박스의 이미지 목록\nconst images = checkboxImages.square.s;\n// images.off / images.on / images.offDisabled / images.onDisabled",
   },
   {
     file: 'hooks/useValue.ts',
@@ -167,10 +165,10 @@ export const commonCodeRows = [
     code: "import { useDialog } from '../../hooks/useDialog.ts';\n\n// Modal.tsx 함수 내부. open은 전달받은 열림 상태입니다.\nconst modalRef = useDialog(open);\n// 반환된 ref를 <dialog ref={modalRef}>에 연결합니다.\n// 제목·취소·포커스 처리를 포함한 전체 구현은 components/Modal/을 참고하세요.",
   },
   {
-    file: 'hooks/useHorizontalDrag.ts',
-    when: '새 가로 목록에 넘침 감지와 마우스 드래그를 붙일 때.',
+    file: 'components/tabs/TabList/useHorizontalDrag.ts',
+    when: '탭 목록의 가로 넘침 감지와 마우스 드래그를 확인하거나 수정할 때.',
     usedBy: 'TabList 내부 → Tab·TabClip·SegmentedControl에서 사용',
-    note: '기존 탭 컴포넌트에는 이미 연결되어 있습니다. 직접 쓰면 가로 스크롤 CSS와 data-scrollable·data-dragging에 따른 커서를 함께 작성합니다. 키보드 탭 선택은 TabList가 별도로 처리합니다.',
-    code: "import { useHorizontalDrag } from '../../../hooks/useHorizontalDrag.ts';\n\n// TabList.tsx 함수 내부. items는 목록 항목 배열입니다.\nconst drag = useHorizontalDrag(items);\n\n// drag에는 ref·포인터 이벤트·넘침/드래그 상태 속성이 들어 있습니다.\n<div {...drag} className={styles.list}>목록 내용</div>",
+    note: 'TabList와 같은 폴더에 있습니다. TabList가 훅에서 받은 속성을 목록에 연결하고, 키보드 탭 선택도 처리합니다.',
+    code: "import { useHorizontalDrag } from './useHorizontalDrag.ts';\n\n// TabList.tsx 함수 내부. items는 목록 항목 배열입니다.\nconst drag = useHorizontalDrag(items);\n\n// drag에는 ref·포인터 이벤트·넘침/드래그 상태 속성이 들어 있습니다.\n<div {...drag} className={styles.list}>목록 내용</div>",
   },
 ];

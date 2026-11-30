@@ -37,11 +37,11 @@ src/
 │  ├─ buttons/          Button·TextButton·FormButton
 │  ├─ fields/           입력창과 공통 레이블·안내문구
 │  ├─ selection/        체크박스·라디오·스위치와 상태별 이미지
-│  ├─ tabs/             탭 UI와 공통 TabList
+│  ├─ tabs/             탭 UI와 드래그를 처리하는 TabList
 │  ├─ BottomSheet/      바텀시트와 은행·계좌 선택 목록
 │  └─ internal/         BottomCTA·BottomSheet 공통 버튼 배치
 ├─ hooks/               React에서 값·동작을 함께 쓰는 공통 함수
-├─ utils/               클래스 조합 함수·공통 이미지 목록
+├─ utils/               클래스 조합 함수 cx.ts
 ├─ assets/
 │  ├─ icons/            UI 아이콘
 │  ├─ fonts/            폰트·라이선스

@@ -1,6 +1,6 @@
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 import SelectionImages from '../SelectionImages/SelectionImages.tsx';
-import { checkboxImages } from '../../../utils/assets.ts';
+import { checkboxImages } from '../SelectionImages/assets.ts';
 import { cx } from '../../../utils/cx.ts';
 import styles from './Checkbox.module.scss';
 

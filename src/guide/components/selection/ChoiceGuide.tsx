@@ -224,9 +224,10 @@ export default function ChoiceGuide({ kind }: { kind: ChoiceKind }) {
           files={[
             `src/components/selection/${definition.name}/${definition.name}.tsx`,
             `src/components/selection/${definition.name}/${definition.name}.module.scss`,
-            'src/components/selection/SelectionImages/',
+            'src/components/selection/SelectionImages/SelectionImages.tsx',
+            'src/components/selection/SelectionImages/assets.ts',
             'src/assets/styles/mixins/_selection.scss',
-            'src/utils/assets.ts',
+            'src/assets/icons/selection/',
             'src/utils/cx.ts',
           ]}
         />

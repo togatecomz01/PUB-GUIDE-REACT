@@ -1,6 +1,6 @@
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 import SelectionImages from '../SelectionImages/SelectionImages.tsx';
-import { radioImages } from '../../../utils/assets.ts';
+import { radioImages } from '../SelectionImages/assets.ts';
 import { cx } from '../../../utils/cx.ts';
 import styles from './Radio.module.scss';
 

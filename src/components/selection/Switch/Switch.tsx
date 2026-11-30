@@ -1,6 +1,6 @@
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 import SelectionImages from '../SelectionImages/SelectionImages.tsx';
-import { switchImages } from '../../../utils/assets.ts';
+import { switchImages } from '../SelectionImages/assets.ts';
 import { cx } from '../../../utils/cx.ts';
 import styles from './Switch.module.scss';
 

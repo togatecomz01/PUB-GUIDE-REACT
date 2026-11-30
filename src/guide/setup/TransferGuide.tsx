@@ -46,18 +46,17 @@ export default function TransferGuide() {
         <p className={ui.muted}>
           버튼은 components/buttons/, 입력창은 components/fields/, 체크박스·라디오·스위치는
           components/selection/, 탭은 components/tabs/에서 찾아 가져옵니다. 전체를 복사할 때는 각
-          폴더의 보조 부품과 internal/ActionButtons/도 포함합니다. hooks/는 React에서 값·동작을 함께
-          쓰는 함수, utils/는 일반 함수와 이미지 목록입니다. 체크박스·라디오·스위치 공통 스타일은
-          assets/styles/mixins/_selection.scss에 있습니다. 이 세 컴포넌트는 utils/assets.ts의 이미지
-          목록을 불러옵니다. 파일명은 ico_ 접두사와 소문자·밑줄로 통일합니다.
+          폴더의 보조 부품과 internal/ActionButtons/도 포함합니다. 탭의 드래그 훅은 TabList/에,
+          체크박스·라디오·스위치의 SVG 목록은 SelectionImages/assets.ts에 있습니다. 세 컴포넌트의
+          공통 스타일은 assets/styles/mixins/_selection.scss에 있습니다. 아이콘 파일명은 ico_
+          접두사와 소문자·밑줄로 통일합니다.
           <a href="#icon"> 아이콘 역할·추가 방법 →</a>
         </p>
         <details className={ui.disclosure}>
-          <summary>공통 함수·훅은 언제 쓰나요?</summary>
+          <summary>공통 함수와 컴포넌트 내부 파일은 언제 쓰나요?</summary>
           <p className={ui.muted}>
-            utils에는 일반 함수·이미지 목록을, hooks에는 React에서 값·동작을 함께 쓰는 함수(훅)를
-            둡니다. 기존 입력창·모달·탭을 페이지에서 사용할 때는 공통 훅을 다시 import하지 않아도
-            됩니다.
+            utils에는 클래스명을 합치는 cx.ts가 있고, hooks에는 여러 컴포넌트에서 쓰는 React 훅이
+            있습니다. 페이지에서 기존 입력창·모달·탭을 조합할 때는 필요한 컴포넌트를 import합니다.
           </p>
           <div className={ui.tableWrap}>
             <table className={ui.table}>

@@ -279,8 +279,9 @@ function ExpansionPage({
           <summary>assets.ts와 Icon 역할 · 새 아이콘 추가하기</summary>
           <ul className={ui.checkList}>
             <li>
-              <code>utils/assets.ts</code>: 체크박스·라디오·스위치의 크기·상태별 SVG 목록입니다.
-              선택 컴포넌트 내부에서 사용하며, 페이지에서는 Checkbox·Radio·Switch를 배치합니다.
+              <code>SelectionImages/assets.ts</code>: 체크박스·라디오·스위치의 크기·상태별 SVG
+              목록입니다. 선택 컴포넌트 내부에서 사용하며, 페이지에서는 Checkbox·Radio·Switch를
+              배치합니다.
             </li>
             <li>
               <code>components/Icon/Icon.tsx</code>: 검색·닫기 같은 공통 SVG를 화면에 그립니다.
@@ -320,8 +321,9 @@ function ExpansionPage({
             폴더 위치가 달라지면 import 상대 경로도 맞춥니다.
           </p>
           <p className={ui.muted}>
-            체크박스·라디오·스위치의 SVG는 아이콘 폴더의 selection/에 두고 utils/assets.ts에
-            연결합니다. 계좌형 체크와 입력용 SVG는 쓰는 컴포넌트에서 직접 불러옵니다.
+            체크박스·라디오·스위치의 SVG는 아이콘 폴더의 selection/에 두고
+            SelectionImages/assets.ts에 연결합니다. 계좌형 체크와 입력용 SVG는 쓰는 컴포넌트에서
+            직접 불러옵니다.
           </p>
         </details>
       )}

@@ -2,7 +2,7 @@ import { useId, useRef } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { useValue } from '../../../hooks/useValue.ts';
 import { cx } from '../../../utils/cx.ts';
-import { useHorizontalDrag } from '../../../hooks/useHorizontalDrag.ts';
+import { useHorizontalDrag } from './useHorizontalDrag.ts';
 
 export type TabItem = { value: string; label: ReactNode; content?: ReactNode; disabled?: boolean };
 export type TabProps = {
