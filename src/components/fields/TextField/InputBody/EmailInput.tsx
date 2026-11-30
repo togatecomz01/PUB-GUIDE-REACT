@@ -33,7 +33,7 @@ export default function EmailInput({
     <>
       <input
         {...inputProps}
-        className={styles.emailUser}
+        className={styles['email-user']}
         type="text"
         placeholder={inputProps.placeholder ?? '아이디'}
         value={user}

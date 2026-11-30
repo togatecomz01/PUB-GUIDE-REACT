@@ -99,7 +99,7 @@ export default function InputBody({
       />
       {isPrice && <span className={styles.unit}>{unit}</span>}
       {isCode && (
-        <span className={styles.codeActions}>
+        <span className={styles['code-actions']}>
           {remainingTime && (
             <span className={styles.timer} aria-label={`남은 시간 ${remainingTime}`}>
               {remainingTime}

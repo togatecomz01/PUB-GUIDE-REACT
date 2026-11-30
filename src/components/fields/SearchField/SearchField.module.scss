@@ -1,3 +1,6 @@
+@use '../../../assets/styles/tokens/primitives' as *;
+@use '../../../assets/styles/tokens/semantic-colors' as *;
+
 .control {
   display: flex;
   align-items: center;
@@ -6,22 +9,34 @@
   min-width: 0;
   height: 54px;
   padding: 0 20px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  background: var(--bg-surface);
-  color: var(--text-strong);
+  border: 1px solid $border-subtle;
+  border-radius: $radius-12;
+  background: $bg-surface;
+  color: $text-strong;
+
+  &:focus-within {
+    border-color: $border-focus;
+
+    .clear {
+      display: flex;
+    }
+  }
+
+  &[data-status='error'] {
+    border-color: $border-error;
+  }
+
+  &[data-disabled] {
+    border-color: $border-disabled;
+    background: $bg-disabled;
+    color: $text-disabled;
+  }
+
+  .input:focus-visible {
+    outline: none;
+  }
 }
-.control:focus-within {
-  border-color: var(--border-focus);
-}
-.control[data-status='error'] {
-  border-color: var(--border-error);
-}
-.control[data-disabled] {
-  border-color: var(--border-disabled);
-  background: var(--bg-disabled);
-  color: var(--text-disabled);
-}
+
 .input {
   flex: 1 1 0;
   width: 0;
@@ -35,48 +50,50 @@
   background: transparent;
   color: inherit;
   font:
-    500 18px/26px 'Pretendard',
+    $font-weight-500 #{$font-size-18}/ 26px 'Pretendard',
     sans-serif;
   letter-spacing: -0.2px;
+
+  &::placeholder {
+    opacity: 1;
+    color: $text-placeholder;
+  }
+
+  &::-webkit-search-cancel-button {
+    display: none;
+  }
 }
-.input::placeholder {
-  opacity: 1;
-  color: var(--text-placeholder);
-}
-.control .input:focus-visible {
-  outline: none;
-}
-.input::-webkit-search-cancel-button {
-  display: none;
-}
+
 .clear,
-.searchButton {
+.search-button {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex: 0 0 24px;
-  width: 24px;
-  height: 24px;
+  flex: 0 0 $icon-24;
+  width: $icon-24;
+  height: $icon-24;
   padding: 0;
   border: 0;
   background: transparent;
   cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid $border-focus;
+    outline-offset: 3px;
+  }
 }
+
 .clear {
   display: none;
+
+  img {
+    display: block;
+    max-width: none;
+  }
 }
-.clear img {
-  display: block;
-  max-width: none;
-}
-.control:focus-within .clear {
-  display: flex;
-}
-.clear:focus-visible,
-.searchButton:focus-visible {
-  outline: 2px solid var(--border-focus);
-  outline-offset: 3px;
-}
-.searchButton:disabled {
-  cursor: not-allowed;
+
+.search-button {
+  &:disabled {
+    cursor: not-allowed;
+  }
 }

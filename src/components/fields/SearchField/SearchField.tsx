@@ -123,7 +123,7 @@ export default function SearchField(props: SearchFieldProps) {
         )}
         {searchButton && (
           <button
-            className={styles.searchButton}
+            className={styles['search-button']}
             type="button"
             aria-label={`${ids.accessibleName} 검색`}
             disabled={disabled}

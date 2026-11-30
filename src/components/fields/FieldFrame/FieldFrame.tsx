@@ -63,7 +63,7 @@ export default function FieldFrame({
 
   return (
     <div
-      className={cx(styles.root, className)}
+      className={cx(styles['field-frame'], className)}
       data-status={status}
       data-disabled={disabled || undefined}
     >

@@ -1,6 +1,9 @@
+@use '../../../assets/styles/tokens/semantic-colors' as *;
+
 .control {
   position: relative;
 }
+
 .select {
   width: 100%;
   min-width: 0;
@@ -14,26 +17,32 @@
   font: inherit;
   letter-spacing: inherit;
   cursor: pointer;
+
+  &[data-empty] {
+    color: $text-placeholder;
+  }
+
+  &:disabled {
+    color: $text-disabled;
+    cursor: default;
+  }
+
+  option {
+    color: $text-strong;
+  }
 }
-.select[data-empty] {
-  color: var(--text-placeholder);
-}
-.select:disabled {
-  color: var(--text-disabled);
-  cursor: default;
-}
-.select option {
-  color: var(--text-strong);
-}
+
 .arrow {
   position: absolute;
   right: 20px;
-  color: var(--icon-strong);
-}
-.control:has(select:disabled) .arrow {
-  color: var(--icon-disabled);
-}
+  color: $icon-strong;
 
-.line .arrow {
-  right: 0;
+  .control[data-disabled] &,
+  .select:disabled + & {
+    color: $icon-disabled;
+  }
+
+  .line & {
+    right: 0;
+  }
 }

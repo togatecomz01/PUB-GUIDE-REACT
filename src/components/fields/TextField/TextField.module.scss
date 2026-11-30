@@ -1,3 +1,6 @@
+@use '../../../assets/styles/tokens/primitives' as *;
+@use '../../../assets/styles/tokens/semantic-colors' as *;
+
 .control {
   display: flex;
   align-items: center;
@@ -5,38 +8,65 @@
   width: 100%;
   min-width: 0;
   height: 54px;
-  color: var(--text-strong);
+  color: $text-strong;
   font:
-    500 18px/26px 'Pretendard',
+    $font-weight-500 #{$font-size-18}/ 26px 'Pretendard',
     sans-serif;
   letter-spacing: -0.2px;
+
+  &:focus-within {
+    border-color: $border-focus;
+
+    .clear {
+      display: inline-flex;
+    }
+  }
+
+  &[data-status='error'] {
+    border-color: $border-error;
+  }
+
+  &[data-disabled] {
+    color: $text-disabled;
+    border-color: $border-disabled;
+  }
+
+  &[data-filled] {
+    .separator,
+    .unit {
+      color: inherit;
+    }
+  }
+
+  .input,
+  .email-user,
+  .first-digit,
+  .secret {
+    &:focus-visible {
+      outline: none;
+    }
+  }
 }
+
 .box {
   padding: 0 20px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  background: var(--bg-surface);
+  border: 1px solid $border-subtle;
+  border-radius: $radius-12;
+  background: $bg-surface;
+
+  &[data-disabled] {
+    background: $bg-disabled;
+  }
 }
+
 .line {
   padding: 0;
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1px solid $border-subtle;
 }
-.control:focus-within {
-  border-color: var(--border-focus);
-}
-.control[data-status='error'] {
-  border-color: var(--border-error);
-}
-.control[data-disabled] {
-  color: var(--text-disabled);
-  border-color: var(--border-disabled);
-}
-.box[data-disabled] {
-  background: var(--bg-disabled);
-}
+
 .input,
-.emailUser,
-.firstDigit,
+.email-user,
+.first-digit,
 .secret {
   flex: 1 1 0;
   width: 0;
@@ -52,32 +82,31 @@
   font: inherit;
   letter-spacing: inherit;
 }
-.input::placeholder,
-.emailUser::placeholder {
-  opacity: 1;
-  color: var(--text-placeholder);
+
+.input,
+.email-user {
+  &::placeholder {
+    opacity: 1;
+    color: $text-placeholder;
+  }
 }
-.control .input:focus-visible,
-.control .emailUser:focus-visible,
-.control .firstDigit:focus-visible,
-.control .secret:focus-visible {
-  outline: none;
+
+.input {
+  &[data-align='right'] {
+    text-align: right;
+  }
 }
-.input[data-align='right'] {
-  text-align: right;
-}
-.emailUser {
+
+.email-user {
   flex: 0 1 45%;
 }
+
 .separator,
 .unit {
   flex-shrink: 0;
-  color: var(--text-placeholder);
+  color: $text-placeholder;
 }
-.control[data-filled] .separator,
-.control[data-filled] .unit {
-  color: inherit;
-}
+
 .domain {
   position: relative;
   display: flex;
@@ -85,7 +114,12 @@
   flex: 1 1 0;
   min-width: 0;
   padding-right: 28px;
+
+  input::-webkit-calendar-picker-indicator {
+    opacity: 0;
+  }
 }
+
 .arrow {
   position: absolute;
   right: 0;
@@ -93,90 +127,97 @@
   margin-top: -12px;
   pointer-events: none;
 }
-.domain input::-webkit-calendar-picker-indicator {
-  opacity: 0;
-}
-.rrnBack {
+
+.rrn-back {
   position: relative;
   display: flex;
   flex: 1 1 0;
   align-items: center;
   min-width: 0;
 }
-.firstDigit {
+
+.first-digit {
   flex: 0 0 12px;
   width: 12px;
 }
+
 .secret {
   flex: 1 1 0;
 }
-.backPlaceholder {
+
+.back-placeholder {
   position: absolute;
   left: 0;
-  color: var(--text-placeholder);
+  color: $text-placeholder;
   pointer-events: none;
 }
+
 .prefix {
   position: relative;
   flex-shrink: 0;
   width: 64px;
+
+  select {
+    width: 100%;
+    padding: 0 28px 0 0;
+    border: 0;
+    appearance: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+
+    &:focus-visible {
+      outline: 2px solid $border-focus;
+      outline-offset: 2px;
+    }
+  }
 }
-.prefix select {
-  width: 100%;
-  padding: 0 28px 0 0;
-  border: 0;
-  appearance: none;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  letter-spacing: inherit;
-}
-.prefix select:focus-visible {
-  outline: 2px solid var(--border-focus);
-  outline-offset: 2px;
-}
+
 .action {
   flex: 0 0 auto;
 }
-.codeActions {
+
+.code-actions {
   display: flex;
   flex-shrink: 0;
   align-items: center;
   gap: 8px;
   order: 2;
 }
+
 .timer {
-  color: var(--text-error);
-  font-size: 14px;
-  font-weight: 400;
+  color: $text-error;
+  font-size: $font-size-14;
+  font-weight: $font-weight-400;
   line-height: 22px;
 }
+
 .clear {
   display: none;
-  flex: 0 0 24px;
+  flex: 0 0 $icon-24;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: $icon-24;
+  height: $icon-24;
   padding: 0;
   border: 0;
   background: transparent;
   cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid $border-focus;
+    outline-offset: 2px;
+  }
 }
+
 .clear img,
 .success {
   display: block;
   flex-shrink: 0;
   max-width: none;
 }
-.control:focus-within .clear {
-  display: inline-flex;
-}
-.clear:focus-visible {
-  outline: 2px solid var(--border-focus);
-  outline-offset: 2px;
-}
 
 .success {
-  color: var(--icon-brand);
+  color: $icon-brand;
 }

@@ -52,14 +52,14 @@ export default function RrnInput({ ids, inputProps, value, onValueChange }: Inpu
       <span className={styles.separator} aria-hidden="true">
         –
       </span>
-      <span className={styles.rrnBack}>
+      <span className={styles['rrn-back']}>
         {!back && (
-          <span className={styles.backPlaceholder} aria-hidden="true">
+          <span className={styles['back-placeholder']} aria-hidden="true">
             뒤 7자리
           </span>
         )}
         <input
-          className={styles.firstDigit}
+          className={styles['first-digit']}
           id={`${ids.id}-first`}
           aria-label={`${ids.accessibleName} 뒷자리 첫 숫자`}
           aria-describedby={ids.describedBy}
