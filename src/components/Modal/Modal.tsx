@@ -33,12 +33,12 @@ export function DialogActions({
   const isAlert = kind === 'alert';
   const isVertical = layout === 'vertical';
   const confirmButton = (
-    <Button className={styles.actionButton} size="m" onClick={onConfirm}>
+    <Button className={styles['action-button']} size="m" onClick={onConfirm}>
       {confirmLabel}
     </Button>
   );
   const cancelButton = (
-    <Button className={styles.actionButton} size="m" variant="tertiary" onClick={onCancel}>
+    <Button className={styles['action-button']} size="m" variant="tertiary" onClick={onCancel}>
       {cancelLabel}
     </Button>
   );
@@ -46,7 +46,7 @@ export function DialogActions({
   let buttons;
   if (isAlert) {
     buttons = (
-      <TextButton className={styles.textButton} onClick={onConfirm}>
+      <TextButton className={styles['text-button']} onClick={onConfirm}>
         {confirmLabel}
       </TextButton>
     );
@@ -90,7 +90,7 @@ export function DialogCard({
   ...actions
 }: DialogCardProps) {
   return (
-    <div className={cx(styles.card, kind === 'confirm' && styles.confirmCard)}>
+    <div className={cx(styles.card, kind === 'confirm' && styles['confirm-card'])}>
       <div className={styles.text}>
         <h3 className={styles.title} id={titleId}>
           {title}

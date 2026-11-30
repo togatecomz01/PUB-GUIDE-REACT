@@ -1,3 +1,6 @@
+@use '../../assets/styles/tokens/primitives' as *;
+@use '../../assets/styles/tokens/semantic-colors' as *;
+
 .card {
   display: flex;
   flex-direction: column;
@@ -5,80 +8,97 @@
   width: 327px;
   max-width: 350px;
   padding: 32px 0 20px;
-  border-radius: 20px;
-  background: var(--bg-surface);
+  border-radius: $radius-20;
+  background: $bg-surface;
   font-family: 'Pretendard', sans-serif;
   letter-spacing: -0.2px;
   text-align: left;
   overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
-.confirmCard {
+.confirm-card {
   gap: 32px;
 }
+
 .text {
   display: flex;
   flex-direction: column;
   gap: 12px;
   padding: 0 24px;
 }
+
 .title {
   margin: 0;
-  color: var(--text-strong);
-  font-size: 20px;
-  font-weight: 700;
+  color: $text-strong;
+  font-size: $font-size-20;
+  font-weight: $font-weight-700;
   line-height: 28px;
 }
+
 .description {
   margin: 0;
-  color: var(--text-secondary);
-  font-size: 16px;
-  font-weight: 400;
+  color: $text-secondary;
+  font-size: $font-size-16;
+  font-weight: $font-weight-400;
   line-height: 24px;
   white-space: pre-line;
+
+  a {
+    color: $text-brand;
+  }
 }
-.description a {
-  color: var(--text-brand);
-}
+
 .actions {
   display: flex;
   gap: 8px;
   width: 100%;
   padding: 0 24px;
 }
+
 .alert {
   justify-content: flex-end;
 }
-.confirm .actionButton {
-  flex: 1 1 0;
-  min-width: 0;
+
+.confirm {
+  .action-button {
+    flex: 1 1 0;
+    min-width: 0;
+  }
 }
+
 .vertical {
   flex-direction: column;
+
+  .action-button {
+    flex: 0 0 auto;
+    width: 100%;
+  }
 }
-.vertical .actionButton {
-  flex: 0 0 auto;
-  width: 100%;
-}
-.textButton {
+
+.text-button {
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--text-brand);
+  color: $text-brand;
   font-family: inherit;
-  font-size: 14px;
-  font-weight: 500;
+  font-size: $font-size-14;
+  font-weight: $font-weight-500;
   line-height: 22px;
   letter-spacing: -0.2px;
   cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid $border-focus;
+    outline-offset: 4px;
+  }
 }
-.textButton:focus-visible {
-  outline: 2px solid var(--border-focus);
-  outline-offset: 4px;
-}
+
 .modal {
+  width: auto;
   width: max-content;
   max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 32px);
   max-height: calc(100dvh - 32px);
   margin: auto;
   padding: 0;
@@ -86,10 +106,12 @@
   background: transparent;
   overflow: auto;
   overscroll-behavior: contain;
-}
-.modal::backdrop {
-  background: var(--fill-overlay);
-}
-.modal .card {
-  max-width: 100%;
+
+  &::backdrop {
+    background: $fill-overlay;
+  }
+
+  .card {
+    max-width: 100%;
+  }
 }

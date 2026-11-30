@@ -144,8 +144,8 @@ export function ModalGuide() {
             <span>디자인의 3가지 배치</span>
           </header>
           <p className={styles.muted}>
-            제목과 버튼 영역은 필수, 본문은 선택입니다. 버튼 2개의 문구가 길어질 때 세로 배치를
-            사용합니다.
+            제목과 버튼 영역은 필수, 본문은 선택입니다. 좁은 화면에서 긴 제목과 본문은 줄바꿈합니다.
+            버튼 2개의 문구가 길어질 때 세로 배치를 사용합니다.
           </p>
           <div className={styles.actionGallery}>
             <figure>
