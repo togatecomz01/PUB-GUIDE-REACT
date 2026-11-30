@@ -21,14 +21,16 @@
 }
 
 .keys {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: 4px;
+  display: flex;
+  flex-wrap: wrap;
 
   button {
     display: flex;
+    flex: 0 0 auto;
     align-items: center;
     justify-content: center;
+    width: calc((100% - 8px) / 3);
+    min-width: 0;
     height: 54px;
     padding: 0;
     border: 0;
@@ -38,6 +40,10 @@
       $font-weight-700 #{$font-size-24}/ 32px 'Pretendard',
       sans-serif;
     cursor: pointer;
+
+    &:not(:nth-child(3n)) {
+      margin-inline-end: 4px;
+    }
 
     &:active:not(:disabled) {
       background: $fill-secondary;
