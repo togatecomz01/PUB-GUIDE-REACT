@@ -5,7 +5,7 @@ import FormButton from '../../../../components/buttons/FormButton/FormButton.tsx
 export default function FormButtonExample() {
   const [message, setMessage] = useState('');
   return (
-    <section style={{ maxWidth: 375, display: 'grid', gap: 24 }}>
+    <div style={{ maxWidth: 375, display: 'flex', flexDirection: 'column', gap: 24 }}>
       <TextField
         label="인증번호"
         kind="code"
@@ -25,6 +25,6 @@ export default function FormButtonExample() {
         </FormButton>
       </div>
       <p role="status">{message}</p>
-    </section>
+    </div>
   );
 }

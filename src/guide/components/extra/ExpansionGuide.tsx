@@ -98,7 +98,7 @@ function Gallery({ id }: { id: ExpansionId }) {
     return (
       <div className={styles.grid}>
         {(['l', 's'] as const).flatMap((size) => [
-          <section key={size + 'line'}>
+          <div key={size + 'line'}>
             <h3>Line · {size.toUpperCase()}</h3>
             {tones.map((tone) => (
               <p key={tone}>
@@ -107,8 +107,8 @@ function Gallery({ id }: { id: ExpansionId }) {
                 </Badge>
               </p>
             ))}
-          </section>,
-          <section key={size + 'fill'}>
+          </div>,
+          <div key={size + 'fill'}>
             <h3>Fill · {size.toUpperCase()}</h3>
             {([...tones, 'brand-weak'] as const).map((tone) => (
               <p key={tone}>
@@ -117,7 +117,7 @@ function Gallery({ id }: { id: ExpansionId }) {
                 </Badge>
               </p>
             ))}
-          </section>,
+          </div>,
         ])}
       </div>
     );
@@ -144,7 +144,7 @@ function Gallery({ id }: { id: ExpansionId }) {
         {(['s', 'm', 'l'] as const).flatMap((size) =>
           (['arrow', 'clear', 'underline'] as const).flatMap((appearance) =>
             (['brand', 'neutral'] as const).map((tone) => (
-              <section key={size + appearance + tone}>
+              <div key={size + appearance + tone}>
                 <h3>
                   {size} · {appearance} · {tone}
                 </h3>
@@ -162,7 +162,7 @@ function Gallery({ id }: { id: ExpansionId }) {
                 <TextButton size={size} appearance={appearance} tone={tone} disabled>
                   버튼레이블
                 </TextButton>
-              </section>
+              </div>
             )),
           ),
         )}
@@ -172,7 +172,7 @@ function Gallery({ id }: { id: ExpansionId }) {
     return (
       <div className={styles.stack}>
         {(['main', 'main-sub', 'sub', 'sub-page', 'popup'] as const).map((type) => (
-          <section key={type}>
+          <div key={type}>
             <small>{type}</small>
             <div className={styles.mobile}>
               <Header
@@ -186,7 +186,7 @@ function Gallery({ id }: { id: ExpansionId }) {
                 onAlarm={() => {}}
               />
             </div>
-          </section>
+          </div>
         ))}
       </div>
     );

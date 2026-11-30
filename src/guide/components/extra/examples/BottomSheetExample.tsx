@@ -49,7 +49,7 @@ export default function BottomSheetExample() {
   }
 
   return (
-    <section style={{ maxWidth: 375, display: 'grid', gap: 16 }}>
+    <div style={{ maxWidth: 375, display: 'flex', flexDirection: 'column', gap: 16 }}>
       <Button onClick={() => setSheet('basic')}>기본 시트 열기</Button>
       <Button variant="secondary" onClick={() => setSheet('account')}>
         계좌 선택
@@ -116,6 +116,6 @@ export default function BottomSheetExample() {
           <SheetOptions aria-label="계좌" items={accounts} value={value} onValueChange={setValue} />
         )}
       </BottomSheet>
-    </section>
+    </div>
   );
 }

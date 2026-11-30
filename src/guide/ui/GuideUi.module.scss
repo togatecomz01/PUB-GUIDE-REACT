@@ -1005,10 +1005,14 @@
   display: none;
 }
 .fileEntries {
-  display: grid;
-  gap: 12px;
+  display: flex;
+  flex-direction: column;
   padding: 0 0 16px;
   list-style: none;
+
+  > li + li {
+    margin-top: 12px;
+  }
 }
 .fileEntries li {
   display: flex;

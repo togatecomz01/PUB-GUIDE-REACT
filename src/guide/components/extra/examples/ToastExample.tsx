@@ -4,7 +4,7 @@ import Toast from '../../../../components/Toast/Toast.tsx';
 export default function ToastExample() {
   const [open, setOpen] = useState(false);
   return (
-    <section style={{ maxWidth: 375 }}>
+    <div style={{ maxWidth: 375 }}>
       <Button onClick={() => setOpen(true)} disabled={open}>
         완료 메시지 보기
       </Button>
@@ -14,6 +14,6 @@ export default function ToastExample() {
         duration={3000}
         onClose={() => setOpen(false)}
       />
-    </section>
+    </div>
   );
 }

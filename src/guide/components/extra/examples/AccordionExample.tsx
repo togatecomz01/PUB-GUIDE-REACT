@@ -1,7 +1,7 @@
 import Accordion from '../../../../components/Accordion/Accordion.tsx';
 export default function AccordionExample() {
   return (
-    <div style={{ maxWidth: 375, display: 'grid', gap: 24 }}>
+    <div style={{ maxWidth: 375, display: 'flex', flexDirection: 'column', gap: 24 }}>
       <Accordion title="알아두세요" headingLevel={3} defaultOpen>
         <ul>
           <li>안내 문구입니다.</li>

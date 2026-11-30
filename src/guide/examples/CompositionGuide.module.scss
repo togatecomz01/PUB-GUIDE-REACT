@@ -1,7 +1,9 @@
+@use '../../assets/styles/tokens/semantic-colors' as *;
+
 .open {
   display: inline-flex;
   margin: 0 0 24px;
-  color: var(--text-brand);
+  color: $text-brand;
   font-size: 16px;
   font-weight: 600;
   text-decoration: none;

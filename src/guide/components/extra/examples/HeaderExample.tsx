@@ -3,7 +3,7 @@ import Header from '../../../../components/Header/Header.tsx';
 export default function HeaderExample() {
   const [message, setMessage] = useState('');
   return (
-    <section style={{ maxWidth: 375 }}>
+    <div style={{ maxWidth: 375 }}>
       <Header
         type="main"
         name="홍길동"
@@ -13,6 +13,6 @@ export default function HeaderExample() {
       />
       <Header type="popup" title="제목" gradient={false} onClose={() => setMessage('닫기')} />
       <p role="status">{message}</p>
-    </section>
+    </div>
   );
 }

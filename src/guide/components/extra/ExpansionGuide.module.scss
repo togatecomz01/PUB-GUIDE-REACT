@@ -12,8 +12,16 @@
   max-width: 100%;
 }
 .stack {
-  display: grid;
-  gap: 24px;
+  display: flex;
+  flex-direction: column;
+
+  > div {
+    min-width: 375px;
+
+    & + div {
+      margin-top: 24px;
+    }
+  }
 }
 .grid {
   display: grid;
@@ -33,9 +41,13 @@
   gap: 48px;
 }
 .states > div {
-  display: grid;
-  gap: 24px;
-  justify-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  > button {
+    margin-top: 24px;
+  }
 }
 .states small {
   color: #60758b;
@@ -45,7 +57,7 @@
   grid-template-columns: repeat(6, minmax(120px, 1fr));
   gap: 36px 24px;
 }
-.textGallery section {
+.textGallery > div {
   display: flex;
   flex-direction: column;
   align-items: flex-start;

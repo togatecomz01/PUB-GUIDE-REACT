@@ -66,7 +66,7 @@ export function CodeBlock({
     }
   }
   return (
-    <section className={styles.code} aria-label={label}>
+    <div className={styles.code} role="group" aria-label={label}>
       <header>
         <span>{label}</span>
         <span className={styles.codeActions}>
@@ -90,7 +90,7 @@ export function CodeBlock({
       <p className={styles.copyStatus} role="status">
         {message}
       </p>
-    </section>
+    </div>
   );
 }
 

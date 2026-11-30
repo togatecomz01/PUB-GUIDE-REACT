@@ -1,3 +1,5 @@
+@use '../../../assets/styles/tokens/semantic-colors' as *;
+
 .summary {
   display: grid;
   grid-template-columns: 76px minmax(0, 1fr);
@@ -7,10 +9,10 @@
   line-height: 26px;
 }
 .summary dt {
-  color: var(--text-secondary);
+  color: $text-secondary;
 }
 .summary dd {
   margin: 0;
-  color: var(--text-strong);
+  color: $text-strong;
   overflow-wrap: anywhere;
 }

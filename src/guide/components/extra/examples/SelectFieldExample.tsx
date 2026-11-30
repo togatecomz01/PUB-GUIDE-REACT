@@ -8,7 +8,7 @@ const options = [
 export default function SelectFieldExample() {
   const [value, setValue] = useState('');
   return (
-    <section style={{ maxWidth: 375, display: 'grid', gap: 24 }}>
+    <div style={{ maxWidth: 375, display: 'flex', flexDirection: 'column', gap: 24 }}>
       <SelectField
         label="신청 유형"
         helperText="유형을 선택하세요."
@@ -18,6 +18,6 @@ export default function SelectFieldExample() {
       />
       <SelectField variant="line" aria-label="신청 유형" options={options} />
       <SelectField label="신청 유형" options={options} disabled />
-    </section>
+    </div>
   );
 }

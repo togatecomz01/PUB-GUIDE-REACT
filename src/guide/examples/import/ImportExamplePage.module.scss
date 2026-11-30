@@ -1,6 +1,10 @@
 .root {
-  display: grid;
-  gap: 16px;
+  display: flex;
+  flex-direction: column;
   width: 100%;
   max-width: 400px;
+
+  > button {
+    margin-top: 16px;
+  }
 }

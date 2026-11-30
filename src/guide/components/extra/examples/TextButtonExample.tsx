@@ -5,7 +5,7 @@ import Icon from '../../../../components/Icon/Icon.tsx';
 export default function TextButtonExample() {
   const [message, setMessage] = useState('');
   return (
-    <section style={{ display: 'grid', gap: 24, justifyItems: 'start' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 24, alignItems: 'flex-start' }}>
       <TextButton appearance="arrow" size="l" onClick={() => setMessage('상세 보기')}>
         자세히 보기
       </TextButton>
@@ -21,6 +21,6 @@ export default function TextButtonExample() {
       </TextButton>
       <TextButton disabled>사용할 수 없음</TextButton>
       <p role="status">{message}</p>
-    </section>
+    </div>
   );
 }

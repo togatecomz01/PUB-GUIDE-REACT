@@ -10,13 +10,13 @@ export default function KeypadExample() {
     setAmount((previous) => String(Number(previous || 0) + value));
   }
   return (
-    <section style={{ maxWidth: 375 }}>
+    <div style={{ maxWidth: 375 }}>
       <TextField label="금액" kind="price" value={amount} onValueChange={setAmount} readOnly />
       <Keypad
         onKey={append}
         onBackspace={() => setAmount((value) => value.slice(0, -1))}
         onAmount={add}
       />
-    </section>
+    </div>
   );
 }
