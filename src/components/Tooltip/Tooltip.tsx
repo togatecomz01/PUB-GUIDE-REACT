@@ -76,7 +76,7 @@ export default function Tooltip({
         <Icon name="help_circle" size={16} />
       </button>
       {expanded && (
-        <section id={id} className={styles.box} aria-labelledby={id + '-title'}>
+        <div id={id} className={styles.box} role="region" aria-labelledby={id + '-title'}>
           <header className={styles.heading}>
             <h3 id={id + '-title'}>{title}</h3>
             <button type="button" aria-label={title + ' 닫기'} onClick={close}>
@@ -84,7 +84,7 @@ export default function Tooltip({
             </button>
           </header>
           <div className={styles.body}>{children}</div>
-        </section>
+        </div>
       )}
     </div>
   );
