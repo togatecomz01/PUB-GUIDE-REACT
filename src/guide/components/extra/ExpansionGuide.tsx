@@ -294,8 +294,8 @@ function ExpansionPage({
               <code> src/assets/icons/ico_credit_card.svg</code>로 추가합니다.
             </li>
             <li>
-              <strong>이름 등록:</strong> Icon.tsx의 <code>iconNames</code> 배열에
-              <code> credit_card</code>를 추가합니다. 기존 항목은 유지합니다.
+              <strong>이름 등록:</strong> Icon 폴더의 <code>iconSources.ts</code>에 SVG를 가져오고
+              <code>iconSources</code>에 <code>credit_card</code>를 추가합니다.
             </li>
             <li>
               <strong>화면에서 사용:</strong> 아래 페이지 예시처럼 Icon을 import합니다. 일반 아이콘
@@ -303,9 +303,11 @@ function ExpansionPage({
             </li>
           </ol>
           <CodeBlock
-            label="기존 iconNames 배열에 추가할 한 줄"
+            label="iconSources.ts에 추가할 코드"
             language="TYPESCRIPT"
-            code={"// Icon.tsx의 기존 iconNames 배열 안에 한 줄 추가합니다.\n'credit_card',"}
+            code={
+              "import iconCreditCard from '../../assets/icons/ico_credit_card.svg?raw';\n\n// 기존 iconSources 객체 안에 추가\ncredit_card: iconCreditCard,"
+            }
           />
           <CodeBlock
             label="등록 후 사용 · src/pages/ExamplePage.tsx"

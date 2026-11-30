@@ -63,7 +63,7 @@ export const dependencyRows = [
   {
     component: 'Icon',
     folders: 'Icon/ + utils/cx.ts',
-    extra: 'assets/icons/의 ico_*.svg. SVG raw import 및 import.meta.glob 지원 필요',
+    extra: 'assets/icons/의 ico_*.svg. iconSources.ts에서 SVG를 ?raw로 가져옵니다.',
   },
   {
     component: 'TextButton',
