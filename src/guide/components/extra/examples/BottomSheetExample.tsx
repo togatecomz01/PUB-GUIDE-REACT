@@ -49,6 +49,8 @@ export default function BottomSheetExample() {
   }
 
   return (
+    // 가이드 예제에서 시트를 여는 버튼을 세로로 배치합니다.
+    // 실제 화면에서 같은 배치가 필요하면 SCSS에 정의하고 className으로 적용합니다.
     <div style={{ maxWidth: 375, display: 'flex', flexDirection: 'column', gap: 16 }}>
       <Button onClick={() => setSheet('basic')}>기본 시트 열기</Button>
       <Button variant="secondary" onClick={() => setSheet('account')}>

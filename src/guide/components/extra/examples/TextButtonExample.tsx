@@ -5,6 +5,8 @@ import Icon from '../../../../components/Icon/Icon.tsx';
 export default function TextButtonExample() {
   const [message, setMessage] = useState('');
   return (
+    // 가이드 예제에서 텍스트 버튼을 세로로 배치합니다.
+    // 실제 화면에서 같은 배치가 필요하면 SCSS에 정의하고 className으로 적용합니다.
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24, alignItems: 'flex-start' }}>
       <TextButton appearance="arrow" size="l" onClick={() => setMessage('상세 보기')}>
         자세히 보기

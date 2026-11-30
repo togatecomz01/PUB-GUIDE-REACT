@@ -1,6 +1,8 @@
 import Accordion from '../../../../components/Accordion/Accordion.tsx';
 export default function AccordionExample() {
   return (
+    // 가이드 예제에서 아코디언을 세로로 배치합니다.
+    // 실제 화면에서 같은 배치가 필요하면 SCSS에 정의하고 className으로 적용합니다.
     <div style={{ maxWidth: 375, display: 'flex', flexDirection: 'column', gap: 24 }}>
       <Accordion title="알아두세요" headingLevel={3} defaultOpen>
         <ul>

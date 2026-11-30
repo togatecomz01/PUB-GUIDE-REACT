@@ -8,6 +8,8 @@ const items = [
 export default function SegmentedControlExample() {
   const [value, setValue] = useState('all');
   return (
+    // 가이드 예제의 미리보기 너비를 제한합니다.
+    // 실제 화면에서 같은 배치가 필요하면 SCSS에 정의하고 className으로 적용합니다.
     <div style={{ maxWidth: 375 }}>
       <SegmentedControl
         aria-label="조회 기준"

@@ -1,6 +1,8 @@
 import Icon from '../../../../components/Icon/Icon.tsx';
 export default function IconExample() {
   return (
+    // 가이드 예제에서 여러 아이콘의 크기와 색상을 함께 보여줍니다.
+    // 실제 화면에서 같은 배치가 필요하면 SCSS에 정의하고 className으로 적용합니다.
     <div
       style={{
         display: 'flex',
