@@ -62,6 +62,7 @@ export function CodeBlock({
       await navigator.clipboard.writeText(code);
       setMessage('복사했어요');
     } catch {
+      setExpanded(true);
       setMessage('복사할 코드를 직접 선택해 주세요');
     }
   }
