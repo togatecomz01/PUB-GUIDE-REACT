@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import type { ChangeEvent } from 'react';
+import type { ChangeEvent, ClipboardEvent } from 'react';
 import Icon from '../../../Icon/Icon.tsx';
 import type { InputPartProps } from './inputParts.ts';
 import styles from '../TextField.module.scss';
@@ -24,6 +24,17 @@ export default function EmailInput({
   function changeUser(event: ChangeEvent<HTMLInputElement>) {
     updateEmail(event.target.value, domain);
   }
+  /* 아이디 칸에 이메일 전체를 붙여넣으면 두 칸을 채웁니다. */
+  function pasteEmail(event: ClipboardEvent<HTMLInputElement>) {
+    inputProps.onPaste?.(event);
+    if (event.defaultPrevented || inputProps.disabled || inputProps.readOnly) return;
+
+    const address = /^([^@\s]+)@([^@\s]+)$/.exec(event.clipboardData.getData('text').trim());
+    if (!address) return;
+
+    event.preventDefault();
+    updateEmail(address[1], address[2]);
+  }
   /* 도메인 변경 시 현재 아이디와 합쳐 전달 */
   function changeDomain(event: ChangeEvent<HTMLInputElement>) {
     updateEmail(user, event.target.value);
@@ -38,6 +49,7 @@ export default function EmailInput({
         placeholder={inputProps.placeholder ?? '아이디'}
         value={user}
         onChange={changeUser}
+        onPaste={pasteEmail}
       />
       <span className={styles.separator} aria-hidden="true">
         @
