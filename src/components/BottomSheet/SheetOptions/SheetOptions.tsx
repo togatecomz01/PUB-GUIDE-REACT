@@ -37,7 +37,6 @@ export function SheetOptions({
     >
       {items.map((item) => {
         const isSelected = value === item.value;
-        const isCheckVisible = kind === 'account' && (isSelected || item.disabled);
         return (
           <button
             key={item.value}
@@ -53,10 +52,10 @@ export function SheetOptions({
               <span>{item.label}</span>
               {item.description && <small>{item.description}</small>}
             </span>
-            {isCheckVisible && (
+            {kind === 'account' && (
               <img
                 className={styles.check}
-                src={item.disabled ? inactiveCheck : selectedCheck}
+                src={isSelected && !item.disabled ? selectedCheck : inactiveCheck}
                 alt=""
               />
             )}

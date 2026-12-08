@@ -27,6 +27,7 @@ export function SheetCard({
   className,
   titleId,
   descriptionId,
+  onClose,
 }: {
   title: string;
   headingLevel?: BottomSheetProps['headingLevel'];
@@ -36,12 +37,15 @@ export function SheetCard({
   className?: string;
   titleId?: string;
   descriptionId?: string;
+  onClose?: () => void;
 }) {
   const Heading = `h${headingLevel}` as const;
 
   return (
     <div className={cx(styles.card, className)}>
-      <span className={styles.handle} aria-hidden="true" />
+      <span className={styles.handle}>
+        {onClose && <button type="button" aria-label="바텀시트 닫기" onClick={onClose} />}
+      </span>
       <Heading id={titleId} className={styles.title}>
         {title}
       </Heading>
@@ -105,6 +109,7 @@ export default function BottomSheet({
         descriptionId={descriptionId}
         actions={actions}
         className={className}
+        onClose={onClose}
       >
         {children}
       </SheetCard>

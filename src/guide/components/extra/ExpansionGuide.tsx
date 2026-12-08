@@ -252,7 +252,9 @@ function ExpansionPage({
             {!showGallery && Example && <Example />}
           </div>
           {id === 'bottomsheet' && (
-            <p className={ui.muted}>은행 선택 시트는 바깥 배경을 누르거나 Esc로 닫을 수 있어요.</p>
+            <p className={ui.muted}>
+              상단 손잡이나 Esc로 시트를 닫을 수 있어요. 은행 선택 시트는 바깥 배경을 눌러도 닫혀요.
+            </p>
           )}
         </section>
       )}

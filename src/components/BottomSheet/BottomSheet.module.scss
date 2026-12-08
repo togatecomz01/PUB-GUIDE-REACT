@@ -52,12 +52,32 @@
 }
 
 .handle {
+  position: relative;
   display: block;
   align-self: center;
   width: 48px;
   height: 4px;
   border-radius: $radius-full;
   background: $bg-subtle;
+
+  button {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: 64px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: $radius-8;
+    background: transparent;
+    cursor: pointer;
+    transform: translateX(-50%);
+
+    &:focus-visible {
+      outline: 2px solid $border-focus;
+      outline-offset: -2px;
+    }
+  }
 }
 
 .title {

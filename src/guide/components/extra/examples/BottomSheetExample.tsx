@@ -11,9 +11,8 @@ import styles from './BottomSheetExample.module.scss';
 const accounts = ['a', 'b', 'c'].map((value, index) => ({
   value,
   label: '은행명',
-  description: '계좌번호',
+  description: '계좌번호 ' + (index + 1),
   image: bankLogo,
-  disabled: index > 0,
 }));
 const bankGroups = [
   { title: '일반 은행', count: 9 },
