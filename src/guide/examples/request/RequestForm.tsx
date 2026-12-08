@@ -1,9 +1,10 @@
-import type { SubmitEvent } from 'react';
+import { useState } from 'react';
+import type { MouseEvent, SubmitEvent } from 'react';
 import Badge from '../../../components/Badge/Badge.tsx';
 import BottomCTA from '../../../components/BottomCTA/BottomCTA.tsx';
 import ApplicantFields from './ApplicantFields.tsx';
 import ServiceFields from './ServiceFields.tsx';
-import type { ChangeField, RequestValues } from './types.ts';
+import type { ChangeField, RequestErrors, RequestValues } from './types.ts';
 import styles from './RequestForm.module.scss';
 
 type RequestFormProps = {
@@ -13,6 +14,12 @@ type RequestFormProps = {
   emailHelp: string;
   onReview: () => void;
 };
+/* 이메일의 입력 여부와 브라우저가 판단한 형식을 확인 */
+function getEmailError(input: HTMLInputElement | null | undefined) {
+  if (!input?.value.trim()) return '이메일을 입력해 주세요.';
+  if (input.validity.typeMismatch) return '이메일 형식을 확인해 주세요.';
+}
+
 export default function RequestForm({
   values,
   onChange,
@@ -20,12 +27,48 @@ export default function RequestForm({
   emailHelp,
   onReview,
 }: RequestFormProps) {
+  const [errors, setErrors] = useState<RequestErrors>({});
+
+  /* 신청자 정보를 수정하면 해당 오류만 해제 */
+  function changeApplicantField(field: keyof RequestErrors, value: string) {
+    onChange(field, value);
+    setErrors((previous) => (previous[field] ? { ...previous, [field]: undefined } : previous));
+  }
+
+  /* 이메일 옆 입력 확인 버튼으로 이메일만 검사 */
+  function checkEmail(event: MouseEvent<HTMLButtonElement>) {
+    const input = event.currentTarget.form?.querySelector<HTMLInputElement>('input[name="email"]');
+    const error = getEmailError(input);
+    setErrors((previous) => ({ ...previous, email: error }));
+    if (error) {
+      requestAnimationFrame(() => input?.focus());
+      return;
+    }
+    onCheckEmail();
+  }
+
+  /* 필수 입력과 이메일 형식을 검사한 뒤 확인 시트 열기 */
   function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
+    const form = event.currentTarget;
+    const emailInput = form.querySelector<HTMLInputElement>('input[name="email"]');
+    const nextErrors: RequestErrors = {
+      name: values.name.trim() ? undefined : '이름을 입력해 주세요.',
+      email: getEmailError(emailInput),
+    };
+
+    setErrors(nextErrors);
+    if (nextErrors.name || nextErrors.email) {
+      const firstInvalid = nextErrors.name
+        ? form.querySelector<HTMLInputElement>('input[name="name"]')
+        : emailInput;
+      requestAnimationFrame(() => firstInvalid?.focus());
+      return;
+    }
     onReview();
   }
   return (
-    <form className={styles.form} onSubmit={submit}>
+    <form className={styles.form} noValidate onSubmit={submit}>
       <header className={styles.intro}>
         <Badge variant="fill" tone="brand-weak" size="s">
           컴포넌트 조합 예제
@@ -41,8 +84,9 @@ export default function RequestForm({
         <legend>신청자 정보</legend>
         <ApplicantFields
           values={values}
-          onChange={onChange}
-          onCheckEmail={onCheckEmail}
+          errors={errors}
+          onChange={changeApplicantField}
+          onCheckEmail={checkEmail}
           emailHelp={emailHelp}
         />
       </fieldset>

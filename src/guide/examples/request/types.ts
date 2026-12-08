@@ -4,6 +4,7 @@ export type RequestValues = {
   service: string;
   note: string;
 };
+export type RequestErrors = { name?: string; email?: string };
 export type ChangeField = (field: keyof RequestValues, value: string) => void;
 export const serviceOptions = [
   { value: 'consultation', label: '서비스 상담' },

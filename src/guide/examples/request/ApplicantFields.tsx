@@ -1,15 +1,18 @@
+import type { MouseEventHandler } from 'react';
 import TextField from '../../../components/fields/TextField/TextField.tsx';
 import FormButton from '../../../components/buttons/FormButton/FormButton.tsx';
-import type { ChangeField, RequestValues } from './types.ts';
+import type { RequestErrors, RequestValues } from './types.ts';
 
 type ApplicantFieldsProps = {
   values: RequestValues;
-  onChange: ChangeField;
-  onCheckEmail: () => void;
+  errors: RequestErrors;
+  onChange: (field: keyof RequestErrors, value: string) => void;
+  onCheckEmail: MouseEventHandler<HTMLButtonElement>;
   emailHelp: string;
 };
 export default function ApplicantFields({
   values,
+  errors,
   onChange,
   onCheckEmail,
   emailHelp,
@@ -23,6 +26,8 @@ export default function ApplicantFields({
         placeholder="이름을 입력해 주세요"
         required
         value={values.name}
+        status={errors.name ? 'error' : 'default'}
+        helperText={errors.name}
         onValueChange={(value) => onChange('name', value)}
       />
       <TextField
@@ -34,7 +39,8 @@ export default function ApplicantFields({
         required
         value={values.email}
         onValueChange={(value) => onChange('email', value)}
-        helperText={emailHelp}
+        status={errors.email ? 'error' : 'default'}
+        helperText={errors.email ?? emailHelp}
         endAdornment={<FormButton onClick={onCheckEmail}>입력 확인</FormButton>}
       />
     </>

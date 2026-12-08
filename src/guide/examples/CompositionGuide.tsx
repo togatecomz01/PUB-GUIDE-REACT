@@ -63,8 +63,9 @@ export default function CompositionGuide() {
             바꿉니다.
           </li>
           <li>
-            <strong>내용 확인:</strong> <code>openReview()</code>가 <code>stage='review'</code>로
-            바꿉니다. 시트는 같은 입력값을 보여주며, ‘수정하기’로 돌아가도 값은 유지됩니다.
+            <strong>내용 확인:</strong> 필수 입력과 이메일 형식을 확인합니다. 오류가 있으면 입력창
+            아래에 메시지를 표시합니다. 입력이 올바르면 <code>openReview()</code>로 시트를 열고,
+            ‘수정하기’로 돌아와도 값은 유지됩니다.
           </li>
           <li>
             <strong>예제 완료:</strong> <code>complete()</code>가 <code>stage='complete'</code>로
@@ -77,8 +78,8 @@ export default function CompositionGuide() {
           </li>
         </ol>
         <p className={ui.muted}>
-          입력 확인 버튼을 누르면 연결한 함수가 실행되어 안내문구를 바꿉니다. 실제 신청·인증·저장은
-          없습니다.
+          이메일 옆 입력 확인 버튼으로 이메일만 검사할 수 있습니다. 이 화면은 입력과 확인 시트의
+          연결을 보여주는 예제입니다.
         </p>
       </details>
       <details className={ui.disclosure}>
@@ -100,7 +101,7 @@ export default function CompositionGuide() {
           <dt>useRequestExample</dt>
           <dd>입력값 · 단계 · 실행할 함수 관리</dd>
           <dt>RequestForm</dt>
-          <dd>신청자 정보 + 문의 내용 + 하단 버튼</dd>
+          <dd>신청자 정보와 문의 내용 배치 · 입력 검사와 오류 표시 연결</dd>
           <dt>ReviewSheet / CompletionModal</dt>
           <dd>공통 시트·모달에 이 화면의 내용 연결</dd>
         </dl>
