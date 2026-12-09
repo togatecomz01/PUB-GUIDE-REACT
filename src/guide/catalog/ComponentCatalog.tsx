@@ -11,6 +11,7 @@ import SearchField from '../../components/fields/SearchField/SearchField.tsx';
 import SelectField from '../../components/fields/SelectField/SelectField.tsx';
 import Tab from '../../components/tabs/Tab/Tab.tsx';
 import TabClip from '../../components/tabs/TabClip/TabClip.tsx';
+import SegmentedControl from '../../components/tabs/SegmentedControl/SegmentedControl.tsx';
 import Icon from '../../components/Icon/Icon.tsx';
 import { componentItems, componentGroups } from './catalogData.ts';
 import { PageTitle } from '../ui/GuideUi.tsx';
@@ -37,6 +38,47 @@ function Sample({ id }: { id: string }) {
     );
   if (id === 'tab') return <Tab items={items} aria-label="탭 예시" />;
   if (id === 'tabclip') return <TabClip items={items} aria-label="칩 탭 예시" />;
+  if (id === 'segmented')
+    return (
+      <SegmentedControl
+        className={styles['segmented-preview']}
+        items={items}
+        aria-label="선택 탭 예시"
+      />
+    );
+  if (id === 'modal')
+    return (
+      <div className={styles['popup-preview']}>
+        <div className={styles['modal-preview']}>
+          <strong>진행할까요?</strong>
+          <div className={styles['preview-actions']}>
+            <span>취소</span>
+            <span>확인</span>
+          </div>
+        </div>
+      </div>
+    );
+  if (id === 'bottomsheet')
+    return (
+      <div className={styles['popup-preview']}>
+        <div className={styles['sheet-preview']}>
+          <strong>계좌 선택</strong>
+          <div className={styles['preview-option']}>
+            <span>내 계좌</span>
+            <Icon name="check" size={16} />
+          </div>
+        </div>
+      </div>
+    );
+  if (id === 'toast')
+    return (
+      <div className={styles['toast-preview']}>
+        <span className={styles['toast-icon']}>
+          <Icon name="check" size={16} />
+        </span>
+        저장했어요
+      </div>
+    );
   if (id === 'badge')
     return (
       <Badge variant="fill" tone="brand-weak">
