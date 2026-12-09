@@ -1,0 +1,10 @@
+.badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  > span:last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}

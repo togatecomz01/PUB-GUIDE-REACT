@@ -10,30 +10,32 @@ export function choicePage(kind: ChoiceKind) {
   if (kind === 'radio') {
     return `import { useId, useState } from 'react';
 import Radio from '../components/selection/Radio/Radio.tsx';
+import SelectionGroup from '../components/selection/SelectionGroup/SelectionGroup.tsx';
 
 export default function ExamplePage() {
   const groupName = useId();
   const [method, setMethod] = useState('email');
 
   return (
-    <fieldset>
-      <legend>연락 방법</legend>
-      <Radio
-        name={groupName}
-        value="email"
-        label="이메일"
-        checked={method === 'email'}
-        onChange={(event) => setMethod(event.target.value)}
-      />
-      <Radio
-        name={groupName}
-        value="sms"
-        label="문자"
-        checked={method === 'sms'}
-        onChange={(event) => setMethod(event.target.value)}
-      />
+    <div>
+      <SelectionGroup legend="연락 방법" layout="horizontal">
+        <Radio
+          name={groupName}
+          label="이메일"
+          value="email"
+          checked={method === 'email'}
+          onChange={() => setMethod('email')}
+        />
+        <Radio
+          name={groupName}
+          label="문자"
+          value="sms"
+          checked={method === 'sms'}
+          onChange={() => setMethod('sms')}
+        />
+      </SelectionGroup>
       <p role="status">선택: {method === 'email' ? '이메일' : '문자'}</p>
-    </fieldset>
+    </div>
   );
 }`;
   }
@@ -95,16 +97,11 @@ export function choiceOptions(kind: ChoiceKind) {
   ];
 }
 
-export const checkboxGroupPage = `import { useId, useState } from 'react';
+export const checkboxGroupPage = `import { useState } from 'react';
 import Checkbox from '../components/selection/Checkbox/Checkbox.tsx';
-
-const options = [
-  { value: 'email', label: '이메일' },
-  { value: 'sms', label: '문자' },
-];
+import SelectionGroup from '../components/selection/SelectionGroup/SelectionGroup.tsx';
 
 export default function ExamplePage() {
-  const groupName = useId();
   const [selected, setSelected] = useState<string[]>([]);
 
   function changeOption(value: string, checked: boolean) {
@@ -114,19 +111,24 @@ export default function ExamplePage() {
   }
 
   return (
-    <fieldset>
-      <legend>알림 수신 방법 · 복수 선택</legend>
-      {options.map((option) => (
+    <div>
+      <SelectionGroup legend="알림 수신 방법" layout="horizontal">
         <Checkbox
-          key={option.value}
-          name={groupName}
-          value={option.value}
-          label={option.label}
-          checked={selected.includes(option.value)}
-          onChange={(event) => changeOption(option.value, event.target.checked)}
+          name="notifications"
+          label="이메일"
+          value="email"
+          checked={selected.includes('email')}
+          onChange={(event) => changeOption('email', event.target.checked)}
         />
-      ))}
+        <Checkbox
+          name="notifications"
+          label="문자"
+          value="sms"
+          checked={selected.includes('sms')}
+          onChange={(event) => changeOption('sms', event.target.checked)}
+        />
+      </SelectionGroup>
       <p role="status">선택 값: {selected.join(', ') || '없음'}</p>
-    </fieldset>
+    </div>
   );
 }`;

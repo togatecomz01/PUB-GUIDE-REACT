@@ -20,6 +20,7 @@ export const allComponentsTree = `src/
 │  │  └─ FieldFrame/          레이블·안내문구 공통
 │  ├─ selection/
 │  │  ├─ Checkbox/·Radio/·Switch/
+│  │  ├─ SelectionGroup/     체크박스·라디오 묶음 배치
 │  │  └─ SelectionImages/     상태별 SVG 목록·출력
 │  ├─ tabs/
 │  │  ├─ Tab/·TabClip/·SegmentedControl/
@@ -108,6 +109,11 @@ export const dependencyRows = [
     folders: 'selection/에서 사용할 컴포넌트 폴더 + selection/SelectionImages/ + utils/cx.ts',
     extra:
       'assets/styles/mixins/_selection.scss + SelectionImages/assets.ts가 참조하는 체크박스·라디오·스위치 SVG 30개',
+  },
+  {
+    component: 'SelectionGroup',
+    folders: 'selection/SelectionGroup/ + utils/cx.ts',
+    extra: '묶음 안에 넣을 Checkbox 또는 Radio와 그에 필요한 공통 스타일·SVG도 함께 복사',
   },
   {
     component: 'TextField',

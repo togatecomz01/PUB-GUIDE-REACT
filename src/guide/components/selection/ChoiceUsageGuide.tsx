@@ -26,10 +26,13 @@ export default function ChoiceUsageGuide({ kind }: { kind: ChoiceKind }) {
       </p>
       <details className={ui.disclosure}>
         <summary>선택값 관리까지 포함한 페이지 전체 예제</summary>
-        <CodeBlock label={`${name} 페이지 전체 예제`} code={choicePage(kind)} />
+        <CodeBlock
+          label={`${kind === 'radio' ? '라디오 묶음' : name} 페이지 전체 예제`}
+          code={choicePage(kind)}
+        />
         <p className={ui.muted}>
           {kind === 'radio'
-            ? '같은 name으로 묶고 각 항목에 다른 value를 줍니다. checked는 현재 선택값과 비교하고, onChange에서 event.target.value를 저장합니다. useId로 그룹 이름을 만들면 화면이 여러 번 사용되어도 다른 그룹과 섞이지 않습니다.'
+            ? 'SelectionGroup 안에 Radio를 놓고 layout으로 방향을 정합니다. 같은 묶음의 Radio에는 같은 name을 전달하세요.'
             : 'checked는 현재 선택 상태입니다. onChange에서 event.target.checked를 받아 화면의 state를 바꿉니다. 서버 저장·동의 처리 등의 업무 동작은 사용하는 페이지에서 연결합니다.'}
         </p>
       </details>
@@ -53,8 +56,8 @@ export default function ChoiceUsageGuide({ kind }: { kind: ChoiceKind }) {
         <summary>레이블 생략·초기 선택·비활성화 예시</summary>
         <p className={ui.muted}>
           label을 생략하면 문구 영역도 없어집니다. 이때 aria-label로 선택 목적을 알려주세요.
-          defaultChecked는 처음 상태만 정하며, 이후 선택은 기본 input이 관리합니다. 페이지에서
-          선택값을 관리하려면 위 전체 예제의 checked·onChange를 사용합니다.
+          defaultChecked는 처음 상태만 정하며, 이후 선택은 기본 input이 관리합니다. 페이지에서 단일
+          항목의 선택값을 관리하려면 checked·onChange를 사용합니다.
         </p>
         <div className={ui.twoColumn}>
           {choiceOptions(kind).map(({ title, code }) => (
@@ -71,7 +74,11 @@ export default function ChoiceUsageGuide({ kind }: { kind: ChoiceKind }) {
       {kind === 'checkbox' && (
         <details className={ui.disclosure}>
           <summary>여러 항목을 동시에 선택하는 페이지 예제</summary>
-          <CodeBlock label="Checkbox 복수 선택 페이지 예제" code={checkboxGroupPage} />
+          <p className={ui.muted}>
+            SelectionGroup 안에 Checkbox를 놓고 layout으로 방향을 정합니다. 선택 상태는 각
+            Checkbox의 checked와 onChange로 연결합니다.
+          </p>
+          <CodeBlock label="체크박스 묶음 복수 선택 페이지 예제" code={checkboxGroupPage} />
         </details>
       )}
     </section>

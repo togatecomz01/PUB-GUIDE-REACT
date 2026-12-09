@@ -45,7 +45,8 @@ export function CodeBlock({
   language?: string;
   compact?: boolean;
 }) {
-  const [message, setMessage] = useState('');
+  const [copyResult, setCopyResult] = useState({ code: '', message: '' });
+  const message = copyResult.code === code ? copyResult.message : '';
   const [expanded, setExpanded] = useState(!compact);
   const id = useId();
   const fileLabel: Record<string, string> = {
@@ -60,10 +61,10 @@ export function CodeBlock({
   async function copy() {
     try {
       await navigator.clipboard.writeText(code);
-      setMessage('복사했어요');
+      setCopyResult({ code, message: '복사했어요' });
     } catch {
       setExpanded(true);
-      setMessage('복사할 코드를 직접 선택해 주세요');
+      setCopyResult({ code, message: '복사할 코드를 직접 선택해 주세요' });
     }
   }
   return (

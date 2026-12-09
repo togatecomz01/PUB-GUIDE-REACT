@@ -1,0 +1,273 @@
+@use '../../../assets/styles/tokens/primitives' as *;
+@use '../../../assets/styles/tokens/semantic-colors' as *;
+
+.toolbar,
+.block-actions,
+.code-views,
+.item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolbar {
+  margin-bottom: 20px;
+
+  a {
+    margin-left: 8px;
+    color: $text-brand;
+    font-size: $font-size-14;
+  }
+}
+
+.workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 405px);
+  align-items: start;
+  gap: 20px;
+
+  h2 {
+    margin: 0 0 12px;
+    font-size: $font-size-18;
+    line-height: 1.45;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: $font-size-16;
+  }
+}
+
+.toolbar,
+.editor,
+.code-views {
+  button {
+    min-height: 36px;
+    padding: 6px 10px;
+    border: 1px solid $border-default;
+    border-radius: $radius-8;
+    background: $bg-surface;
+    color: $text-strong;
+    font: inherit;
+    font-size: $font-size-14;
+    cursor: pointer;
+
+    &:disabled {
+      color: $text-disabled;
+      cursor: default;
+    }
+
+    &[aria-pressed='true'] {
+      border-color: $border-selected;
+      background: $fill-brand-weak;
+      color: $text-brand;
+    }
+  }
+}
+
+.editor,
+.preview,
+.source {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid $border-default;
+  border-radius: $radius-12;
+  background: $bg-surface;
+}
+
+.source {
+  grid-column: 1 / -1;
+
+  > p {
+    margin: 0 0 12px;
+    color: $text-secondary;
+    font-size: $font-size-14;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+}
+
+.code-views {
+  margin-bottom: 12px;
+}
+
+.source-code {
+  max-height: 560px;
+  overflow: auto;
+}
+
+.editor {
+  label:not(.toggle) {
+    display: grid;
+    min-width: 0;
+    gap: 4px;
+    color: $text-default;
+    font-size: $font-size-14;
+  }
+
+  input:not([type='checkbox']),
+  select {
+    width: 100%;
+    min-width: 0;
+    min-height: 36px;
+    padding: 6px 8px;
+    border: 1px solid $border-default;
+    border-radius: $radius-8;
+    background: $bg-surface;
+    color: $text-strong;
+    font: inherit;
+  }
+
+  button.primary {
+    border-color: $fill-brand;
+    background: $fill-brand;
+    color: $text-inverse;
+  }
+}
+
+.add-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px;
+}
+
+.block-list {
+  display: flex;
+  flex-direction: column;
+  max-height: 220px;
+  gap: 4px;
+  margin: 12px 0 16px;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+
+  button {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    text-align: left;
+  }
+
+  small {
+    min-width: 0;
+    overflow: hidden;
+    color: $text-secondary;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.options {
+  padding-top: 12px;
+  border-top: 1px solid $border-default;
+}
+
+.block-actions {
+  margin: 8px 0 12px;
+}
+
+.option-fields,
+.item-options,
+.item-option {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 10px;
+}
+
+.option-fields {
+  max-height: 390px;
+  padding: 3px 4px 4px;
+  overflow-y: auto;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: $font-size-14;
+}
+
+.list-option,
+.item-option {
+  min-width: 0;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid $border-default;
+  border-radius: $radius-8;
+  font-size: $font-size-14;
+}
+
+.item-actions {
+  justify-content: space-between;
+}
+
+.preview {
+  background: $bg-subtle;
+
+  h2 {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  small {
+    color: $text-secondary;
+    font-size: $font-size-12;
+    font-weight: $font-weight-400;
+  }
+
+  iframe {
+    display: block;
+    width: 100%;
+    max-width: 375px;
+    height: 620px;
+    margin: 0 auto;
+    border: 1px solid $border-default;
+    border-radius: $radius-8;
+    background: $bg-surface;
+  }
+}
+
+.canvas {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  min-width: 0;
+  padding: 16px;
+  background: $bg-surface;
+  color: $text-strong;
+  font-family: 'Pretendard', sans-serif;
+}
+
+.canvas-empty {
+  margin: 4px 0;
+  color: $text-secondary;
+  font-size: $font-size-14;
+}
+
+@media (min-width: 1440px) {
+  .workbench {
+    grid-template-columns: minmax(240px, 1fr) minmax(285px, 405px) minmax(240px, 1.05fr);
+  }
+
+  .source {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .preview iframe {
+    height: 500px;
+  }
+}
