@@ -84,7 +84,7 @@ import TextField from '../components/mobile/fields/TextField/TextField.tsx';
 import Tab from '../components/mobile/tabs/Tab/Tab.tsx';
 ```
 
-기존 공통 스타일이 있는 프로젝트는 초기화·폰트 로드가 중복되지 않게 합칩니다. 필요한 컴포넌트만 복사할 경우 가이드의 **가져다 쓰기** 표에서 함께 필요한 파일을 확인합니다. SCSS Modules를 처리할 수 있는 환경이 필요합니다. Icon을 사용하는 경우 `src/components/common/Icon/` 전체와 `src/assets/icons/`의 기본 SVG 및 `24/` 폴더를 함께 복사합니다. 빌드 환경에서 `?raw`로 가져온 SVG를 문자열로 처리할 수 있어야 합니다.
+기존 공통 스타일이 있는 프로젝트는 초기화·폰트 로드가 중복되지 않게 합칩니다. 필요한 컴포넌트만 복사할 경우 가이드의 **가져다 쓰기** 표에서 함께 필요한 파일을 확인합니다. SCSS Modules를 처리할 수 있는 환경이 필요합니다. Icon을 사용하는 경우 `src/components/common/Icon/` 전체와 `src/assets/icons/` 바로 아래의 `ico_*.svg` 전체를 함께 복사합니다. 모바일과 PC는 아이콘마다 SVG 하나를 공유하고 `size`로 표시 크기를 지정합니다. 빌드 환경에서 `?raw`로 가져온 SVG를 문자열로 처리할 수 있어야 합니다.
 
 `src/guide/`는 가이드 실행용 코드입니다. UI를 가져다 사용하는 프로젝트에는 복사할 필요가 없습니다. 이 저장소의 가이드 자체를 실행하려면 현재 `App.tsx`가 불러오는 `src/guide/`를 유지합니다. 가이드에서 예제 파일을 불러올 때는 Vite의 `import.meta.glob`을 사용합니다.
 

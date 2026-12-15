@@ -35,7 +35,6 @@ export const allComponentsTree = `src/
 └─ assets/
    ├─ icons/
    │  ├─ ico_*.svg             일반 73 + Header 전용 5 SVG
-   │  ├─ 24/                   24px 전용 원본 7개
    │  ├─ selection/            체크박스·라디오·스위치·계좌형 바텀시트 상태 SVG
    │  └─ fields/               입력창 아이콘과 추가 구현용 SVG
    ├─ fonts/                   Pretendard 400·500·600·700 + 라이선스
@@ -67,23 +66,23 @@ export const dependencyRows = [
   {
     component: 'Icon',
     folders: 'components/common/Icon/ + utils/cx.ts',
-    extra: 'assets/icons/의 ico_*.svg와 24/. iconSources.ts에서 SVG를 ?raw로 가져옵니다.',
+    extra: 'assets/icons/ico_*.svg 전체. iconSources.ts에서 이름마다 SVG 하나를 ?raw로 가져옵니다.',
   },
   {
     component: 'TextButton',
     folders: 'buttons/TextButton/ + components/common/Icon/ + utils/cx.ts',
-    extra: 'assets/icons/의 ico_*.svg와 24/',
+    extra: 'assets/icons/ico_*.svg',
   },
   {
     component: 'Toast / Header / Accordion',
     folders: '사용할 컴포넌트 폴더 + components/common/Icon/ + utils/cx.ts',
-    extra: 'assets/icons/의 ico_*.svg와 24/',
+    extra: 'assets/icons/ico_*.svg',
   },
   {
     component: 'Modal',
     folders:
       'Modal/ + buttons/Button/ + buttons/TextButton/ + components/common/Icon/ + utils/cx.ts + hooks/useDialog.ts',
-    extra: 'assets/icons/의 ico_*.svg와 24/',
+    extra: 'assets/icons/ico_*.svg',
   },
   {
     component: 'BottomCTA',
@@ -100,12 +99,12 @@ export const dependencyRows = [
   {
     component: 'Tooltip',
     folders: 'Tooltip/ + components/common/Icon/ + utils/cx.ts',
-    extra: 'assets/icons/의 ico_*.svg와 24/',
+    extra: 'assets/icons/ico_*.svg',
   },
   {
     component: 'Keypad',
     folders: 'Keypad/ + buttons/FormButton/ + components/common/Icon/ + utils/cx.ts',
-    extra: 'assets/icons/의 ico_*.svg와 24/',
+    extra: 'assets/icons/ico_*.svg',
   },
   {
     component: 'Checkbox / Radio / Switch',
@@ -123,25 +122,25 @@ export const dependencyRows = [
     folders:
       'fields/TextField/ 전체(InputBody/ 포함) + fields/FieldFrame/ + buttons/FormButton/ + components/common/Icon/ + utils/cx.ts + hooks/useValue.ts',
     extra:
-      'assets/icons/의 ico_*.svg와 24/와 assets/icons/fields/ico_input_clear_focus.svg. endAdornment에 쓰는 컴포넌트도 함께 복사',
+      'assets/icons/ico_*.svg와 assets/icons/fields/ico_input_clear_focus.svg. endAdornment에 쓰는 컴포넌트도 함께 복사',
   },
   {
     component: 'SelectField',
     folders:
       'fields/SelectField/ + fields/TextField/TextField.module.scss + fields/FieldFrame/ + components/common/Icon/ + utils/cx.ts + hooks/useValue.ts',
-    extra: 'assets/icons/의 ico_*.svg와 24/. TextField.tsx·InputBody·FormButton은 불필요',
+    extra: 'assets/icons/ico_*.svg. TextField.tsx·InputBody·FormButton은 불필요',
   },
   {
     component: 'SearchField',
     folders:
       'fields/SearchField/ + fields/FieldFrame/ + components/common/Icon/ + utils/cx.ts + hooks/useValue.ts',
-    extra: 'assets/icons/의 ico_*.svg와 24/와 assets/icons/fields/ico_input_clear_focus.svg',
+    extra: 'assets/icons/ico_*.svg와 assets/icons/fields/ico_input_clear_focus.svg',
   },
   {
     component: 'Tab / TabClip / SegmentedControl',
     folders: 'tabs/에서 사용할 컴포넌트 폴더 + tabs/TabList/ + utils/cx.ts + hooks/useValue.ts',
     extra:
-      'SegmentedControl에만 components/common/Icon/ + assets/icons/의 ico_*.svg와 24/ 추가. Tab·TabClip은 SVG 파일이 필요하지 않음',
+      'SegmentedControl에만 components/common/Icon/ + assets/icons/ico_*.svg 추가. Tab·TabClip은 SVG 파일이 필요하지 않음',
   },
 ];
 

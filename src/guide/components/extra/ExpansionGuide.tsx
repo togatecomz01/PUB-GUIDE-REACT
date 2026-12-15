@@ -241,7 +241,8 @@ function ExpansionPage({
       />
       {id === 'icon' && (
         <p className={ui.muted}>
-          모바일은 16·20·24·32px, PC는 20·24·28·32px을 사용합니다.{' '}
+          모바일과 PC에서 같은 SVG를 사용합니다. <code>size</code>는 모바일 16·20·24·32px, PC
+          20·24·28·32px 중에서 고르세요.{' '}
           <a
             href="https://www.figma.com/design/0OMe4X8257AAX8oNXnj3dp/TDS-%C2%B7PC?node-id=2-1937"
             target="_blank"

@@ -29,9 +29,9 @@ export default function TransferGuide() {
         </p>
         <p className={ui.muted}>
           모바일과 PC에서 아이콘을 쓰려면 <code>src/components/common/Icon/</code>과{' '}
-          <code>src/assets/icons/</code>의 기본 SVG 및 <code>24/</code> 폴더,{' '}
-          <code>src/utils/cx.ts</code>와 공통 스타일을 함께 가져오세요.{' '}
-          <a href="#icon">공통 아이콘 보기 →</a>
+          <code>src/assets/icons/</code> 바로 아래의 <code>ico_*.svg</code> 전체,{' '}
+          <code>src/utils/cx.ts</code>와 공통 스타일을 함께 가져오세요. 크기는 <code>size</code>로
+          지정합니다. <a href="#icon">공통 아이콘 보기 →</a>
         </p>
         <ol className={ui.checkList}>
           <li>

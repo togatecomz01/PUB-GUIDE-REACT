@@ -1,4 +1,4 @@
-import { iconSources, iconSources24 } from './iconSources.ts';
+import { iconSources } from './iconSources.ts';
 import { cx } from '../../../utils/cx.ts';
 import styles from './Icon.module.scss';
 
@@ -14,7 +14,7 @@ export type IconProps = {
 };
 /* 이름에 맞는 SVG를 지정한 크기로 표시 */
 export default function Icon({ name, size = 20, label, className }: IconProps) {
-  const svg = size === 24 ? (iconSources24[name] ?? iconSources[name]) : iconSources[name];
+  const svg = iconSources[name];
   const source = svg?.replace(/#222222|#1E1E1E/gi, 'currentColor') ?? '';
   return (
     <span

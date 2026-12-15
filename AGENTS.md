@@ -9,8 +9,8 @@
 
 ## 폴더 역할
 
-- `src/components/common/`은 모바일·PC 공통 UI입니다. Icon은 `common/Icon/`에서 가져오고 24px 전용 원본은 `src/assets/icons/24/`에 둡니다.
-- `src/components/pc/`: PC용 UI. 버튼은 `pc/buttons/Button/`에 두고 모바일과 CSS 클래스가 겹치지 않도록 `PcButton.module.scss`를 사용합니다.
+- `src/components/common/`은 모바일·PC 공통 UI입니다. Icon은 `common/Icon/`에서 가져옵니다. 아이콘 이름마다 `src/assets/icons/`의 SVG 하나를 공통으로 사용하고 크기는 `size`로 지정합니다.
+- `src/components/pc/`: PC용 UI. 버튼은 `pc/buttons/`에서 종류별 폴더로 나눕니다. 모바일과 CSS 클래스가 겹치지 않도록 스타일 파일 이름에 Pc를 붙입니다(예: `PcFormButton.module.scss`).
 - `src/components/mobile/`: 페이지에서 직접 사용하는 모바일 UI. TSX와 해당 컴포넌트의 `module.scss`를 함께 둡니다.
 - Button·TextButton·FormButton은 `components/mobile/buttons/`에 둡니다. 최상위 클래스는 `.button`·`.text-button`·`.form-button`을 사용합니다.
 - 입력창은 `components/mobile/fields/`, 체크박스·라디오·스위치는 `components/mobile/selection/`, 탭은 `components/mobile/tabs/`에 둡니다. 여러 컴포넌트가 함께 쓰는 보조 부품은 같은 그룹에 둡니다.

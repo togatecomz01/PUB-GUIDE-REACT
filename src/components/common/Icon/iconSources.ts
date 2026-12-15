@@ -77,14 +77,6 @@ import iconUsers from '../../../assets/icons/ico_users.svg?raw';
 import iconZoomIn from '../../../assets/icons/ico_zoom_in.svg?raw';
 import iconZoomOut from '../../../assets/icons/ico_zoom_out.svg?raw';
 
-import iconUser24 from '../../../assets/icons/24/ico_user.svg?raw';
-import iconEnvelope24 from '../../../assets/icons/24/ico_envelope.svg?raw';
-import iconPhone24 from '../../../assets/icons/24/ico_phone.svg?raw';
-import iconPackage24 from '../../../assets/icons/24/ico_package.svg?raw';
-import iconMessage24 from '../../../assets/icons/24/ico_message.svg?raw';
-import iconUsers24 from '../../../assets/icons/24/ico_users.svg?raw';
-import iconPieChart24 from '../../../assets/icons/24/ico_pie_chart.svg?raw';
-
 export const iconSources = {
   alert_circle: iconAlertCircle,
   alert_triangle: iconAlertTriangle,
@@ -164,15 +156,4 @@ export const iconSources = {
   users: iconUsers,
   zoom_in: iconZoomIn,
   zoom_out: iconZoomOut,
-};
-
-// 24px 전용 원본이 있으면 확대할 때도 시안의 선 굵기를 유지합니다.
-export const iconSources24: Partial<Record<keyof typeof iconSources, string>> = {
-  user: iconUser24,
-  envelope: iconEnvelope24,
-  phone: iconPhone24,
-  package: iconPackage24,
-  message: iconMessage24,
-  users: iconUsers24,
-  pie_chart: iconPieChart24,
 };

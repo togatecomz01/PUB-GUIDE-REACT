@@ -15,7 +15,7 @@ export const expansionPages = [
     example: 'Icon',
     notes: [
       '파일명은 ico_ 접두사와 소문자·밑줄을 사용합니다. name=search는 ico_search.svg, name=header-back은 ico_header_back.svg에 연결됩니다.',
-      'size를 생략하면 20px로 표시합니다. size={24}일 때 전용 원본이 있으면 assets/icons/24/에서 가져옵니다.',
+      '아이콘마다 SVG 하나를 사용합니다. size를 바꾸면 선 굵기도 함께 바뀝니다. 기본 크기는 20px입니다.',
       '#222222와 #1E1E1E를 currentColor로 연결합니다. del의 회색 배경·흰색 X처럼 다른 색은 원본 그대로 유지됩니다.',
       '텍스트와 함께 쓰는 장식 아이콘은 label을 생략합니다. 단독 의미가 있으면 label 또는 부모 버튼의 aria-label을 제공합니다.',
     ],
