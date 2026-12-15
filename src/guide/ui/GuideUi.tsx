@@ -4,24 +4,19 @@ import { componentItems } from '../catalog/catalogData.ts';
 import type { ReactNode } from 'react';
 import { figmaLink } from '../colors/foundations.ts';
 
-export function SourceLink({ node }: { node: string }) {
-  return (
-    <a className={styles.source} href={figmaLink(node)} target="_blank" rel="noreferrer">
-      디자인 원본 ↗
-    </a>
-  );
-}
-
 export function PageTitle({
   title,
   description,
   node,
+  sourceUrl,
 }: {
   number?: string;
   title: string;
   description: string;
   node?: string;
+  sourceUrl?: string;
 }) {
+  const designUrl = sourceUrl ?? (node && figmaLink(node));
   const component = componentItems.find((item) => item.code === title.replace(/[<>]/g, ''));
   return (
     <header className={styles.title}>
@@ -29,7 +24,11 @@ export function PageTitle({
       <h1>{component?.label ?? title}</h1>
       {component && <code className={styles.componentName}>{'<' + component.code + ' />'}</code>}
       <p>{component?.description ?? description}</p>
-      {node && <SourceLink node={node} />}
+      {designUrl && (
+        <a className={styles.source} href={designUrl} target="_blank" rel="noreferrer">
+          디자인 원본 ↗
+        </a>
+      )}
     </header>
   );
 }

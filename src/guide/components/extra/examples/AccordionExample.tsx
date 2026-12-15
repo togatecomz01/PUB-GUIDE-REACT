@@ -1,4 +1,4 @@
-import Accordion from '../../../../components/Accordion/Accordion.tsx';
+import Accordion from '../../../../components/mobile/Accordion/Accordion.tsx';
 export default function AccordionExample() {
   return (
     // 가이드 예제에서 아코디언을 세로로 배치합니다.

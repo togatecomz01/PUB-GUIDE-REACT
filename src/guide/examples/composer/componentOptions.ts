@@ -1,4 +1,4 @@
-import { iconNames } from '../../../components/Icon/Icon.tsx';
+import { iconNames, iconSizes } from '../../../components/common/Icon/Icon.tsx';
 import { componentItems } from '../../catalog/catalogData.ts';
 
 export type Item = {
@@ -268,7 +268,7 @@ export const definitions = {
   ]),
   icon: define('Icon', 'Icon', [
     select('name', '아이콘 이름', 'check', iconNames),
-    select('size', '크기(px)', 24, [16, 20, 24, 32]),
+    select('size', '크기(px)', 24, iconSizes),
     label(''),
   ]),
   header: define('Header', 'Header', [

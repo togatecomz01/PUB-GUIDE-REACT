@@ -21,10 +21,22 @@ export default function TransferGuide() {
       />
       <section className={ui.section} aria-labelledby="project-transfer">
         <h2 id="project-transfer">새 프로젝트에서 시작하는 순서</h2>
+        <p className={ui.muted}>
+          PC 버튼은 <code>src/components/pc/buttons/Button/</code> 폴더와{' '}
+          <code>src/utils/cx.ts</code>, 공통 <code>src/assets/styles/</code>와{' '}
+          <code>src/assets/fonts/</code>를 가져와 아래 2단계부터 진행하세요.{' '}
+          <a href="#pc-button">PC 버튼 예제 보기 →</a>
+        </p>
+        <p className={ui.muted}>
+          모바일과 PC에서 아이콘을 쓰려면 <code>src/components/common/Icon/</code>과{' '}
+          <code>src/assets/icons/</code>의 기본 SVG 및 <code>24/</code> 폴더,{' '}
+          <code>src/utils/cx.ts</code>와 공통 스타일을 함께 가져오세요.{' '}
+          <a href="#icon">공통 아이콘 보기 →</a>
+        </p>
         <ol className={ui.checkList}>
           <li>
-            <strong>공통 파일 복사:</strong> components/·hooks/·utils/ 전체, assets/의 icons/ 전체와
-            fonts/, 공통 styles 파일을 가져옵니다.
+            <strong>모바일 파일 복사:</strong> components/mobile/·components/common/·hooks/·utils/
+            전체, assets/의 icons/ 전체와 fonts/, 공통 styles 파일을 가져옵니다.
           </li>
           <li>
             <strong>스타일 연결:</strong> main.tsx에서{' '}
@@ -38,18 +50,19 @@ export default function TransferGuide() {
           guide/는 안내와 실행 예제 전용입니다. 실제 프로젝트 화면은 pages/에 작성합니다. 파일은
           TSX=화면, TS=값·동작·타입, SCSS=모양·배치로 구분합니다.
         </p>
-        <CodeBlock label="가져올 공통 폴더" language="TEXT" code={allComponentsTree} />
+        <CodeBlock label="모바일에 가져올 폴더" language="TEXT" code={allComponentsTree} />
         <p className={ui.muted}>
           화면 예제의 RequestPage·RequestForm·useRequestExample·화면용 SCSS는 새 화면에 맞춰
           작성·수정합니다. 가이드 화면 자체는 복사하지 않습니다.
         </p>
         <p className={ui.muted}>
-          버튼은 components/buttons/, 입력창은 components/fields/, 체크박스·라디오·스위치는
-          components/selection/, 탭은 components/tabs/에서 찾아 가져옵니다. 전체를 복사할 때는 각
-          폴더의 보조 부품과 internal/ActionButtons/도 포함합니다. 탭의 드래그 훅은 TabList/에,
-          체크박스·라디오·스위치의 SVG 목록은 SelectionImages/assets.ts에 있습니다. 세 컴포넌트의
-          공통 스타일은 assets/styles/mixins/_selection.scss에 있습니다. 아이콘 파일명은 ico_
-          접두사와 소문자·밑줄로 통일합니다.
+          버튼은 components/mobile/buttons/, 입력창은 components/mobile/fields/,
+          체크박스·라디오·스위치는 components/mobile/selection/, 탭은 components/mobile/tabs/에서
+          찾아 가져옵니다. 전체를 복사할 때는 각 폴더의 보조 부품과 internal/ActionButtons/도
+          포함합니다. 탭의 드래그 훅은 TabList/에, 체크박스·라디오·스위치의 SVG 목록은
+          SelectionImages/assets.ts에 있습니다. 세 컴포넌트의 공통 스타일은
+          assets/styles/mixins/_selection.scss에 있습니다. 아이콘 파일명은 ico_ 접두사와
+          소문자·밑줄로 통일합니다.
           <a href="#icon"> 아이콘 역할·추가 방법 →</a>
         </p>
         <details className={ui.disclosure}>
@@ -87,8 +100,8 @@ export default function TransferGuide() {
             아래 코드는 이 파일들을 사용하는 컴포넌트(TSX) 내부의 핵심 부분입니다. import는 파일
             상단에, 훅 호출은 컴포넌트 함수의 최상단에 둡니다. 조건문·반복문·클릭 함수 안에서 훅을
             호출하지 않습니다. 각 예시는 주석에 적힌 컴포넌트 파일 기준입니다. 예를 들어
-            fields/TextField/에서는 ../../../hooks/를, pages/ 바로 아래에서는 ../hooks/를
-            사용합니다.
+            components/mobile/fields/TextField/에서는 ../../../../hooks/를, pages/ 바로 아래에서는
+            ../hooks/를 사용합니다.
           </p>
           {commonCodeRows.map((row) => (
             <div key={row.file}>
@@ -141,7 +154,8 @@ export default function TransferGuide() {
           <p className={ui.muted}>
             기본 색상, 크기, 글자 굵기는 <code>assets/styles/tokens/_primitives.scss</code>에
             있습니다. 용도별 색상은 <code>assets/styles/tokens/_semantic-colors.scss</code>에
-            있습니다. 컴포넌트를 가져올 때 두 파일을 함께 복사합니다.
+            있습니다. 모바일 폴더는 components/mobile/ 기준이며 Icon은 components/common/Icon/에
+            있습니다. 컴포넌트를 가져올 때 두 토큰 파일도 함께 복사합니다.
           </p>
           <div className={ui.tableWrap}>
             <table className={ui.table}>

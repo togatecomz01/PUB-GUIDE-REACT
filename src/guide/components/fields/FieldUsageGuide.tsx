@@ -1,7 +1,7 @@
-import inputBodySource from '../../../components/fields/TextField/InputBody/InputBody.tsx?raw';
-import textFieldSource from '../../../components/fields/TextField/TextField.tsx?raw';
-import searchFieldSource from '../../../components/fields/SearchField/SearchField.tsx?raw';
-import selectFieldSource from '../../../components/fields/SelectField/SelectField.tsx?raw';
+import inputBodySource from '../../../components/mobile/fields/TextField/InputBody/InputBody.tsx?raw';
+import textFieldSource from '../../../components/mobile/fields/TextField/TextField.tsx?raw';
+import searchFieldSource from '../../../components/mobile/fields/SearchField/SearchField.tsx?raw';
+import selectFieldSource from '../../../components/mobile/fields/SelectField/SelectField.tsx?raw';
 import { CodeBlock } from '../../ui/GuideUi.tsx';
 import {
   fieldSnippet,

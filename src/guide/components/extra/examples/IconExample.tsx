@@ -1,4 +1,4 @@
-import Icon from '../../../../components/Icon/Icon.tsx';
+import Icon from '../../../../components/common/Icon/Icon.tsx';
 export default function IconExample() {
   return (
     // 가이드 예제에서 여러 아이콘의 크기와 색상을 함께 보여줍니다.
@@ -11,7 +11,9 @@ export default function IconExample() {
         color: '#3182f6',
       }}
     >
-      <Icon name="search" size={24} label="검색" />
+      <Icon name="envelope" size={20} label="편지" />
+      <Icon name="message" size={24} label="대화" />
+      <Icon name="user" size={28} label="사용자" />
       <button type="button" aria-label="닫기">
         <Icon name="close" size={20} />
       </button>

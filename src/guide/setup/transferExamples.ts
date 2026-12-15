@@ -13,26 +13,29 @@ export const foundationFiles = [
 ];
 export const allComponentsTree = `src/
 ├─ components/
-│  ├─ buttons/                 Button·TextButton·FormButton
-│  ├─ fields/
-│  │  ├─ TextField/InputBody/  입력 유형별 내용
-│  │  ├─ SearchField/·SelectField/
-│  │  └─ FieldFrame/          레이블·안내문구 공통
-│  ├─ selection/
-│  │  ├─ Checkbox/·Radio/·Switch/
-│  │  ├─ SelectionGroup/     체크박스·라디오 묶음 배치
-│  │  └─ SelectionImages/     상태별 SVG 목록·출력
-│  ├─ tabs/
-│  │  ├─ Tab/·TabClip/·SegmentedControl/
-│  │  └─ TabList/             탭 선택·키보드 이동·가로 드래그
-│  ├─ BottomSheet/SheetOptions/ 은행·계좌 선택 목록
-│  ├─ BottomCTA/·Badge/·…
-│  └─ internal/ActionButtons/  BottomCTA·BottomSheet 공통 버튼 배치
+│  ├─ common/Icon/             모바일·PC 공통 아이콘
+│  └─ mobile/
+│     ├─ buttons/                 Button·TextButton·FormButton
+│     ├─ fields/
+│     │  ├─ TextField/InputBody/  입력 유형별 내용
+│     │  ├─ SearchField/·SelectField/
+│     │  └─ FieldFrame/          레이블·안내문구 공통
+│     ├─ selection/
+│     │  ├─ Checkbox/·Radio/·Switch/
+│     │  ├─ SelectionGroup/     체크박스·라디오 묶음 배치
+│     │  └─ SelectionImages/     상태별 SVG 목록·출력
+│     ├─ tabs/
+│     │  ├─ Tab/·TabClip/·SegmentedControl/
+│     │  └─ TabList/             탭 선택·키보드 이동·가로 드래그
+│     ├─ BottomSheet/SheetOptions/ 은행·계좌 선택 목록
+│     ├─ BottomCTA/·Badge/·…
+│     └─ internal/ActionButtons/  BottomCTA·BottomSheet 공통 버튼 배치
 ├─ hooks/                      useValue.ts·useDialog.ts
 ├─ utils/                      cx.ts (클래스 조합)
 └─ assets/
    ├─ icons/
-   │  ├─ ico_*.svg             일반 66 + Header 전용 5 SVG
+   │  ├─ ico_*.svg             일반 73 + Header 전용 5 SVG
+   │  ├─ 24/                   24px 전용 원본 7개
    │  ├─ selection/            체크박스·라디오·스위치·계좌형 바텀시트 상태 SVG
    │  └─ fields/               입력창 아이콘과 추가 구현용 SVG
    ├─ fonts/                   Pretendard 400·500·600·700 + 라이선스
@@ -63,24 +66,24 @@ export const dependencyRows = [
   },
   {
     component: 'Icon',
-    folders: 'Icon/ + utils/cx.ts',
-    extra: 'assets/icons/의 ico_*.svg. iconSources.ts에서 SVG를 ?raw로 가져옵니다.',
+    folders: 'components/common/Icon/ + utils/cx.ts',
+    extra: 'assets/icons/의 ico_*.svg와 24/. iconSources.ts에서 SVG를 ?raw로 가져옵니다.',
   },
   {
     component: 'TextButton',
-    folders: 'buttons/TextButton/ + Icon/ + utils/cx.ts',
-    extra: 'assets/icons/의 ico_*.svg',
+    folders: 'buttons/TextButton/ + components/common/Icon/ + utils/cx.ts',
+    extra: 'assets/icons/의 ico_*.svg와 24/',
   },
   {
     component: 'Toast / Header / Accordion',
-    folders: '사용할 컴포넌트 폴더 + Icon/ + utils/cx.ts',
-    extra: 'assets/icons/의 ico_*.svg',
+    folders: '사용할 컴포넌트 폴더 + components/common/Icon/ + utils/cx.ts',
+    extra: 'assets/icons/의 ico_*.svg와 24/',
   },
   {
     component: 'Modal',
     folders:
-      'Modal/ + buttons/Button/ + buttons/TextButton/ + Icon/ + utils/cx.ts + hooks/useDialog.ts',
-    extra: 'assets/icons/의 ico_*.svg',
+      'Modal/ + buttons/Button/ + buttons/TextButton/ + components/common/Icon/ + utils/cx.ts + hooks/useDialog.ts',
+    extra: 'assets/icons/의 ico_*.svg와 24/',
   },
   {
     component: 'BottomCTA',
@@ -96,13 +99,13 @@ export const dependencyRows = [
   },
   {
     component: 'Tooltip',
-    folders: 'Tooltip/ + Icon/ + utils/cx.ts',
-    extra: 'assets/icons/의 ico_*.svg',
+    folders: 'Tooltip/ + components/common/Icon/ + utils/cx.ts',
+    extra: 'assets/icons/의 ico_*.svg와 24/',
   },
   {
     component: 'Keypad',
-    folders: 'Keypad/ + buttons/FormButton/ + Icon/ + utils/cx.ts',
-    extra: 'assets/icons/의 ico_*.svg',
+    folders: 'Keypad/ + buttons/FormButton/ + components/common/Icon/ + utils/cx.ts',
+    extra: 'assets/icons/의 ico_*.svg와 24/',
   },
   {
     component: 'Checkbox / Radio / Switch',
@@ -118,26 +121,27 @@ export const dependencyRows = [
   {
     component: 'TextField',
     folders:
-      'fields/TextField/ 전체(InputBody/ 포함) + fields/FieldFrame/ + buttons/FormButton/ + Icon/ + utils/cx.ts + hooks/useValue.ts',
+      'fields/TextField/ 전체(InputBody/ 포함) + fields/FieldFrame/ + buttons/FormButton/ + components/common/Icon/ + utils/cx.ts + hooks/useValue.ts',
     extra:
-      'assets/icons/의 ico_*.svg와 assets/icons/fields/ico_input_clear_focus.svg. endAdornment에 쓰는 컴포넌트도 함께 복사',
+      'assets/icons/의 ico_*.svg와 24/와 assets/icons/fields/ico_input_clear_focus.svg. endAdornment에 쓰는 컴포넌트도 함께 복사',
   },
   {
     component: 'SelectField',
     folders:
-      'fields/SelectField/ + fields/TextField/TextField.module.scss + fields/FieldFrame/ + Icon/ + utils/cx.ts + hooks/useValue.ts',
-    extra: 'assets/icons/의 ico_*.svg. TextField.tsx·InputBody·FormButton은 불필요',
+      'fields/SelectField/ + fields/TextField/TextField.module.scss + fields/FieldFrame/ + components/common/Icon/ + utils/cx.ts + hooks/useValue.ts',
+    extra: 'assets/icons/의 ico_*.svg와 24/. TextField.tsx·InputBody·FormButton은 불필요',
   },
   {
     component: 'SearchField',
-    folders: 'fields/SearchField/ + fields/FieldFrame/ + Icon/ + utils/cx.ts + hooks/useValue.ts',
-    extra: 'assets/icons/의 ico_*.svg와 assets/icons/fields/ico_input_clear_focus.svg',
+    folders:
+      'fields/SearchField/ + fields/FieldFrame/ + components/common/Icon/ + utils/cx.ts + hooks/useValue.ts',
+    extra: 'assets/icons/의 ico_*.svg와 24/와 assets/icons/fields/ico_input_clear_focus.svg',
   },
   {
     component: 'Tab / TabClip / SegmentedControl',
     folders: 'tabs/에서 사용할 컴포넌트 폴더 + tabs/TabList/ + utils/cx.ts + hooks/useValue.ts',
     extra:
-      'SegmentedControl에만 Icon/ + assets/icons/의 ico_*.svg 추가. Tab·TabClip은 SVG 파일이 필요하지 않음',
+      'SegmentedControl에만 components/common/Icon/ + assets/icons/의 ico_*.svg와 24/ 추가. Tab·TabClip은 SVG 파일이 필요하지 않음',
   },
 ];
 
@@ -147,10 +151,10 @@ export const commonCodeRows = [
     when: '여러 클래스나 조건부 클래스를 합칠 때. 페이지에서도 직접 사용할 수 있습니다.',
     usedBy: 'FormButton·Checkbox 등 여러 컴포넌트',
     note: '기본 클래스와 페이지에서 전달한 className을 합칩니다. false·undefined는 제외합니다. 클래스 하나면 cx 없이 작성해도 됩니다.',
-    code: "import { cx } from '../../../utils/cx.ts';\n\n// buttons/FormButton/FormButton.tsx 내부: styles는 SCSS Modules, className은 전달받은 속성입니다.\n<button className={cx(styles['form-button'], className)}>확인</button>\n\n// cx('button', undefined) → 'button'\n// cx('button', 'wide') → 'button wide'",
+    code: "import { cx } from '../../../../utils/cx.ts';\n\n// components/mobile/buttons/FormButton/FormButton.tsx 내부: styles는 SCSS Modules, className은 전달받은 속성입니다.\n<button className={cx(styles['form-button'], className)}>확인</button>\n\n// cx('button', undefined) → 'button'\n// cx('button', 'wide') → 'button wide'",
   },
   {
-    file: 'components/selection/SelectionImages/assets.ts',
+    file: 'components/mobile/selection/SelectionImages/assets.ts',
     when: '체크박스·라디오·스위치의 크기·상태별 SVG 연결을 확인하거나 수정할 때.',
     usedBy: 'Checkbox·Radio·Switch 내부',
     note: '페이지에서는 Checkbox·Radio·Switch를 사용합니다. 일반 아이콘 추가 방법은 아이콘 안내를 참고하세요.',
@@ -161,17 +165,17 @@ export const commonCodeRows = [
     when: '새 입력·선택 컴포넌트가 문자열 값을 내부에서 관리하거나 외부 value·실행할 함수로 받게 할 때.',
     usedBy: 'TextField·SearchField·SelectField·TabList 내부',
     note: 'value를 전달하면 페이지가 관리하는 값을 보여 줍니다. 생략하면 컴포넌트 안에서 defaultValue부터 값을 관리합니다. ID와 레이블 연결은 useId·getFieldIds가 준비합니다. 간단한 페이지의 값은 useState로 관리하면 됩니다.',
-    code: 'import { useValue } from \'../../../hooks/useValue.ts\';\n\n// fields/TextField/TextField.tsx 함수 내부. 아래 세 인자는 컴포넌트의 props입니다.\nconst [current, update] = useValue(value, defaultValue, onValueChange);\n\n<input\n  aria-label="이름"\n  value={current}\n  onChange={(event) => update(event.target.value)}\n/>',
+    code: 'import { useValue } from \'../../../../hooks/useValue.ts\';\n\n// components/mobile/fields/TextField/TextField.tsx 함수 내부. 아래 세 인자는 컴포넌트의 props입니다.\nconst [current, update] = useValue(value, defaultValue, onValueChange);\n\n<input\n  aria-label="이름"\n  value={current}\n  onChange={(event) => update(event.target.value)}\n/>',
   },
   {
     file: 'hooks/useDialog.ts',
     when: '새 dialog 기반 컴포넌트의 열기·닫기와 배경 스크롤 잠금을 연결할 때.',
     usedBy: 'Modal·BottomSheet 내부',
     note: '기존 Modal·BottomSheet를 쓰는 페이지는 open·onClose만 전달합니다. 직접 만들 때는 제목 연결·취소 처리·포커스도 함께 구현해야 합니다.',
-    code: "import { useDialog } from '../../hooks/useDialog.ts';\n\n// Modal.tsx 함수 내부. open은 전달받은 열림 상태입니다.\nconst modalRef = useDialog(open);\n// 반환된 ref를 <dialog ref={modalRef}>에 연결합니다.\n// 제목·취소·포커스 처리를 포함한 전체 구현은 components/Modal/을 참고하세요.",
+    code: "import { useDialog } from '../../../hooks/useDialog.ts';\n\n// Modal.tsx 함수 내부. open은 전달받은 열림 상태입니다.\nconst modalRef = useDialog(open);\n// 반환된 ref를 <dialog ref={modalRef}>에 연결합니다.\n// 제목·취소·포커스 처리를 포함한 전체 구현은 components/mobile/Modal/을 참고하세요.",
   },
   {
-    file: 'components/tabs/TabList/useHorizontalDrag.ts',
+    file: 'components/mobile/tabs/TabList/useHorizontalDrag.ts',
     when: '탭 목록의 가로 넘침 감지와 마우스 드래그를 확인하거나 수정할 때.',
     usedBy: 'TabList 내부 → Tab·TabClip·SegmentedControl에서 사용',
     note: 'TabList와 같은 폴더에 있습니다. TabList가 훅에서 받은 속성을 목록에 연결하고, 키보드 탭 선택도 처리합니다.',

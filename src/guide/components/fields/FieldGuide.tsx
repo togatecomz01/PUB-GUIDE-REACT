@@ -1,14 +1,16 @@
 import { lazy, useState } from 'react';
-import type { InputKind } from '../../../components/fields/TextField/TextField.tsx';
-import type { FieldState } from '../../../components/fields/FieldFrame/FieldFrame.tsx';
+import type { InputKind } from '../../../components/mobile/fields/TextField/TextField.tsx';
+import type { FieldState } from '../../../components/mobile/fields/FieldFrame/FieldFrame.tsx';
 import { CodeBlock, PageTitle, PreviewStage, PropTable, SourceFiles } from '../../ui/GuideUi.tsx';
 import FieldUsageGuide from './FieldUsageGuide.tsx';
 import ui from '../../ui/GuideUi.module.scss';
 import styles from '../../ui/ControlGuide.module.scss';
 import preview from '../PreviewStates.module.scss';
 
-const TextField = lazy(() => import('../../../components/fields/TextField/TextField.tsx'));
-const SearchField = lazy(() => import('../../../components/fields/SearchField/SearchField.tsx'));
+const TextField = lazy(() => import('../../../components/mobile/fields/TextField/TextField.tsx'));
+const SearchField = lazy(
+  () => import('../../../components/mobile/fields/SearchField/SearchField.tsx'),
+);
 
 const kinds: InputKind[] = ['basic', 'price', 'email', 'rrn', 'phone', 'code'];
 const exampleValues: Record<InputKind, string> = {
@@ -437,9 +439,9 @@ export default function FieldGuide({ search = false }: { search?: boolean }) {
         </p>
         <SourceFiles
           files={[
-            `src/components/fields/${name}/${name}.tsx`,
-            `src/components/fields/${name}/${name}.module.scss`,
-            'src/components/fields/FieldFrame/FieldFrame.tsx',
+            `src/components/mobile/fields/${name}/${name}.tsx`,
+            `src/components/mobile/fields/${name}/${name}.module.scss`,
+            'src/components/mobile/fields/FieldFrame/FieldFrame.tsx',
           ]}
         />
       </details>

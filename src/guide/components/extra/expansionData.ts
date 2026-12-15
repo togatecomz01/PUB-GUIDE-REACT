@@ -8,20 +8,20 @@ export const expansionPages = [
   {
     id: 'icon',
     title: 'Icon',
-    node: '296:9689',
+    node: '696:66',
     index: '15',
     description:
-      'Asset 원본 66개와 Header 전용 5개를 로컬 SVG로 사용합니다. 이름·크기·색상을 확인하고 복사하세요.',
+      '공통 아이콘 73개와 Header 전용 5개를 로컬 SVG로 사용합니다. 이름·크기·색상을 확인하고 복사하세요.',
     example: 'Icon',
     notes: [
       '파일명은 ico_ 접두사와 소문자·밑줄을 사용합니다. name=search는 ico_search.svg, name=header-back은 ico_header_back.svg에 연결됩니다.',
-      '기본 도형은 Asset의 20px 원본입니다. 16·20·24·32px로 표시합니다. Header 전용 아이콘은 별도 원본을 보존합니다.',
-      '기본 #222222만 currentColor로 연결합니다. del의 회색 배경·흰색 X처럼 다른 색은 원본 그대로 유지됩니다.',
+      'size를 생략하면 20px로 표시합니다. size={24}일 때 전용 원본이 있으면 assets/icons/24/에서 가져옵니다.',
+      '#222222와 #1E1E1E를 currentColor로 연결합니다. del의 회색 배경·흰색 X처럼 다른 색은 원본 그대로 유지됩니다.',
       '텍스트와 함께 쓰는 장식 아이콘은 label을 생략합니다. 단독 의미가 있으면 label 또는 부모 버튼의 aria-label을 제공합니다.',
     ],
     props: [
       prop('name', 'IconName', '필수', '접두사 없는 아이콘 이름. check → ico_check.svg'),
-      prop('size', '16 | 20 | 24 | 32', '20', '표시 크기'),
+      prop('size', '16 | 20 | 24 | 28 | 32', '20', '표시 크기'),
       prop('label', 'string', '생략', '단독 아이콘의 화면 읽기 프로그램이 읽을 이름'),
     ],
   },

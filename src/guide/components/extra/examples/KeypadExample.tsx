@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import TextField from '../../../../components/fields/TextField/TextField.tsx';
-import Keypad from '../../../../components/Keypad/Keypad.tsx';
+import TextField from '../../../../components/mobile/fields/TextField/TextField.tsx';
+import Keypad from '../../../../components/mobile/Keypad/Keypad.tsx';
 export default function KeypadExample() {
   const [amount, setAmount] = useState('');
   function append(key: string) {

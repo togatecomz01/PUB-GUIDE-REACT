@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import Header from '../../../../components/Header/Header.tsx';
+import Header from '../../../../components/mobile/Header/Header.tsx';
 export default function HeaderExample() {
   const [message, setMessage] = useState('');
   return (

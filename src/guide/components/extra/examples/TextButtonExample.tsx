@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import TextButton from '../../../../components/buttons/TextButton/TextButton.tsx';
-import Icon from '../../../../components/Icon/Icon.tsx';
+import TextButton from '../../../../components/mobile/buttons/TextButton/TextButton.tsx';
+import Icon from '../../../../components/common/Icon/Icon.tsx';
 
 export default function TextButtonExample() {
   const [message, setMessage] = useState('');

@@ -4,9 +4,9 @@ import ChoiceUsageGuide from './ChoiceUsageGuide.tsx';
 import ui from '../../ui/GuideUi.module.scss';
 import styles from '../../ui/ControlGuide.module.scss';
 
-const Checkbox = lazy(() => import('../../../components/selection/Checkbox/Checkbox.tsx'));
-const Radio = lazy(() => import('../../../components/selection/Radio/Radio.tsx'));
-const Switch = lazy(() => import('../../../components/selection/Switch/Switch.tsx'));
+const Checkbox = lazy(() => import('../../../components/mobile/selection/Checkbox/Checkbox.tsx'));
+const Radio = lazy(() => import('../../../components/mobile/selection/Radio/Radio.tsx'));
+const Switch = lazy(() => import('../../../components/mobile/selection/Switch/Switch.tsx'));
 
 type ChoiceKind = 'checkbox' | 'radio' | 'switch';
 const definitions = {
@@ -222,10 +222,10 @@ export default function ChoiceGuide({ kind }: { kind: ChoiceKind }) {
         </p>
         <SourceFiles
           files={[
-            `src/components/selection/${definition.name}/${definition.name}.tsx`,
-            `src/components/selection/${definition.name}/${definition.name}.module.scss`,
-            'src/components/selection/SelectionImages/SelectionImages.tsx',
-            'src/components/selection/SelectionImages/assets.ts',
+            `src/components/mobile/selection/${definition.name}/${definition.name}.tsx`,
+            `src/components/mobile/selection/${definition.name}/${definition.name}.module.scss`,
+            'src/components/mobile/selection/SelectionImages/SelectionImages.tsx',
+            'src/components/mobile/selection/SelectionImages/assets.ts',
             'src/assets/styles/mixins/_selection.scss',
             'src/assets/icons/selection/',
             'src/utils/cx.ts',

@@ -1,0 +1,99 @@
+@use '../../../assets/styles/tokens/primitives' as *;
+@use '../../../assets/styles/tokens/semantic-colors' as *;
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: auto;
+  width: max-content;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0 8px;
+  overflow: hidden;
+  border-radius: $radius-full;
+  white-space: nowrap;
+  font-family: 'Pretendard', sans-serif;
+  font-weight: $font-weight-400;
+  letter-spacing: -0.2px;
+
+  .label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.l {
+  height: 24px;
+  font-size: $font-size-14;
+  line-height: 20px;
+}
+
+.s {
+  height: 20px;
+  font-size: 10px;
+  line-height: 14px;
+}
+
+.line {
+  border: 1px solid;
+  background: $bg-surface;
+
+  &.brand {
+    border-color: $border-selected;
+    color: $text-brand;
+  }
+
+  &.error {
+    border-color: $border-error;
+    color: $text-error;
+  }
+
+  &.success {
+    border-color: $text-success;
+    color: $text-success;
+  }
+
+  &.warning {
+    border-color: $text-warning;
+    color: $text-secondary;
+  }
+
+  &.gray {
+    border-color: $border-default;
+    color: $text-secondary;
+  }
+}
+
+.fill {
+  color: $text-inverse;
+
+  &.brand {
+    background: $fill-brand;
+  }
+
+  &.error {
+    background: $fill-error;
+  }
+
+  &.success {
+    background: $fill-success;
+  }
+
+  &.warning {
+    background: $fill-warning;
+    color: $text-default;
+  }
+
+  &.gray {
+    background: $fill-secondary;
+    color: $text-default;
+  }
+
+  &.brand-weak {
+    background: $fill-brand-weak;
+    color: $text-brand;
+  }
+}

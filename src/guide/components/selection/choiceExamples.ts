@@ -9,8 +9,8 @@ export const choiceNames = {
 export function choicePage(kind: ChoiceKind) {
   if (kind === 'radio') {
     return `import { useId, useState } from 'react';
-import Radio from '../components/selection/Radio/Radio.tsx';
-import SelectionGroup from '../components/selection/SelectionGroup/SelectionGroup.tsx';
+import Radio from '../components/mobile/selection/Radio/Radio.tsx';
+import SelectionGroup from '../components/mobile/selection/SelectionGroup/SelectionGroup.tsx';
 
 export default function ExamplePage() {
   const groupName = useId();
@@ -44,7 +44,7 @@ export default function ExamplePage() {
   const setter = kind === 'checkbox' ? 'setAgreed' : 'setNotifications';
   const label = kind === 'checkbox' ? '이용약관 동의' : '알림 사용';
   return `import { useState } from 'react';
-import ${name} from '../components/selection/${name}/${name}.tsx';
+import ${name} from '../components/mobile/selection/${name}/${name}.tsx';
 
 export default function ExamplePage() {
   const [${state}, ${setter}] = useState(false);
@@ -98,8 +98,8 @@ export function choiceOptions(kind: ChoiceKind) {
 }
 
 export const checkboxGroupPage = `import { useState } from 'react';
-import Checkbox from '../components/selection/Checkbox/Checkbox.tsx';
-import SelectionGroup from '../components/selection/SelectionGroup/SelectionGroup.tsx';
+import Checkbox from '../components/mobile/selection/Checkbox/Checkbox.tsx';
+import SelectionGroup from '../components/mobile/selection/SelectionGroup/SelectionGroup.tsx';
 
 export default function ExamplePage() {
   const [selected, setSelected] = useState<string[]>([]);

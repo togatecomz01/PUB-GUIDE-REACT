@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import Button from '../../../../components/buttons/Button/Button.tsx';
-import Toast from '../../../../components/Toast/Toast.tsx';
+import Button from '../../../../components/mobile/buttons/Button/Button.tsx';
+import Toast from '../../../../components/mobile/Toast/Toast.tsx';
 export default function ToastExample() {
   const [open, setOpen] = useState(false);
   return (

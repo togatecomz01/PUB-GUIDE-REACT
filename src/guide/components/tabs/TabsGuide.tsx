@@ -4,8 +4,8 @@ import TabsUsageGuide from './TabsUsageGuide.tsx';
 import ui from '../../ui/GuideUi.module.scss';
 import styles from '../../ui/ControlGuide.module.scss';
 
-const Tab = lazy(() => import('../../../components/tabs/Tab/Tab.tsx'));
-const TabClip = lazy(() => import('../../../components/tabs/TabClip/TabClip.tsx'));
+const Tab = lazy(() => import('../../../components/mobile/tabs/Tab/Tab.tsx'));
+const TabClip = lazy(() => import('../../../components/mobile/tabs/TabClip/TabClip.tsx'));
 
 export default function TabsGuide({ clip = false }: { clip?: boolean }) {
   const [count, setCount] = useState(clip ? 6 : 2);
@@ -138,10 +138,10 @@ export default function TabsGuide({ clip = false }: { clip?: boolean }) {
         </p>
         <SourceFiles
           files={[
-            `src/components/tabs/${name}/${name}.tsx`,
-            `src/components/tabs/${name}/${name}.module.scss`,
-            'src/components/tabs/TabList/TabList.tsx',
-            'src/components/tabs/TabList/useHorizontalDrag.ts',
+            `src/components/mobile/tabs/${name}/${name}.tsx`,
+            `src/components/mobile/tabs/${name}/${name}.module.scss`,
+            'src/components/mobile/tabs/TabList/TabList.tsx',
+            'src/components/mobile/tabs/TabList/useHorizontalDrag.ts',
             'src/hooks/useValue.ts',
             'src/utils/cx.ts',
           ]}

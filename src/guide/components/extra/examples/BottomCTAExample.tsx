@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import BottomCTA from '../../../../components/BottomCTA/BottomCTA.tsx';
+import BottomCTA from '../../../../components/mobile/BottomCTA/BottomCTA.tsx';
 export default function BottomCTAExample() {
   const [message, setMessage] = useState('');
   return (

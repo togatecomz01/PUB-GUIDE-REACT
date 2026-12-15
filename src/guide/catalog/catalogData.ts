@@ -125,7 +125,7 @@ export const componentItems = [
     code: 'Icon',
     label: '아이콘',
     group: '기타',
-    description: '이름과 크기로 가져다 쓰는 SVG',
+    description: '모바일·PC 공통 아이콘 73개와 헤더 전용 아이콘 5개',
   },
   {
     id: 'header',

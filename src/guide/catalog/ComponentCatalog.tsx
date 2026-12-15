@@ -1,18 +1,18 @@
 import { useState } from 'react';
-import Button from '../../components/buttons/Button/Button.tsx';
-import FormButton from '../../components/buttons/FormButton/FormButton.tsx';
-import TextButton from '../../components/buttons/TextButton/TextButton.tsx';
-import Badge from '../../components/Badge/Badge.tsx';
-import Checkbox from '../../components/selection/Checkbox/Checkbox.tsx';
-import Radio from '../../components/selection/Radio/Radio.tsx';
-import Switch from '../../components/selection/Switch/Switch.tsx';
-import TextField from '../../components/fields/TextField/TextField.tsx';
-import SearchField from '../../components/fields/SearchField/SearchField.tsx';
-import SelectField from '../../components/fields/SelectField/SelectField.tsx';
-import Tab from '../../components/tabs/Tab/Tab.tsx';
-import TabClip from '../../components/tabs/TabClip/TabClip.tsx';
-import SegmentedControl from '../../components/tabs/SegmentedControl/SegmentedControl.tsx';
-import Icon from '../../components/Icon/Icon.tsx';
+import Button from '../../components/mobile/buttons/Button/Button.tsx';
+import FormButton from '../../components/mobile/buttons/FormButton/FormButton.tsx';
+import TextButton from '../../components/mobile/buttons/TextButton/TextButton.tsx';
+import Badge from '../../components/mobile/Badge/Badge.tsx';
+import Checkbox from '../../components/mobile/selection/Checkbox/Checkbox.tsx';
+import Radio from '../../components/mobile/selection/Radio/Radio.tsx';
+import Switch from '../../components/mobile/selection/Switch/Switch.tsx';
+import TextField from '../../components/mobile/fields/TextField/TextField.tsx';
+import SearchField from '../../components/mobile/fields/SearchField/SearchField.tsx';
+import SelectField from '../../components/mobile/fields/SelectField/SelectField.tsx';
+import Tab from '../../components/mobile/tabs/Tab/Tab.tsx';
+import TabClip from '../../components/mobile/tabs/TabClip/TabClip.tsx';
+import SegmentedControl from '../../components/mobile/tabs/SegmentedControl/SegmentedControl.tsx';
+import Icon from '../../components/common/Icon/Icon.tsx';
 import { componentItems, componentGroups } from './catalogData.ts';
 import { PageTitle } from '../ui/GuideUi.tsx';
 import styles from './ComponentCatalog.module.scss';
@@ -85,14 +85,6 @@ function Sample({ id }: { id: string }) {
         신규
       </Badge>
     );
-  if (id === 'icon')
-    return (
-      <div className={styles.iconRow}>
-        <Icon name="search" />
-        <Icon name="check" />
-        <Icon name="close" />
-      </div>
-    );
   return (
     <Icon
       name={
@@ -115,6 +107,7 @@ export default function ComponentCatalog() {
   const [group, setGroup] = useState<string>('전체');
   const items = componentItems.filter(
     (item) =>
+      item.id !== 'icon' &&
       (group === '전체' || item.group === group) &&
       (item.label + ' ' + item.code + ' ' + item.description)
         .toLowerCase()
@@ -124,7 +117,7 @@ export default function ComponentCatalog() {
     <>
       <PageTitle
         number=""
-        title="컴포넌트"
+        title="모바일 컴포넌트"
         description="필요한 UI를 골라 모양을 확인하고 코드를 복사하세요."
       />
       <div className={styles.toolbar}>

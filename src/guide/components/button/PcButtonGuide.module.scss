@@ -1,0 +1,23 @@
+@use '../../../assets/styles/tokens/primitives' as *;
+@use '../../../assets/styles/tokens/semantic-colors' as *;
+
+// 표에서만 마우스를 올린 모습을 고정합니다.
+.primary:not(:disabled),
+.tertiary:not(:disabled) {
+  box-shadow: 0 6px 12px rgba(128, 134, 201, 0.6);
+}
+.primary:not(:disabled) {
+  background: $fill-brand-pressed;
+}
+.secondary:not(:disabled) {
+  background: $fill-neutral-pressed;
+  box-shadow: 0 6px 12px rgba($black, 0.3);
+}
+
+table.matrix {
+  min-width: 1100px;
+  td {
+    padding: 0 8px;
+    white-space: nowrap;
+  }
+}

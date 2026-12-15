@@ -1,4 +1,4 @@
-import Modal from '../../../components/Modal/Modal.tsx';
+import Modal from '../../../components/mobile/Modal/Modal.tsx';
 
 export default function CompletionModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   return (

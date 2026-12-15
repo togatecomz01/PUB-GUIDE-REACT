@@ -1,4 +1,4 @@
-import Tooltip from '../../../../components/Tooltip/Tooltip.tsx';
+import Tooltip from '../../../../components/mobile/Tooltip/Tooltip.tsx';
 export default function TooltipExample() {
   return (
     <Tooltip label="수수료 안내" title="확인해 주세요">

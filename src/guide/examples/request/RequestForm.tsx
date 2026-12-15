@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { MouseEvent, SubmitEvent } from 'react';
-import Badge from '../../../components/Badge/Badge.tsx';
-import BottomCTA from '../../../components/BottomCTA/BottomCTA.tsx';
+import Badge from '../../../components/mobile/Badge/Badge.tsx';
+import BottomCTA from '../../../components/mobile/BottomCTA/BottomCTA.tsx';
 import ApplicantFields from './ApplicantFields.tsx';
 import ServiceFields from './ServiceFields.tsx';
 import type { ChangeField, RequestErrors, RequestValues } from './types.ts';

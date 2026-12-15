@@ -91,9 +91,9 @@ export default function CompositionGuide() {
             충분합니다.
           </p>
           <p className={ui.muted}>
-            공통 UI는 components/, 이 예제는 guide/examples/request/에 있습니다. 새 프로젝트에서는
-            예제 폴더를 src/pages/examples/request/로 복사하고 <code>&lt;RequestPage /&gt;</code>를
-            화면에 표시하세요.
+            공통 UI는 components/mobile/, 이 예제는 guide/examples/request/에 있습니다. 새
+            프로젝트에서는 예제 폴더를 src/pages/examples/request/로 복사하고{' '}
+            <code>&lt;RequestPage /&gt;</code>를 화면에 표시하세요.
             <a href="#styles"> 공통 파일 가져오기 안내 →</a>
           </p>
           <dl className={styles.roles}>

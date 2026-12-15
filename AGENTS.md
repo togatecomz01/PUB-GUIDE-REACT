@@ -9,10 +9,12 @@
 
 ## 폴더 역할
 
-- `src/components/`: 페이지에서 직접 사용하는 UI. TSX와 해당 컴포넌트의 `module.scss`를 함께 둡니다.
-- Button·TextButton·FormButton은 `components/buttons/`에 둡니다. 최상위 클래스는 `.button`·`.text-button`·`.form-button`을 사용합니다.
-- 입력창은 `components/fields/`, 체크박스·라디오·스위치는 `components/selection/`, 탭은 `components/tabs/`에 둡니다. 여러 컴포넌트가 함께 쓰는 보조 부품은 같은 그룹에 둡니다.
-- InputBody는 TextField 폴더 안에, SheetOptions는 BottomSheet 폴더 안에 둡니다. `components/internal/`에는 BottomCTA·BottomSheet가 공유하는 ActionButtons를 둡니다. 페이지와 실행 예제에서는 공개 컴포넌트를 사용합니다.
+- `src/components/common/`은 모바일·PC 공통 UI입니다. Icon은 `common/Icon/`에서 가져오고 24px 전용 원본은 `src/assets/icons/24/`에 둡니다.
+- `src/components/pc/`: PC용 UI. 버튼은 `pc/buttons/Button/`에 두고 모바일과 CSS 클래스가 겹치지 않도록 `PcButton.module.scss`를 사용합니다.
+- `src/components/mobile/`: 페이지에서 직접 사용하는 모바일 UI. TSX와 해당 컴포넌트의 `module.scss`를 함께 둡니다.
+- Button·TextButton·FormButton은 `components/mobile/buttons/`에 둡니다. 최상위 클래스는 `.button`·`.text-button`·`.form-button`을 사용합니다.
+- 입력창은 `components/mobile/fields/`, 체크박스·라디오·스위치는 `components/mobile/selection/`, 탭은 `components/mobile/tabs/`에 둡니다. 여러 컴포넌트가 함께 쓰는 보조 부품은 같은 그룹에 둡니다.
+- InputBody는 TextField 폴더 안에, SheetOptions는 BottomSheet 폴더 안에 둡니다. `components/mobile/internal/`에는 BottomCTA·BottomSheet가 공유하는 ActionButtons를 둡니다. 페이지와 실행 예제에서는 공개 컴포넌트를 사용합니다.
 - `src/hooks/`: React에서 값·동작을 공유하는 공통 훅. 화면 전용 훅은 해당 화면 옆에 둡니다.
 - `src/utils/`: 클래스 조합 함수 `cx.ts`. 컴포넌트 전용 타입은 사용처 옆에 둡니다.
 - `src/assets/styles/`: 색상 변수·기본 초기화·폰트 로드. 체크박스·라디오·스위치 공통 스타일은 `mixins/_selection.scss`에 두고 각 `module.scss`에서 포함합니다.
@@ -38,13 +40,13 @@
 ## 아이콘과 이미지
 
 - 아이콘 파일은 `ico_` 접두사와 소문자·밑줄을 사용합니다. 일반 SVG는 `src/assets/icons/`, 상태별 SVG는 `icons/selection/`, 입력용 기본 SVG는 `icons/fields/`에 둡니다.
-- import 변수는 종류·크기·상태를 알 수 있는 camelCase 이름을 사용합니다. 순번만 있는 이름은 사용하지 않습니다. Icon의 기존 `name`과 원본 파일 연결을 유지하며 기본 `#222222`를 currentColor로 연결하는 규칙을 보존합니다.
-- Checkbox·Radio·Switch의 SVG import와 상태별 목록은 `src/components/selection/SelectionImages/assets.ts`에서 관리합니다. 다른 프로젝트로 가져갈 때는 이 파일과 참조하는 선택 상태 SVG 전체를 함께 포함합니다.
+- import 변수는 종류·크기·상태를 알 수 있는 camelCase 이름을 사용합니다. 순번만 있는 이름은 사용하지 않습니다. Icon의 기존 `name`과 원본 파일 연결을 유지하며 기본 `#222222`와 `#1E1E1E`를 currentColor로 연결하는 규칙을 보존합니다.
+- Checkbox·Radio·Switch의 SVG import와 상태별 목록은 `src/components/mobile/selection/SelectionImages/assets.ts`에서 관리합니다. 다른 프로젝트로 가져갈 때는 이 파일과 참조하는 선택 상태 SVG 전체를 함께 포함합니다.
 - 디자인에서 제공한 기본 SVG는 현재 사용 여부와 관계없이 보존합니다. 불필요한 import 정리와 원본 이미지 삭제를 구분합니다.
 
 ## 가이드와 문서
 
-- 메뉴는 컴포넌트·화면 예제·가져다 쓰기로 구성합니다. 미리보기와 코드 복사를 우선하고 옵션·설정·내부 구현 설명은 접어서 제공합니다.
+- 메뉴는 공통 컴포넌트·모바일 컴포넌트·PC 컴포넌트·화면 예제·가져다 쓰기로 구성합니다. 미리보기와 코드 복사를 우선하고 옵션·설정·내부 구현 설명은 접어서 제공합니다.
 - 사용 예제는 실제 컴포넌트를 실행하고, 같은 TSX를 읽어 복사 코드를 표시합니다. 컴포넌트를 변경하면 가이드의 props 표·사용 예제·함께 복사할 파일·소스 경로를 현재 구현과 맞춥니다.
 - 설명은 쉬운 한국어로 작성합니다. 체크박스·라디오·스위치는 이름을 직접 적고, 실행할 함수·안내를 여는 버튼·값을 관리하는 위치처럼 역할을 풀어 씁니다. 실제 props·함수명·파일 경로는 유지합니다.
 - README에는 실행·사용 안내를, AGENTS에는 공통 작업 규칙을 작성합니다. 개인 요청·대화 내용·작업자 선호·날짜별 작업 일지·다른 프로젝트의 수정 지시는 기록하지 않습니다.

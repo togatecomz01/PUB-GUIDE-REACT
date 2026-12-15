@@ -1,7 +1,8 @@
-import type { ButtonSize, ButtonVariant } from '../../components/buttons/Button/Button.tsx';
-import type { DialogActionLayout, DialogKind } from '../../components/Modal/Modal.tsx';
+import type { ButtonSize, ButtonVariant } from '../../components/mobile/buttons/Button/Button.tsx';
+import type { DialogActionLayout, DialogKind } from '../../components/mobile/Modal/Modal.tsx';
 
 type ButtonExampleOptions = {
+  platform: 'mobile' | 'pc';
   variant: ButtonVariant;
   size: ButtonSize;
   label: string;
@@ -35,7 +36,13 @@ function indent(code: string, spaces: number) {
     .join('\n');
 }
 
-export function createButtonExample({ variant, size, label, disabled }: ButtonExampleOptions) {
+export function createButtonExample({
+  platform,
+  variant,
+  size,
+  label,
+  disabled,
+}: ButtonExampleOptions) {
   const code = [
     `<Button variant="${variant}" size="${size}"${disabled ? ' disabled' : ''}>`,
     `  ${jsxText(label)}`,
@@ -43,7 +50,7 @@ export function createButtonExample({ variant, size, label, disabled }: ButtonEx
   ].join('\n');
 
   const fullCode = [
-    "import Button from '../components/buttons/Button/Button.tsx';",
+    "import Button from '../components/" + platform + "/buttons/Button/Button.tsx';",
     '',
     'export default function Example() {',
     '  return (',
@@ -69,7 +76,7 @@ export function createModalExample({ kind, layout, title, description }: ModalEx
 
   const fullCode = [
     "import { useState } from 'react';",
-    "import Modal from '../components/Modal/Modal.tsx';",
+    "import Modal from '../components/mobile/Modal/Modal.tsx';",
     '',
     'export default function Example() {',
     '  const [open, setOpen] = useState(false);',

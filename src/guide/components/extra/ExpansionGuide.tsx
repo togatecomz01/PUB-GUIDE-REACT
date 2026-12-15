@@ -1,10 +1,10 @@
-import KeypadSource from '../../../components/Keypad/Keypad.tsx?raw';
-import TooltipSource from '../../../components/Tooltip/Tooltip.tsx?raw';
-import SegmentedControlSource from '../../../components/tabs/SegmentedControl/SegmentedControl.tsx?raw';
-import BottomSheetSource from '../../../components/BottomSheet/BottomSheet.tsx?raw';
-import SheetOptionsSource from '../../../components/BottomSheet/SheetOptions/SheetOptions.tsx?raw';
-import HeaderSource from '../../../components/Header/Header.tsx?raw';
-import TextButtonSource from '../../../components/buttons/TextButton/TextButton.tsx?raw';
+import KeypadSource from '../../../components/mobile/Keypad/Keypad.tsx?raw';
+import TooltipSource from '../../../components/mobile/Tooltip/Tooltip.tsx?raw';
+import SegmentedControlSource from '../../../components/mobile/tabs/SegmentedControl/SegmentedControl.tsx?raw';
+import BottomSheetSource from '../../../components/mobile/BottomSheet/BottomSheet.tsx?raw';
+import SheetOptionsSource from '../../../components/mobile/BottomSheet/SheetOptions/SheetOptions.tsx?raw';
+import HeaderSource from '../../../components/mobile/Header/Header.tsx?raw';
+import TextButtonSource from '../../../components/mobile/buttons/TextButton/TextButton.tsx?raw';
 import { figmaLink } from '../../colors/foundations.ts';
 import { lazy } from 'react';
 import type { ComponentType } from 'react';
@@ -22,12 +22,16 @@ import styles from './ExpansionGuide.module.scss';
 import preview from '../PreviewStates.module.scss';
 
 const IconGallery = lazy(() => import('./IconGallery.tsx'));
-const Badge = lazy(() => import('../../../components/Badge/Badge.tsx'));
-const TextButton = lazy(() => import('../../../components/buttons/TextButton/TextButton.tsx'));
-const FormButton = lazy(() => import('../../../components/buttons/FormButton/FormButton.tsx'));
-const Header = lazy(() => import('../../../components/Header/Header.tsx'));
+const Badge = lazy(() => import('../../../components/mobile/Badge/Badge.tsx'));
+const TextButton = lazy(
+  () => import('../../../components/mobile/buttons/TextButton/TextButton.tsx'),
+);
+const FormButton = lazy(
+  () => import('../../../components/mobile/buttons/FormButton/FormButton.tsx'),
+);
+const Header = lazy(() => import('../../../components/mobile/Header/Header.tsx'));
 const SheetGallery = lazy(() => import('./SheetGallery.tsx'));
-const Toast = lazy(() => import('../../../components/Toast/Toast.tsx'));
+const Toast = lazy(() => import('../../../components/mobile/Toast/Toast.tsx'));
 const FieldStructureGuide = lazy(() =>
   import('../fields/FieldUsageGuide.tsx').then(({ FieldStructureGuide }) => ({
     default: FieldStructureGuide,
@@ -235,6 +239,18 @@ function ExpansionPage({
         description={page.description}
         node={page.node}
       />
+      {id === 'icon' && (
+        <p className={ui.muted}>
+          모바일은 16·20·24·32px, PC는 20·24·28·32px을 사용합니다.{' '}
+          <a
+            href="https://www.figma.com/design/0OMe4X8257AAX8oNXnj3dp/TDS-%C2%B7PC?node-id=2-1937"
+            target="_blank"
+            rel="noreferrer"
+          >
+            PC 아이콘 원본 ↗
+          </a>
+        </p>
+      )}
       {(!Example || code === undefined) && (
         <aside className={ui.callout}>
           <strong>예제 파일을 찾을 수 없습니다</strong>
@@ -286,8 +302,9 @@ function ExpansionPage({
               배치합니다.
             </li>
             <li>
-              <code>components/Icon/Icon.tsx</code>: 검색·닫기 같은 공통 SVG를 화면에 그립니다.
-              페이지와 컴포넌트에서 <code>&lt;Icon name="search" /&gt;</code>로 사용합니다.
+              <code>components/common/Icon/Icon.tsx</code>: 검색·닫기 같은 공통 SVG를 화면에
+              그립니다. 페이지와 컴포넌트에서 <code>&lt;Icon name="search" /&gt;</code>로
+              사용합니다.
             </li>
           </ul>
           <p className={ui.muted}>카드 아이콘 credit_card를 새로 추가하는 경우의 예시입니다.</p>
@@ -309,13 +326,13 @@ function ExpansionPage({
             label="iconSources.ts에 추가할 코드"
             language="TYPESCRIPT"
             code={
-              "import iconCreditCard from '../../assets/icons/ico_credit_card.svg?raw';\n\n// 기존 iconSources 객체 안에 추가\ncredit_card: iconCreditCard,"
+              "import iconCreditCard from '../../../assets/icons/ico_credit_card.svg?raw';\n\n// 기존 iconSources 객체 안에 추가\ncredit_card: iconCreditCard,"
             }
           />
           <CodeBlock
             label="등록 후 사용 · src/pages/ExamplePage.tsx"
             code={
-              'import Icon from \'../components/Icon/Icon.tsx\';\n\nexport default function ExamplePage() {\n  return (\n    <button type="button">\n      <Icon name="credit_card" size={24} />\n      카드 등록\n    </button>\n  );\n}'
+              'import Icon from \'../components/common/Icon/Icon.tsx\';\n\nexport default function ExamplePage() {\n  return (\n    <button type="button">\n      <Icon name="credit_card" size={24} />\n      카드 등록\n    </button>\n  );\n}'
             }
           />
           <p className={ui.muted}>
@@ -391,14 +408,17 @@ function ExpansionPage({
       </p>
       <SourceFiles
         files={[
-          'src/components/' + (componentGroups[id] ?? '') + page.title + '/',
+          id === 'icon'
+            ? 'src/components/common/Icon/'
+            : 'src/components/mobile/' + (componentGroups[id] ?? '') + page.title + '/',
+          ...(id === 'icon' ? ['src/assets/icons/', 'src/utils/cx.ts'] : []),
           ...(Example || code !== undefined
             ? ['src/guide/components/extra/examples/' + fileName]
             : []),
           ...(id === 'bottomsheet'
             ? [
-                'src/components/BottomSheet/SheetOptions/SheetOptions.tsx',
-                'src/components/BottomSheet/SheetOptions/SheetOptions.module.scss',
+                'src/components/mobile/BottomSheet/SheetOptions/SheetOptions.tsx',
+                'src/components/mobile/BottomSheet/SheetOptions/SheetOptions.module.scss',
                 'src/guide/components/extra/examples/BottomSheetExample.module.scss',
                 'src/guide/assets/bank-example.png',
               ]

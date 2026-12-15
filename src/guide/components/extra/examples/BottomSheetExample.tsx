@@ -1,10 +1,12 @@
 import { Fragment, useState } from 'react';
-import Button from '../../../../components/buttons/Button/Button.tsx';
-import BottomSheet, { SheetOptions } from '../../../../components/BottomSheet/BottomSheet.tsx';
+import Button from '../../../../components/mobile/buttons/Button/Button.tsx';
+import BottomSheet, {
+  SheetOptions,
+} from '../../../../components/mobile/BottomSheet/BottomSheet.tsx';
 import type {
   BankColumns,
   BottomSheetProps,
-} from '../../../../components/BottomSheet/BottomSheet.tsx';
+} from '../../../../components/mobile/BottomSheet/BottomSheet.tsx';
 import bankLogo from '../../../assets/bank-example.png';
 import styles from './BottomSheetExample.module.scss';
 

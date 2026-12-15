@@ -1,9 +1,12 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { componentItems } from './catalog/catalogData.ts';
 import { expansionPages } from './components/extra/expansionData.ts';
-import { figmaLink } from './colors/foundations.ts';
+import { figmaLink, pcButtonLink } from './colors/foundations.ts';
 import styles from './GuideHome.module.scss';
 
+const CommonCatalog = lazy(() => import('./catalog/CommonCatalog.tsx'));
+const PcCatalog = lazy(() => import('./catalog/PcCatalog.tsx'));
+const PcButtonGuide = lazy(() => import('./components/button/PcButtonGuide.tsx'));
 const ComponentCatalog = lazy(() => import('./catalog/ComponentCatalog.tsx'));
 const CompositionGuide = lazy(() => import('./examples/CompositionGuide.tsx'));
 const ExpansionGuide = lazy(() => import('./components/extra/ExpansionGuide.tsx'));
@@ -19,8 +22,11 @@ const FieldGuide = lazy(() => import('./components/fields/FieldGuide.tsx'));
 const ColorGuide = lazy(() => import('./colors/ColorGuide.tsx'));
 const TransferGuide = lazy(() => import('./setup/TransferGuide.tsx'));
 
+const mobileMenu = { id: 'components', title: '모바일 컴포넌트' };
 const navigation = [
-  { id: 'components', title: '컴포넌트' },
+  { id: 'common', title: '공통 컴포넌트' },
+  mobileMenu,
+  { id: 'pc', title: 'PC 컴포넌트' },
   { id: 'composition', title: '화면 예제' },
   { id: 'styles', title: '가져다 쓰기' },
 ];
@@ -34,17 +40,19 @@ function readRoute() {
   if (
     navigation.some((item) => item.id === hash) ||
     componentItems.some((item) => item.id === hash) ||
-    ['color-base', 'color-semantic'].includes(hash)
+    ['color-base', 'color-semantic', 'pc-button'].includes(hash)
   )
     return hash;
   return 'components';
 }
 export default function GuideHome() {
   const [page, setPage] = useState(readRoute);
-  const component = componentItems.find((item) => item.id === page);
+  const isPc = page === 'pc' || page === 'pc-button';
+  const component =
+    page === 'pc-button' ? { label: 'PC 버튼' } : componentItems.find((item) => item.id === page);
   const expanded = expansionPages.find((item) => item.id === page);
-  const section =
-    page === 'composition' ? 'composition' : page === 'styles' ? 'styles' : 'components';
+  const section = page === 'icon' ? 'common' : isPc ? 'pc' : page;
+  const menu = navigation.find((item) => item.id === section) ?? mobileMenu;
   const title =
     component?.label ?? navigation.find((item) => item.id === page)?.title ?? '색상 참고';
   useEffect(() => {
@@ -77,7 +85,7 @@ export default function GuideHome() {
           <ul>
             {navigation.map((item) => (
               <li key={item.id}>
-                <a href={'#' + item.id} aria-current={section === item.id ? 'page' : undefined}>
+                <a href={'#' + item.id} aria-current={menu.id === item.id ? 'page' : undefined}>
                   <span className={styles.navTitle}>
                     <strong>{item.title}</strong>
                   </span>
@@ -92,7 +100,7 @@ export default function GuideHome() {
             <br />
             확인한 뒤 복사하세요.
           </p>
-          <a href={figmaLink('22:624')} target="_blank" rel="noreferrer">
+          <a href={isPc ? pcButtonLink : figmaLink('22:624')} target="_blank" rel="noreferrer">
             Figma 원본 ↗
           </a>
         </footer>
@@ -106,12 +114,15 @@ export default function GuideHome() {
         </header>
         <main id="pub-main" className={styles.main} key={page} tabIndex={-1}>
           {component && (
-            <a className={styles.back} href="#components">
-              ← 컴포넌트 목록
+            <a className={styles.back} href={'#' + menu.id}>
+              ← {menu.title} 목록
             </a>
           )}
           <Suspense fallback={<p role="status">가이드를 불러오는 중…</p>}>
+            {page === 'common' && <CommonCatalog />}
             {page === 'components' && <ComponentCatalog />}
+            {page === 'pc' && <PcCatalog />}
+            {page === 'pc-button' && <PcButtonGuide />}
             {page === 'composition' && <CompositionGuide />}
             {page === 'styles' && <TransferGuide />}
             {page === 'color-base' && <ColorGuide />}

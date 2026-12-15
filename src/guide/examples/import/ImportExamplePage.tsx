@@ -1,6 +1,6 @@
-import TextField from '../../../components/fields/TextField/TextField.tsx';
-import Button from '../../../components/buttons/Button/Button.tsx';
-import Modal from '../../../components/Modal/Modal.tsx';
+import TextField from '../../../components/mobile/fields/TextField/TextField.tsx';
+import Button from '../../../components/mobile/buttons/Button/Button.tsx';
+import Modal from '../../../components/mobile/Modal/Modal.tsx';
 import useImportExample from './useImportExample.ts';
 import styles from './ImportExamplePage.module.scss';
 

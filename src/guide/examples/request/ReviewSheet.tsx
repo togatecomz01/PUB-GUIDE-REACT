@@ -1,4 +1,4 @@
-import BottomSheet from '../../../components/BottomSheet/BottomSheet.tsx';
+import BottomSheet from '../../../components/mobile/BottomSheet/BottomSheet.tsx';
 import { serviceOptions } from './types.ts';
 import type { RequestValues } from './types.ts';
 import styles from './ReviewSheet.module.scss';

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import Header from '../../../components/Header/Header.tsx';
+import Header from '../../../components/mobile/Header/Header.tsx';
 import styles from './RequestLayout.module.scss';
 
 export default function RequestLayout({ children }: { children: ReactNode }) {

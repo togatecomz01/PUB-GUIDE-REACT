@@ -33,13 +33,16 @@ npm run dev
 
 ```text
 src/
-├─ components/          페이지에서 사용하는 UI 22종
-│  ├─ buttons/          Button·TextButton·FormButton
-│  ├─ fields/           입력창과 공통 레이블·안내문구
-│  ├─ selection/        체크박스·라디오·스위치와 상태별 이미지
-│  ├─ tabs/             탭 UI와 드래그를 처리하는 TabList
-│  ├─ BottomSheet/      바텀시트와 은행·계좌 선택 목록
-│  └─ internal/         BottomCTA·BottomSheet 공통 버튼 배치
+├─ components/
+│  ├─ common/Icon/       모바일·PC 공통 아이콘
+│  ├─ pc/buttons/Button/  PC 버튼 (L·M)
+│  └─ mobile/          페이지에서 사용하는 모바일 UI 21종
+│     ├─ buttons/          Button·TextButton·FormButton
+│     ├─ fields/           입력창과 공통 레이블·안내문구
+│     ├─ selection/        체크박스·라디오·스위치와 상태별 이미지
+│     ├─ tabs/             탭 UI와 드래그를 처리하는 TabList
+│     ├─ BottomSheet/      바텀시트와 은행·계좌 선택 목록
+│     └─ internal/         BottomCTA·BottomSheet 공통 버튼 배치
 ├─ hooks/               React에서 값·동작을 함께 쓰는 공통 함수
 ├─ utils/               클래스 조합 함수 cx.ts
 ├─ assets/
@@ -53,13 +56,17 @@ src/
 
 화면과 컴포넌트는 `.tsx`, 일반 함수·데이터·타입은 `.ts`, 컴포넌트별 스타일은 `.module.scss`로 구분합니다.
 
-`components/internal/`에서 ActionButtons를 공유합니다. InputBody는 fields/TextField/ 안에 두고, FieldFrame·SelectionImages·TabList는 각각 사용하는 컴포넌트와 같은 그룹에 둡니다. 페이지에서는 Button·TextField·Tab 등 공개 컴포넌트를 사용합니다.
+`components/mobile/internal/`에서 ActionButtons를 공유합니다. InputBody는 components/mobile/fields/TextField/ 안에 두고, FieldFrame·SelectionImages·TabList는 각각 사용하는 컴포넌트와 같은 그룹에 둡니다. 페이지에서는 Button·TextField·Tab 등 공개 컴포넌트를 사용합니다.
 
 체크박스·라디오·스위치 공통 스타일은 `src/assets/styles/mixins/_selection.scss`에 있습니다. 각 컴포넌트의 `module.scss`에서 포함하므로 페이지에서 따로 로드하지 않습니다.
 
 ## 다른 프로젝트에서 사용
 
-1. `src/components/` 전체(`internal/` 포함), `src/hooks/`, `src/utils/`, `src/assets/icons/`, `src/assets/fonts/`를 같은 상대 경로로 복사합니다. 폰트 라이선스도 함께 가져갑니다.
+PC 버튼은 `src/components/pc/buttons/Button/`, `src/utils/cx.ts`, `src/assets/styles/`, `src/assets/fonts/`를 복사하고 2단계처럼 공통 스타일을 연결합니다. 페이지에서는 `import Button from '../components/pc/buttons/Button/Button.tsx';`로 불러옵니다.
+
+모바일 컴포넌트는 아래 순서로 가져옵니다.
+
+1. `src/components/common/`, `src/components/mobile/` 전체(`internal/` 포함), `src/hooks/`, `src/utils/`, `src/assets/icons/`, `src/assets/fonts/`를 같은 상대 경로로 복사합니다. 폰트 라이선스도 함께 가져갑니다.
 2. `src/assets/styles/main.scss`, `_base.scss`, `_component-fonts.scss`, `tokens/`, `mixins/`를 복사하고 프로젝트 진입 파일에서 스타일을 한 번 불러옵니다.
 3. `src/pages/`에서 필요한 컴포넌트를 조립하고 입력값·클릭 동작을 연결합니다. 간단한 값은 페이지의 `useState`로 관리할 수 있습니다.
 
@@ -71,12 +78,13 @@ import './assets/styles/main.scss';
 src/pages/ 바로 아래 화면 파일에서 버튼·입력창·탭을 가져오는 예입니다.
 
 ```tsx
-import Button from '../components/buttons/Button/Button.tsx';
-import TextField from '../components/fields/TextField/TextField.tsx';
-import Tab from '../components/tabs/Tab/Tab.tsx';
+import Icon from '../components/common/Icon/Icon.tsx';
+import Button from '../components/mobile/buttons/Button/Button.tsx';
+import TextField from '../components/mobile/fields/TextField/TextField.tsx';
+import Tab from '../components/mobile/tabs/Tab/Tab.tsx';
 ```
 
-기존 공통 스타일이 있는 프로젝트는 초기화·폰트 로드가 중복되지 않게 합칩니다. 필요한 컴포넌트만 복사할 경우 가이드의 **가져다 쓰기** 표에서 함께 필요한 파일을 확인합니다. SCSS Modules를 처리할 수 있는 환경이 필요합니다. Icon을 사용하는 경우 `src/components/Icon/iconSources.ts`와 여기서 가져오는 `src/assets/icons/`의 SVG를 함께 복사합니다. 빌드 환경에서 `?raw`로 가져온 SVG를 문자열로 처리할 수 있어야 합니다.
+기존 공통 스타일이 있는 프로젝트는 초기화·폰트 로드가 중복되지 않게 합칩니다. 필요한 컴포넌트만 복사할 경우 가이드의 **가져다 쓰기** 표에서 함께 필요한 파일을 확인합니다. SCSS Modules를 처리할 수 있는 환경이 필요합니다. Icon을 사용하는 경우 `src/components/common/Icon/` 전체와 `src/assets/icons/`의 기본 SVG 및 `24/` 폴더를 함께 복사합니다. 빌드 환경에서 `?raw`로 가져온 SVG를 문자열로 처리할 수 있어야 합니다.
 
 `src/guide/`는 가이드 실행용 코드입니다. UI를 가져다 사용하는 프로젝트에는 복사할 필요가 없습니다. 이 저장소의 가이드 자체를 실행하려면 현재 `App.tsx`가 불러오는 `src/guide/`를 유지합니다. 가이드에서 예제 파일을 불러올 때는 Vite의 `import.meta.glob`을 사용합니다.
 
@@ -85,6 +93,8 @@ import Tab from '../components/tabs/Tab/Tab.tsx';
 Button·FormButton·TextButton·BottomCTA·TextField·SearchField·SelectField·Checkbox·Radio·Switch·Tab·TabClip·SegmentedControl·Modal·BottomSheet·Toast·Tooltip·Badge·Icon·Header·Accordion·Keypad를 제공합니다.
 
 공통 색상 토큰 77개와 로컬 Pretendard 400·500·600·700을 사용합니다. 기본 색상·모서리 둥글기·아이콘 크기·글자 크기·굵기는 `src/assets/styles/tokens/_primitives.scss`에서 관리합니다. 용도별 색상은 `src/assets/styles/tokens/_semantic-colors.scss`에서 기본 색상에 연결합니다. 컴포넌트 SCSS는 공통 Sass 토큰을 사용합니다. 기본 글자 크기는 16px을 기준으로 rem으로 관리합니다. 글자 크기·굵기 토큰은 기존 값에 맞춰 시범 적용했습니다. 행간과 간격은 각 컴포넌트에서 지정합니다. Card List·기기 상태바·JSP·인증·서버 연동은 제공 범위에 포함하지 않습니다. 입력 검사·인증 요청·시간 계산·데이터 저장·화면 이동은 사용하는 프로젝트에서 연결합니다.
+
+공통 `Icon`의 `size`는 모바일에서 16·20·24·32px, PC에서 20·24·28·32px을 사용합니다. 생략하면 기기와 관계없이 20px입니다.
 
 ## 문서의 역할
 

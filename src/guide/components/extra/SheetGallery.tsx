@@ -1,5 +1,5 @@
 import { Fragment, useState } from 'react';
-import { SheetCard, SheetOptions } from '../../../components/BottomSheet/BottomSheet.tsx';
+import { SheetCard, SheetOptions } from '../../../components/mobile/BottomSheet/BottomSheet.tsx';
 import bankLogo from '../../assets/bank-example.png';
 import styles from './ExpansionGuide.module.scss';
 import sheetExample from './examples/BottomSheetExample.module.scss';

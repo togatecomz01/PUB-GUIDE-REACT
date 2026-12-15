@@ -420,7 +420,8 @@ export function generateTsx(screen: ScreenBlock[]): string {
   const declarations = [...groupNames, ...state];
   const componentImports = Array.from(components, (type) => {
     const { component, path } = definitions[type];
-    return 'import ' + component + " from '../components/" + path + '/' + component + ".tsx';";
+    const folder = type === 'icon' ? 'common' : 'mobile';
+    return `import ${component} from '../components/${folder}/${path}/${component}.tsx';`;
   });
   const imports = [
     ...(reactHooks.length ? ['import { ' + reactHooks.join(', ') + " } from 'react';"] : []),

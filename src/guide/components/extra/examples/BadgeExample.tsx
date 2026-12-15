@@ -1,4 +1,4 @@
-import Badge from '../../../../components/Badge/Badge.tsx';
+import Badge from '../../../../components/mobile/Badge/Badge.tsx';
 export default function BadgeExample() {
   return (
     // 가이드 예제에서 배지 두 개를 나란히 배치합니다. 배지 하나는 <Badge>만 쓰면 됩니다.

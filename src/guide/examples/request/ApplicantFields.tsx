@@ -1,6 +1,6 @@
 import type { MouseEventHandler } from 'react';
-import TextField from '../../../components/fields/TextField/TextField.tsx';
-import FormButton from '../../../components/buttons/FormButton/FormButton.tsx';
+import TextField from '../../../components/mobile/fields/TextField/TextField.tsx';
+import FormButton from '../../../components/mobile/buttons/FormButton/FormButton.tsx';
 import type { RequestErrors, RequestValues } from './types.ts';
 
 type ApplicantFieldsProps = {

@@ -1,0 +1,43 @@
+@use '../../../assets/styles/tokens/primitives' as *;
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  color: inherit;
+  vertical-align: middle;
+  line-height: 0;
+  pointer-events: none;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  &.size-16 {
+    width: $icon-16;
+    height: $icon-16;
+  }
+
+  &.size-20 {
+    width: $icon-20;
+    height: $icon-20;
+  }
+
+  &.size-24 {
+    width: $icon-24;
+    height: $icon-24;
+  }
+
+  &.size-28 {
+    width: $icon-28;
+    height: $icon-28;
+  }
+
+  &.size-32 {
+    width: $icon-32;
+    height: $icon-32;
+  }
+}

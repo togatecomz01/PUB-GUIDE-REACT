@@ -1,8 +1,8 @@
-import componentSource from '../../../components/Modal/Modal.tsx?raw';
+import componentSource from '../../../components/mobile/Modal/Modal.tsx?raw';
 import styles from '../../ui/GuideUi.module.scss';
 import { useState } from 'react';
-import Modal, { DialogActions, DialogCard } from '../../../components/Modal/Modal.tsx';
-import type { DialogKind, DialogActionLayout } from '../../../components/Modal/Modal.tsx';
+import Modal, { DialogActions, DialogCard } from '../../../components/mobile/Modal/Modal.tsx';
+import type { DialogKind, DialogActionLayout } from '../../../components/mobile/Modal/Modal.tsx';
 import {
   CodeReadingGuide,
   CodeBlock,
@@ -234,7 +234,10 @@ export function ModalGuide() {
           </p>
         </div>
         <SourceFiles
-          files={['src/components/Modal/Modal.tsx', 'src/components/Modal/Modal.module.scss']}
+          files={[
+            'src/components/mobile/Modal/Modal.tsx',
+            'src/components/mobile/Modal/Modal.module.scss',
+          ]}
         />
       </details>
       <Modal

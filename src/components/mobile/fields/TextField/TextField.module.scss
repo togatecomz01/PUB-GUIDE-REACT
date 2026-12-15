@@ -1,0 +1,223 @@
+@use '../../../../assets/styles/tokens/primitives' as *;
+@use '../../../../assets/styles/tokens/semantic-colors' as *;
+
+.control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  height: 54px;
+  color: $text-strong;
+  font:
+    $font-weight-500 #{$font-size-18}/ 26px 'Pretendard',
+    sans-serif;
+  letter-spacing: -0.2px;
+
+  &:focus-within {
+    border-color: $border-focus;
+
+    .clear {
+      display: inline-flex;
+    }
+  }
+
+  &[data-status='error'] {
+    border-color: $border-error;
+  }
+
+  &[data-disabled] {
+    color: $text-disabled;
+    border-color: $border-disabled;
+  }
+
+  &[data-filled] {
+    .separator,
+    .unit {
+      color: inherit;
+    }
+  }
+
+  .input,
+  .email-user,
+  .first-digit,
+  .secret {
+    &:focus-visible {
+      outline: none;
+    }
+  }
+}
+
+.box {
+  padding: 0 20px;
+  border: 1px solid $border-subtle;
+  border-radius: $radius-12;
+  background: $bg-surface;
+
+  &[data-disabled] {
+    background: $bg-disabled;
+  }
+}
+
+.line {
+  padding: 0;
+  border-bottom: 1px solid $border-subtle;
+}
+
+.input,
+.email-user,
+.first-digit,
+.secret {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.input,
+.email-user {
+  &::placeholder {
+    opacity: 1;
+    color: $text-placeholder;
+  }
+}
+
+.input {
+  &[data-align='right'] {
+    text-align: right;
+  }
+}
+
+.email-user {
+  flex: 0 1 45%;
+}
+
+.separator,
+.unit {
+  flex-shrink: 0;
+  color: $text-placeholder;
+}
+
+.domain {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 0;
+  min-width: 0;
+  padding-right: 28px;
+
+  input::-webkit-calendar-picker-indicator {
+    opacity: 0;
+  }
+}
+
+.arrow {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  margin-top: -12px;
+  pointer-events: none;
+}
+
+.rrn-back {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  min-width: 0;
+}
+
+.first-digit {
+  flex: 0 0 12px;
+  width: 12px;
+}
+
+.secret {
+  flex: 1 1 0;
+}
+
+.back-placeholder {
+  position: absolute;
+  left: 0;
+  color: $text-placeholder;
+  pointer-events: none;
+}
+
+.prefix {
+  position: relative;
+  flex-shrink: 0;
+  width: 64px;
+
+  select {
+    width: 100%;
+    padding: 0 28px 0 0;
+    border: 0;
+    appearance: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+
+    &:focus-visible {
+      outline: 2px solid $border-focus;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.action {
+  flex: 0 0 auto;
+}
+
+.code-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  order: 2;
+}
+
+.timer {
+  color: $text-error;
+  font-size: $font-size-14;
+  font-weight: $font-weight-400;
+  line-height: 22px;
+}
+
+.clear {
+  display: none;
+  flex: 0 0 $icon-24;
+  align-items: center;
+  justify-content: center;
+  width: $icon-24;
+  height: $icon-24;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid $border-focus;
+    outline-offset: 2px;
+  }
+}
+
+.clear img,
+.success {
+  display: block;
+  flex-shrink: 0;
+  max-width: none;
+}
+
+.success {
+  color: $icon-brand;
+}

@@ -1,0 +1,62 @@
+@use '../../../assets/styles/tokens/primitives' as *;
+@use '../../../assets/styles/tokens/semantic-colors' as *;
+
+.keypad {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 24px 20px;
+  background: $bg-surface;
+}
+
+.amounts {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+
+  .amount {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0 8px;
+  }
+}
+
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+
+  button {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: calc((100% - 8px) / 3);
+    min-width: 0;
+    height: 54px;
+    padding: 0;
+    border: 0;
+    background: $bg-surface;
+    color: $text-strong;
+    font:
+      $font-weight-700 #{$font-size-24}/ 32px 'Pretendard',
+      sans-serif;
+    cursor: pointer;
+
+    &:not(:nth-child(3n)) {
+      margin-inline-end: 4px;
+    }
+
+    &:active:not(:disabled) {
+      background: $fill-secondary;
+    }
+
+    &:disabled {
+      color: $text-disabled;
+      cursor: default;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $border-focus;
+      outline-offset: -2px;
+    }
+  }
+}
