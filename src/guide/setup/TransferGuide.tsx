@@ -28,6 +28,11 @@ export default function TransferGuide() {
           Icon도 필요합니다. <a href="#pc">PC 버튼 예제 보기 →</a>
         </p>
         <p className={ui.muted}>
+          PC 체크박스는 <code>src/components/pc/selection/Checkbox/</code>와 공통 Icon, 공통 스타일,
+          폰트를 가져오세요. 체크 표시는 공통 <code>check</code> 아이콘을 사용합니다.{' '}
+          <a href="#pc-checkbox">PC 체크박스 예제 보기 →</a>
+        </p>
+        <p className={ui.muted}>
           모바일과 PC에서 아이콘을 쓰려면 <code>src/components/common/Icon/</code>과{' '}
           <code>src/assets/icons/</code> 바로 아래의 <code>ico_*.svg</code> 전체,{' '}
           <code>src/utils/cx.ts</code>와 공통 스타일을 함께 가져오세요. 크기는 <code>size</code>로

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { componentItems } from './catalog/catalogData.ts';
+import { componentItems, pcCheckbox } from './catalog/catalogData.ts';
 import { expansionPages } from './components/extra/expansionData.ts';
 import { pcActions } from './catalog/pcActions.ts';
 import { figmaLink, pcButtonLink, pcFigmaLink } from './colors/foundations.ts';
@@ -7,6 +7,7 @@ import styles from './GuideHome.module.scss';
 
 const CommonCatalog = lazy(() => import('./catalog/CommonCatalog.tsx'));
 const PcCatalog = lazy(() => import('./catalog/PcCatalog.tsx'));
+const PcCheckboxGuide = lazy(() => import('./components/selection/PcCheckboxGuide.tsx'));
 const PcActionGuide = lazy(() => import('./components/button/PcActionGuide.tsx'));
 const PcButtonGuide = lazy(() => import('./components/button/PcButtonGuide.tsx'));
 const ComponentCatalog = lazy(() => import('./catalog/ComponentCatalog.tsx'));
@@ -41,6 +42,7 @@ function readRoute() {
     return 'styles';
   if (
     navigation.some((item) => item.id === hash) ||
+    hash === pcCheckbox.id ||
     pcActions.some((item) => item.id === hash) ||
     componentItems.some((item) => item.id === hash) ||
     ['color-base', 'color-semantic', 'pc-button'].includes(hash)
@@ -51,12 +53,13 @@ function readRoute() {
 export default function GuideHome() {
   const [page, setPage] = useState(readRoute);
   const action = pcActions.find((item) => item.id === page);
-  const isPc = page === 'pc' || page === 'pc-button' || Boolean(action);
-  const sourceUrl = action ? pcFigmaLink(action.node) : isPc ? pcButtonLink : figmaLink('22:624');
+  const pcItem = page === pcCheckbox.id ? pcCheckbox : action;
+  const isPc = page === 'pc' || page === 'pc-button' || Boolean(pcItem);
+  const sourceUrl = pcItem ? pcFigmaLink(pcItem.node) : isPc ? pcButtonLink : figmaLink('22:624');
   const component =
     page === 'pc-button'
       ? { label: 'PC 버튼' }
-      : (action ?? componentItems.find((item) => item.id === page));
+      : (pcItem ?? componentItems.find((item) => item.id === page));
   const expanded = expansionPages.find((item) => item.id === page);
   const section = page === 'icon' ? 'common' : isPc ? 'pc' : page;
   const menu = navigation.find((item) => item.id === section) ?? mobileMenu;
@@ -131,6 +134,7 @@ export default function GuideHome() {
             {page === 'pc' && <PcCatalog />}
             {page === 'pc-button' && <PcButtonGuide />}
             {action && <PcActionGuide item={action} />}
+            {page === pcCheckbox.id && <PcCheckboxGuide />}
             {page === 'composition' && <CompositionGuide />}
             {page === 'styles' && <TransferGuide />}
             {page === 'color-base' && <ColorGuide />}

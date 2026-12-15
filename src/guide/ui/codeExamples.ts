@@ -17,7 +17,7 @@ type ModalExampleOptions = {
 };
 
 // 입력 문구에 JSX 기호가 있어도 복사한 예제가 올바르게 동작하도록 처리합니다.
-function jsxAttribute(value: string) {
+export function jsxAttribute(value: string) {
   return /["&<>\r\n\t]/.test(value) ? '{' + JSON.stringify(value) + '}' : '"' + value + '"';
 }
 

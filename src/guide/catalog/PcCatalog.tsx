@@ -2,6 +2,8 @@ import Button from '../../components/pc/buttons/Button/Button.tsx';
 import FormButton from '../../components/pc/buttons/FormButton/FormButton.tsx';
 import BodyButton from '../../components/pc/buttons/BodyButton/BodyButton.tsx';
 import DownloadButton from '../../components/pc/buttons/DownloadButton/DownloadButton.tsx';
+import Checkbox from '../../components/pc/selection/Checkbox/Checkbox.tsx';
+import { pcCheckbox } from './catalogData.ts';
 import { pcActions } from './pcActions.ts';
 import { PageTitle } from '../ui/GuideUi.tsx';
 import styles from './ComponentCatalog.module.scss';
@@ -43,6 +45,17 @@ export default function PcCatalog() {
             </article>
           );
         })}
+        <article className={styles.card}>
+          <div className={styles.sample} inert aria-hidden="true">
+            <Checkbox label="선택 항목" defaultChecked />
+          </div>
+          <a href={'#' + pcCheckbox.id}>
+            <strong>체크박스</strong>
+            <code>Checkbox</code>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <p>여러 항목 선택 · Fill, Outline, Line, Box</p>
+        </article>
       </div>
     </>
   );

@@ -1,0 +1,131 @@
+@use '../../../../assets/styles/tokens/primitives' as *;
+@use '../../../../assets/styles/tokens/semantic-colors' as *;
+@use '../../../../assets/styles/mixins/selection';
+
+@include selection.base($text-color: $text-secondary);
+
+.root {
+  max-width: 100%;
+  font-size: $font-size-18;
+  font-weight: $font-weight-400;
+  line-height: 26px;
+  letter-spacing: 0;
+
+  .visual {
+    min-width: 0;
+    max-width: 100%;
+    flex-shrink: 1;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .mark {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: $icon-24;
+    height: $icon-24;
+    border-radius: $radius-full;
+  }
+
+  .label {
+    min-width: 0;
+  }
+
+  .input:checked:not(:disabled) + .visual {
+    color: $text-strong;
+    font-weight: $font-weight-500;
+  }
+
+  // 20px 원본을 16px로 줄여도 체크 선은 시안의 1.5px을 유지합니다.
+  &:not(.line) .mark [stroke] {
+    stroke-width: 1.875;
+  }
+}
+
+.fill,
+.box {
+  .mark {
+    background: $gray-50;
+    color: $icon-inverse;
+  }
+
+  .input {
+    &:checked:not(:disabled) + .visual .mark {
+      background: $fill-brand;
+    }
+
+    &:disabled + .visual .mark {
+      border: 1px solid $border-strong;
+    }
+
+    &:checked:disabled + .visual .mark {
+      color: $gray-300;
+    }
+  }
+}
+
+.outline,
+.line {
+  .mark {
+    color: $gray-50;
+  }
+
+  .input {
+    &:checked + .visual .mark {
+      color: $icon-brand;
+    }
+
+    &:checked:disabled + .visual .mark {
+      color: $gray-300;
+    }
+  }
+}
+
+.outline {
+  .mark {
+    border: 1px solid currentColor;
+    background: $bg-surface;
+  }
+}
+
+.line {
+  font-size: $font-size-16;
+  line-height: 24px;
+
+  .mark {
+    width: $icon-20;
+    height: $icon-20;
+  }
+}
+
+.box {
+  .visual {
+    width: 159px;
+    height: 48px;
+    padding: 0 16px;
+    border: 1px solid $border-subtle;
+    border-radius: $radius-4;
+    background: $bg-surface;
+    color: $text-default;
+  }
+
+  .label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .input {
+    &:checked + .visual {
+      border-color: $border-selected;
+    }
+
+    &:disabled + .visual {
+      border-color: $border-strong;
+      background: transparent;
+      color: $text-disabled;
+    }
+  }
+}

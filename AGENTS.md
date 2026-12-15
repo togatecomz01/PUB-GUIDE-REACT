@@ -41,7 +41,8 @@
 
 - 아이콘 파일은 `ico_` 접두사와 소문자·밑줄을 사용합니다. 일반 SVG는 `src/assets/icons/`, 상태별 SVG는 `icons/selection/`, 입력용 기본 SVG는 `icons/fields/`에 둡니다.
 - import 변수는 종류·크기·상태를 알 수 있는 camelCase 이름을 사용합니다. 순번만 있는 이름은 사용하지 않습니다. Icon의 기존 `name`과 원본 파일 연결을 유지하며 기본 `#222222`와 `#1E1E1E`를 currentColor로 연결하는 규칙을 보존합니다.
-- Checkbox·Radio·Switch의 SVG import와 상태별 목록은 `src/components/mobile/selection/SelectionImages/assets.ts`에서 관리합니다. 다른 프로젝트로 가져갈 때는 이 파일과 참조하는 선택 상태 SVG 전체를 함께 포함합니다.
+- PC Checkbox는 `pc/selection/Checkbox/`에서 공통 Icon의 check를 사용합니다.
+- 모바일 Checkbox·Radio·Switch의 SVG import와 상태별 목록은 `src/components/mobile/selection/SelectionImages/assets.ts`에서 관리합니다. 다른 프로젝트로 가져갈 때는 이 파일과 참조하는 선택 상태 SVG 전체를 함께 포함합니다.
 - 디자인에서 제공한 기본 SVG는 현재 사용 여부와 관계없이 보존합니다. 불필요한 import 정리와 원본 이미지 삭제를 구분합니다.
 
 ## 가이드와 문서

@@ -1,4 +1,6 @@
 // 가이드 목록용 데이터입니다. 실제 컴포넌트랑은 관련 X.
+export const pcCheckbox = { id: 'pc-checkbox', label: 'PC 체크박스', node: '37:112' };
+
 export const componentItems = [
   {
     id: 'button',
