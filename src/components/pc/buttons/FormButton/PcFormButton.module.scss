@@ -1,0 +1,47 @@
+@use '../../../../assets/styles/tokens/primitives' as *;
+@use '../../../../assets/styles/tokens/semantic-colors' as *;
+
+.form-button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 107px;
+  max-width: 100%;
+  border: 1px solid $border-default;
+  background: $bg-surface;
+  color: $text-secondary;
+  cursor: pointer;
+  appearance: none;
+  height: 58px;
+  padding: 0 20px;
+  border-radius: $radius-full;
+  font-family: 'Pretendard', sans-serif;
+  font-weight: $font-weight-500;
+  font-size: $font-size-18;
+  line-height: 26px;
+  letter-spacing: 0;
+  white-space: nowrap;
+
+  &:not(:disabled):hover {
+    border-color: $border-selected;
+    color: $text-brand;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $border-focus;
+    outline-offset: 3px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    border-color: $border-disabled;
+    color: $text-disabled;
+  }
+
+  .label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

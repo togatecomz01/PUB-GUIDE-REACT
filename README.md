@@ -35,7 +35,7 @@ npm run dev
 src/
 ├─ components/
 │  ├─ common/Icon/       모바일·PC 공통 아이콘
-│  ├─ pc/buttons/Button/  PC 버튼 (L·M)
+│  ├─ pc/buttons/         Button·FormButton·BodyButton·DownloadButton
 │  └─ mobile/          페이지에서 사용하는 모바일 UI 21종
 │     ├─ buttons/          Button·TextButton·FormButton
 │     ├─ fields/           입력창과 공통 레이블·안내문구
@@ -62,7 +62,7 @@ src/
 
 ## 다른 프로젝트에서 사용
 
-PC 버튼은 `src/components/pc/buttons/Button/`, `src/utils/cx.ts`, `src/assets/styles/`, `src/assets/fonts/`를 복사하고 2단계처럼 공통 스타일을 연결합니다. 페이지에서는 `import Button from '../components/pc/buttons/Button/Button.tsx';`로 불러옵니다.
+PC 버튼은 `src/components/pc/buttons/`에서 필요한 버튼 폴더와 `src/utils/cx.ts`, `src/assets/styles/`, `src/assets/fonts/`를 복사하고 2단계처럼 공통 스타일을 연결합니다. DownloadButton은 공통 Icon과 SVG도 함께 가져옵니다. 페이지에서는 `import Button from '../components/pc/buttons/Button/Button.tsx';`로 불러옵니다.
 
 모바일 컴포넌트는 아래 순서로 가져옵니다.
 

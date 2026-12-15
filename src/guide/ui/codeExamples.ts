@@ -62,6 +62,30 @@ export function createButtonExample({
   return { code, fullCode };
 }
 
+export function createPcActionExample(
+  name: 'FormButton' | 'BodyButton' | 'DownloadButton',
+  label: string,
+  disabled: boolean,
+  icon: boolean,
+) {
+  const disabledProp = disabled ? ' disabled' : '';
+  const code = icon
+    ? '<DownloadButton variant="icon" aria-label=' + jsxAttribute(label) + ' />'
+    : '<' + name + disabledProp + '>' + jsxText(label) + '</' + name + '>';
+
+  const fullCode = [
+    'import ' + name + " from '../components/pc/buttons/" + name + '/' + name + ".tsx';",
+    '',
+    'export default function Example() {',
+    '  return (',
+    indent(code, 4),
+    '  );',
+    '}',
+  ].join('\n');
+
+  return { code, fullCode };
+}
+
 export function createModalExample({ kind, layout, title, description }: ModalExampleOptions) {
   const code = [
     '<Modal',

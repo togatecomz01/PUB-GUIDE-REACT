@@ -111,5 +111,8 @@ export const semanticGroups = ['Background', 'Text', 'Icon', 'Fill', 'Border'] a
 export const figmaFile = 'https://www.figma.com/design/4duxPFBOdVoMNiL9fNldle/TDS';
 export const figmaLink = (node: string) => `${figmaFile}?node-id=${node.replace(':', '-')}&m=dev`;
 
-export const pcButtonLink =
-  'https://www.figma.com/design/0OMe4X8257AAX8oNXnj3dp/TDS-%C2%B7PC?node-id=15-49&m=dev';
+export const pcFigmaLink = (node: string) =>
+  'https://www.figma.com/design/0OMe4X8257AAX8oNXnj3dp/TDS-%C2%B7PC?node-id=' +
+  node.replace(':', '-') +
+  '&m=dev';
+export const pcButtonLink = pcFigmaLink('15:49');

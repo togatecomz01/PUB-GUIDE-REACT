@@ -1,11 +1,13 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { componentItems } from './catalog/catalogData.ts';
 import { expansionPages } from './components/extra/expansionData.ts';
-import { figmaLink, pcButtonLink } from './colors/foundations.ts';
+import { pcActions } from './catalog/pcActions.ts';
+import { figmaLink, pcButtonLink, pcFigmaLink } from './colors/foundations.ts';
 import styles from './GuideHome.module.scss';
 
 const CommonCatalog = lazy(() => import('./catalog/CommonCatalog.tsx'));
 const PcCatalog = lazy(() => import('./catalog/PcCatalog.tsx'));
+const PcActionGuide = lazy(() => import('./components/button/PcActionGuide.tsx'));
 const PcButtonGuide = lazy(() => import('./components/button/PcButtonGuide.tsx'));
 const ComponentCatalog = lazy(() => import('./catalog/ComponentCatalog.tsx'));
 const CompositionGuide = lazy(() => import('./examples/CompositionGuide.tsx'));
@@ -39,6 +41,7 @@ function readRoute() {
     return 'styles';
   if (
     navigation.some((item) => item.id === hash) ||
+    pcActions.some((item) => item.id === hash) ||
     componentItems.some((item) => item.id === hash) ||
     ['color-base', 'color-semantic', 'pc-button'].includes(hash)
   )
@@ -47,9 +50,13 @@ function readRoute() {
 }
 export default function GuideHome() {
   const [page, setPage] = useState(readRoute);
-  const isPc = page === 'pc' || page === 'pc-button';
+  const action = pcActions.find((item) => item.id === page);
+  const isPc = page === 'pc' || page === 'pc-button' || Boolean(action);
+  const sourceUrl = action ? pcFigmaLink(action.node) : isPc ? pcButtonLink : figmaLink('22:624');
   const component =
-    page === 'pc-button' ? { label: 'PC 버튼' } : componentItems.find((item) => item.id === page);
+    page === 'pc-button'
+      ? { label: 'PC 버튼' }
+      : (action ?? componentItems.find((item) => item.id === page));
   const expanded = expansionPages.find((item) => item.id === page);
   const section = page === 'icon' ? 'common' : isPc ? 'pc' : page;
   const menu = navigation.find((item) => item.id === section) ?? mobileMenu;
@@ -100,7 +107,7 @@ export default function GuideHome() {
             <br />
             확인한 뒤 복사하세요.
           </p>
-          <a href={isPc ? pcButtonLink : figmaLink('22:624')} target="_blank" rel="noreferrer">
+          <a href={sourceUrl} target="_blank" rel="noreferrer">
             Figma 원본 ↗
           </a>
         </footer>
@@ -123,6 +130,7 @@ export default function GuideHome() {
             {page === 'components' && <ComponentCatalog />}
             {page === 'pc' && <PcCatalog />}
             {page === 'pc-button' && <PcButtonGuide />}
+            {action && <PcActionGuide item={action} />}
             {page === 'composition' && <CompositionGuide />}
             {page === 'styles' && <TransferGuide />}
             {page === 'color-base' && <ColorGuide />}

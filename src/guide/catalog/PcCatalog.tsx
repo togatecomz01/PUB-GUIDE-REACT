@@ -1,6 +1,12 @@
 import Button from '../../components/pc/buttons/Button/Button.tsx';
+import FormButton from '../../components/pc/buttons/FormButton/FormButton.tsx';
+import BodyButton from '../../components/pc/buttons/BodyButton/BodyButton.tsx';
+import DownloadButton from '../../components/pc/buttons/DownloadButton/DownloadButton.tsx';
+import { pcActions } from './pcActions.ts';
 import { PageTitle } from '../ui/GuideUi.tsx';
 import styles from './ComponentCatalog.module.scss';
+
+const previews = { FormButton, BodyButton, DownloadButton };
 
 export default function PcCatalog() {
   return (
@@ -21,6 +27,22 @@ export default function PcCatalog() {
           </a>
           <p>종류와 크기별 마우스 올림·비활성 상태</p>
         </article>
+        {pcActions.map((item) => {
+          const Preview = previews[item.code];
+          return (
+            <article key={item.id} className={styles.card}>
+              <div className={styles.sample} inert aria-hidden="true">
+                <Preview>{item.text}</Preview>
+              </div>
+              <a href={'#' + item.id}>
+                <strong>{item.label}</strong>
+                <code>{item.code}</code>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <p>{item.description}</p>
+            </article>
+          );
+        })}
       </div>
     </>
   );

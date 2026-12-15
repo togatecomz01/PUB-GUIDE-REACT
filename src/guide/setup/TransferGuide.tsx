@@ -22,10 +22,10 @@ export default function TransferGuide() {
       <section className={ui.section} aria-labelledby="project-transfer">
         <h2 id="project-transfer">새 프로젝트에서 시작하는 순서</h2>
         <p className={ui.muted}>
-          PC 버튼은 <code>src/components/pc/buttons/Button/</code> 폴더와{' '}
+          PC 버튼은 <code>src/components/pc/buttons/</code>에서 필요한 버튼 폴더와{' '}
           <code>src/utils/cx.ts</code>, 공통 <code>src/assets/styles/</code>와{' '}
-          <code>src/assets/fonts/</code>를 가져와 아래 2단계부터 진행하세요.{' '}
-          <a href="#pc-button">PC 버튼 예제 보기 →</a>
+          <code>src/assets/fonts/</code>를 가져와 아래 2단계부터 진행하세요. DownloadButton은 공통
+          Icon도 필요합니다. <a href="#pc">PC 버튼 예제 보기 →</a>
         </p>
         <p className={ui.muted}>
           모바일과 PC에서 아이콘을 쓰려면 <code>src/components/common/Icon/</code>과{' '}
