@@ -137,6 +137,24 @@ export function ComposerOption({
 }) {
   const { name, label, kind, choices, items: listName } = option;
   const value = block.settings[name];
+  if (kind === 'multiline')
+    return (
+      <label>
+        <span>{label}</span>
+        <textarea
+          rows={6}
+          value={String(value)}
+          onChange={(event) => onChange(event.target.value)}
+        />
+        <small>
+          {block.settings.tableType === '가로 스크롤'
+            ? '첫 줄은 열 제목입니다. 3열부터 열을 더 추가할 수 있어요.'
+            : block.settings.tableType === '왼쪽 제목 5:5'
+              ? '한 줄에 제목과 내용을 두 칸으로 입력하세요.'
+              : '첫 줄은 열 제목입니다. 한 줄에 두 칸씩 입력하세요.'}
+        </small>
+      </label>
+    );
   if (kind === 'items') {
     return (
       <fieldset className={styles['list-option']}>

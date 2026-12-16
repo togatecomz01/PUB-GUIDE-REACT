@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Button from '../../components/mobile/buttons/Button/Button.tsx';
 import FormButton from '../../components/mobile/buttons/FormButton/FormButton.tsx';
 import TextButton from '../../components/mobile/buttons/TextButton/TextButton.tsx';
+import Table from '../../components/mobile/Table/Table.tsx';
 import Badge from '../../components/mobile/Badge/Badge.tsx';
 import Checkbox from '../../components/mobile/selection/Checkbox/Checkbox.tsx';
 import Radio from '../../components/mobile/selection/Radio/Radio.tsx';
@@ -78,6 +79,17 @@ function Sample({ id }: { id: string }) {
         </span>
         저장했어요
       </div>
+    );
+  if (id === 'table')
+    return (
+      <Table caption="표 예시" className={styles['table-preview']}>
+        <tbody>
+          <tr>
+            <th scope="row">항목</th>
+            <td>내용</td>
+          </tr>
+        </tbody>
+      </Table>
     );
   if (id === 'badge')
     return (

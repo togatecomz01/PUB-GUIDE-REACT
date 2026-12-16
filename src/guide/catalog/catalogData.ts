@@ -144,6 +144,14 @@ export const componentItems = [
     description: '안내 내용을 필요할 때 펼치기',
   },
   {
+    id: 'table',
+    code: 'Table',
+    label: '테이블',
+    group: '기타',
+    description:
+      '두 열은 5:5 또는 3:7로 나누고, 세 열부터는 표가 화면보다 넓을 때 가로로 스크롤합니다.',
+  },
+  {
     id: 'keypad',
     code: 'Keypad',
     label: '숫자 키패드',

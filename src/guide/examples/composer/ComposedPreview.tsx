@@ -22,6 +22,7 @@ import Badge from '../../../components/mobile/Badge/Badge.tsx';
 import Icon from '../../../components/common/Icon/Icon.tsx';
 import Header from '../../../components/mobile/Header/Header.tsx';
 import Accordion from '../../../components/mobile/Accordion/Accordion.tsx';
+import Table from '../../../components/mobile/Table/Table.tsx';
 import Keypad from '../../../components/mobile/Keypad/Keypad.tsx';
 import { buildScreen, isComponent, isExpression, isNode } from './screenCode.ts';
 import type { PreviewState, ScreenNode } from './screenCode.ts';
@@ -52,6 +53,7 @@ const components: Record<ComponentId, ElementType> = {
   icon: Icon,
   header: Header,
   accordion: Accordion,
+  table: Table,
   keypad: Keypad,
 };
 

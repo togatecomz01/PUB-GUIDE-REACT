@@ -64,7 +64,7 @@ export default function TransferGuide() {
           버튼은 components/mobile/buttons/, 입력창은 components/mobile/fields/,
           체크박스·라디오·스위치는 components/mobile/selection/, 탭은 components/mobile/tabs/에서
           찾아 가져옵니다. 전체를 복사할 때는 각 폴더의 보조 부품과 internal/ActionButtons/도
-          포함합니다. 탭의 드래그 훅은 TabList/에, 체크박스·라디오·스위치의 SVG 목록은
+          포함합니다. 탭과 표의 드래그 훅은 hooks/에, 체크박스·라디오·스위치의 SVG 목록은
           SelectionImages/assets.ts에 있습니다. 세 컴포넌트의 공통 스타일은
           assets/styles/mixins/_selection.scss에 있습니다. 아이콘 파일명은 ico_ 접두사와
           소문자·밑줄로 통일합니다.

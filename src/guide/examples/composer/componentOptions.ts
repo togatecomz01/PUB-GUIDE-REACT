@@ -15,13 +15,20 @@ export type Option = {
   label: string;
   initial: Setting;
   choices?: ReadonlyArray<string | number>;
-  kind?: 'text' | 'number' | 'toggle' | 'select' | 'items' | 'target' | 'item-default';
+  kind?:
+    'text' | 'multiline' | 'number' | 'toggle' | 'select' | 'items' | 'target' | 'item-default';
   when?: [string, ScalarSetting[]];
   items?: string;
   minItems?: number;
 };
 type Definition = { component: string; path: string; options: Option[] };
 const text = (name: string, label: string, initial = ''): Option => ({ name, label, initial });
+const tableData = (name: string, initial: string): Option => ({
+  name,
+  label: '표 내용 (열은 | 또는 탭, 행은 줄바꿈)',
+  kind: 'multiline',
+  initial,
+});
 const select = (
   name: string,
   label: string,
@@ -289,6 +296,41 @@ export const definitions = {
     select('variant', '모양', 'full', ['full', 'box']),
     toggle('icon', '제목 옆 아이콘 표시', true),
     toggle('defaultOpen', '처음부터 펼치기'),
+  ]),
+  table: define('Table', 'Table', [
+    text('caption', '표 제목 (화면 읽기용)', '예금 금리'),
+    select('tableType', '표 종류', '가로 스크롤', [
+      '상단 제목 5:5',
+      '상단 제목 3:7',
+      '가로 스크롤',
+      '왼쪽 제목 5:5',
+    ]),
+
+    when(
+      tableData(
+        'scrollData',
+        '기간 | 기본 금리 | 최고 금리\n3개월 | 연 2.10% | 연 2.30%\n6개월 | 연 2.30% | 연 2.50%\n12개월 | 연 2.50% | 연 2.70%',
+      ),
+      'tableType',
+      '가로 스크롤',
+    ),
+    when(
+      tableData(
+        'columnData',
+        '기간 | 기본 금리\n3개월 | 연 2.10%\n6개월 | 연 2.30%\n12개월 | 연 2.50%',
+      ),
+      'tableType',
+      '상단 제목 5:5',
+      '상단 제목 3:7',
+    ),
+    when(
+      tableData(
+        'rowData',
+        '상품명 | 정기예금\n가입 기간 | 12개월\n가입 금액 | 1,000,000원\n이자 지급 | 만기 일시',
+      ),
+      'tableType',
+      '왼쪽 제목 5:5',
+    ),
   ]),
   keypad: define('Keypad', 'Keypad', [
     toggle('showAmounts', '금액 추가 버튼 표시', true),

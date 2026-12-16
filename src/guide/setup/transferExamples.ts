@@ -28,9 +28,10 @@ export const allComponentsTree = `src/
 │     │  ├─ Tab/·TabClip/·SegmentedControl/
 │     │  └─ TabList/             탭 선택·키보드 이동·가로 드래그
 │     ├─ BottomSheet/SheetOptions/ 은행·계좌 선택 목록
+│     ├─ Table/                  표·가로 스크롤
 │     ├─ BottomCTA/·Badge/·…
 │     └─ internal/ActionButtons/  BottomCTA·BottomSheet 공통 버튼 배치
-├─ hooks/                      useValue.ts·useDialog.ts
+├─ hooks/                      useValue.ts·useDialog.ts·useHorizontalDrag.ts
 ├─ utils/                      cx.ts (클래스 조합)
 └─ assets/
    ├─ icons/
@@ -137,8 +138,14 @@ export const dependencyRows = [
     extra: 'assets/icons/ico_*.svg와 assets/icons/fields/ico_input_clear_focus.svg',
   },
   {
+    component: 'Table',
+    folders: 'Table/ + hooks/useHorizontalDrag.ts + utils/cx.ts',
+    extra: '표 제목은 caption, 열과 행은 thead·tbody로 작성합니다.',
+  },
+  {
     component: 'Tab / TabClip / SegmentedControl',
-    folders: 'tabs/에서 사용할 컴포넌트 폴더 + tabs/TabList/ + utils/cx.ts + hooks/useValue.ts',
+    folders:
+      'tabs/에서 사용할 컴포넌트 폴더 + tabs/TabList/ + utils/cx.ts + hooks/useValue.ts + hooks/useHorizontalDrag.ts',
     extra:
       'SegmentedControl에만 components/common/Icon/ + assets/icons/ico_*.svg 추가. Tab·TabClip은 SVG 파일이 필요하지 않음',
   },
@@ -174,10 +181,10 @@ export const commonCodeRows = [
     code: "import { useDialog } from '../../../hooks/useDialog.ts';\n\n// Modal.tsx 함수 내부. open은 전달받은 열림 상태입니다.\nconst modalRef = useDialog(open);\n// 반환된 ref를 <dialog ref={modalRef}>에 연결합니다.\n// 제목·취소·포커스 처리를 포함한 전체 구현은 components/mobile/Modal/을 참고하세요.",
   },
   {
-    file: 'components/mobile/tabs/TabList/useHorizontalDrag.ts',
-    when: '탭 목록의 가로 넘침 감지와 마우스 드래그를 확인하거나 수정할 때.',
-    usedBy: 'TabList 내부 → Tab·TabClip·SegmentedControl에서 사용',
-    note: 'TabList와 같은 폴더에 있습니다. TabList가 훅에서 받은 속성을 목록에 연결하고, 키보드 탭 선택도 처리합니다.',
-    code: "import { useHorizontalDrag } from './useHorizontalDrag.ts';\n\n// TabList.tsx 함수 내부. items는 목록 항목 배열입니다.\nconst drag = useHorizontalDrag(items);\n\n// drag에는 ref·포인터 이벤트·넘침/드래그 상태 속성이 들어 있습니다.\n<div {...drag} className={styles.list}>목록 내용</div>",
+    file: 'hooks/useHorizontalDrag.ts',
+    when: '탭이나 표의 가로 넘침 감지와 마우스 드래그를 확인하거나 수정할 때.',
+    usedBy: 'Tab·TabClip·SegmentedControl·Table',
+    note: 'TabList는 탭 이동을, Table은 오른쪽에 더 볼 내용이 있을 때 그라데이션 표시를 처리합니다.',
+    code: "import { useHorizontalDrag } from '../../../../hooks/useHorizontalDrag.ts';\n\n// TabList.tsx 함수 내부. items는 목록 항목 배열입니다.\nconst drag = useHorizontalDrag(items);\n\n// drag에는 ref·포인터 이벤트·넘침/드래그 상태 속성이 들어 있습니다.\n<div {...drag} className={styles.list}>목록 내용</div>",
   },
 ];

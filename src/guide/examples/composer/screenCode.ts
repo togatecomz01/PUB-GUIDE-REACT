@@ -17,7 +17,7 @@ export type PreviewState = {
 type Expression = { expression: string; read: (state: PreviewState) => unknown };
 type Value = string | boolean | number | Value[] | Props | ScreenNode | Expression;
 type Props = { [name: string]: Value };
-type Tag = ComponentId | 'div' | 'output' | 'span';
+type Tag = ComponentId | 'div' | 'output' | 'span' | 'thead' | 'tbody' | 'tr' | 'th' | 'td';
 export type ScreenNode = { tag: Tag; props: Props; children: (string | ScreenNode)[] };
 export type ScreenBlock = {
   id: number;
@@ -84,11 +84,54 @@ function choiceGroup({ id, type, settings }: Block): ScreenBlock {
   };
 }
 
+/* 조합 화면에 입력한 각 행을 미리보기와 복사용 표로 변환 */
+function tableBlock({ id, settings }: Block): ScreenBlock {
+  const rowTitle = settings.tableType === '왼쪽 제목 5:5';
+
+  const scroll = settings.tableType === '가로 스크롤';
+  let data = settings.columnData;
+  if (scroll) data = settings.scrollData;
+  if (rowTitle) data = settings.rowData;
+  const rows = String(data)
+    .trim()
+    .split(/\r?\n/)
+    .filter((line) => line.trim())
+    .map((line) => line.split(/[|\t]/));
+  const count = scroll ? Math.max(3, ...rows.map((row) => row.length)) : 2;
+  const props: Props = { caption: String(settings.caption).trim() || '표' };
+  if (settings.tableType === '상단 제목 3:7') props.ratio = '3:7';
+  if (settings.className) props.className = String(settings.className);
+
+  /* 제목 위치에 따라 열 제목 또는 행 제목으로 표시 */
+  function row(cells: string[], heading = false) {
+    const columns = Array.from({ length: count }, (_, i) => {
+      const text = cells[i]?.trim() ?? '';
+      if (heading) return node('th', { scope: 'col' }, text);
+      if (rowTitle && i === 0) return node('th', { scope: 'row' }, text);
+      return node('td', {}, text);
+    });
+    return node('tr', {}, ...columns);
+  }
+
+  const sections: ScreenNode[] = [];
+
+  if (!rowTitle) sections.push(node('thead', {}, row(rows[0] ?? [], true)));
+  const body = rowTitle ? rows : rows.slice(1);
+  sections.push(node('tbody', {}, ...body.map((cells) => row(cells))));
+  return {
+    id,
+    resetKey: String(settings.tableType),
+    node: node('table', props, ...sections),
+    usesPageStyles: false,
+  };
+}
+
 export function buildScreen(blocks: Block[]): ScreenBlock[] {
   const popups = new Set(
     blocks.filter((block) => popupTypes.has(block.type)).map((block) => block.id),
   );
   return blocks.map((block) => {
+    if (block.type === 'table') return tableBlock(block);
     if (block.type === 'radiogroup' || block.type === 'checkboxgroup') return choiceGroup(block);
     const { id, type, settings } = block;
     const getText = (name: string) => String(settings[name] ?? '');

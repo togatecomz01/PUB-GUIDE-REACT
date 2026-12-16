@@ -141,7 +141,7 @@ export default function TabsGuide({ clip = false }: { clip?: boolean }) {
             `src/components/mobile/tabs/${name}/${name}.tsx`,
             `src/components/mobile/tabs/${name}/${name}.module.scss`,
             'src/components/mobile/tabs/TabList/TabList.tsx',
-            'src/components/mobile/tabs/TabList/useHorizontalDrag.ts',
+            'src/hooks/useHorizontalDrag.ts',
             'src/hooks/useValue.ts',
             'src/utils/cx.ts',
           ]}

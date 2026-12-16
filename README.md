@@ -1,6 +1,6 @@
 # React 퍼블리싱 컴포넌트 가이드
 
-TDS 디자인을 기반으로 공통 UI 22종의 모양과 사용 코드를 확인하는 사내 퍼블리싱 가이드입니다. React·TypeScript·Vite·SCSS Modules를 사용합니다.
+TDS 디자인을 기반으로 공통 UI 23종의 모양과 사용 코드를 확인하는 사내 퍼블리싱 가이드입니다. React·TypeScript·Vite·SCSS Modules를 사용합니다.
 
 ## 실행
 
@@ -38,7 +38,7 @@ src/
 │  ├─ pc/
 │  │  ├─ buttons/         Button·FormButton·BodyButton·DownloadButton
 │  │  └─ selection/       Checkbox
-│  └─ mobile/          페이지에서 사용하는 모바일 UI 21종
+│  └─ mobile/          페이지에서 사용하는 모바일 UI 22종
 │     ├─ buttons/          Button·TextButton·FormButton
 │     ├─ fields/           입력창과 공통 레이블·안내문구
 │     ├─ selection/        체크박스·라디오·스위치와 상태별 이미지
@@ -94,7 +94,7 @@ import Tab from '../components/mobile/tabs/Tab/Tab.tsx';
 
 ## 제공 범위
 
-Button·FormButton·TextButton·BottomCTA·TextField·SearchField·SelectField·Checkbox·Radio·Switch·Tab·TabClip·SegmentedControl·Modal·BottomSheet·Toast·Tooltip·Badge·Icon·Header·Accordion·Keypad를 제공합니다.
+Button·FormButton·TextButton·BottomCTA·TextField·SearchField·SelectField·Checkbox·Radio·Switch·Tab·TabClip·SegmentedControl·Modal·BottomSheet·Toast·Tooltip·Badge·Icon·Header·Accordion·Keypad·Table을 제공합니다.
 
 공통 색상 토큰 77개와 로컬 Pretendard 400·500·600·700을 사용합니다. 기본 색상·모서리 둥글기·아이콘 크기·글자 크기·굵기는 `src/assets/styles/tokens/_primitives.scss`에서 관리합니다. 용도별 색상은 `src/assets/styles/tokens/_semantic-colors.scss`에서 기본 색상에 연결합니다. 컴포넌트 SCSS는 공통 Sass 토큰을 사용합니다. 기본 글자 크기는 16px을 기준으로 rem으로 관리합니다. 글자 크기·굵기 토큰은 기존 값에 맞춰 시범 적용했습니다. 행간과 간격은 각 컴포넌트에서 지정합니다. Card List·기기 상태바·JSP·인증·서버 연동은 제공 범위에 포함하지 않습니다. 입력 검사·인증 요청·시간 계산·데이터 저장·화면 이동은 사용하는 프로젝트에서 연결합니다.
 

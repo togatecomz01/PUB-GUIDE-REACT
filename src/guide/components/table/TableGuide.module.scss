@@ -1,0 +1,17 @@
+section > .preview {
+  min-height: 410px;
+
+  // 좁은 화면에서도 3:7 표의 두 글자 제목이 한 줄에 들어가도록 여백 조정
+  @media (max-width: 375px) {
+    padding-inline: 12px;
+  }
+}
+
+.wide {
+  width: 100%;
+}
+
+.mobile {
+  width: 327px;
+  max-width: 100%;
+}

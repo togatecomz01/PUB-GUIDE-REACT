@@ -20,6 +20,7 @@ const ModalGuide = lazy(() =>
   import('./components/modal/ModalGuide.tsx').then((module) => ({ default: module.ModalGuide })),
 );
 const ChoiceGuide = lazy(() => import('./components/selection/ChoiceGuide.tsx'));
+const TableGuide = lazy(() => import('./components/table/TableGuide.tsx'));
 const TabsGuide = lazy(() => import('./components/tabs/TabsGuide.tsx'));
 const FieldGuide = lazy(() => import('./components/fields/FieldGuide.tsx'));
 const ColorGuide = lazy(() => import('./colors/ColorGuide.tsx'));
@@ -144,6 +145,7 @@ export default function GuideHome() {
             {page === 'checkbox' && <ChoiceGuide kind="checkbox" />}
             {page === 'radio' && <ChoiceGuide kind="radio" />}
             {page === 'switch' && <ChoiceGuide kind="switch" />}
+            {page === 'table' && <TableGuide />}
             {page === 'tab' && <TabsGuide />}
             {page === 'tabclip' && <TabsGuide clip />}
             {page === 'textfield' && <FieldGuide />}
