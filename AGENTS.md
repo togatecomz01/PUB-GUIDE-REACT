@@ -35,7 +35,7 @@
 - TextField·SearchField·SelectField는 `useId`와 FieldFrame의 `getFieldIds`로 입력창·레이블·설명·오류 연결 정보를 준비합니다. FieldFrame에는 입력 영역을 일반 children으로 넣습니다.
 - 실제 input·label·select·datalist를 사용합니다. 체크박스·라디오·스위치의 checked·name·disabled·폼 제출, 탭의 키보드 이동·화면 읽기 프로그램용 연결·스크롤·드래그를 유지합니다. 검색의 한글 조합 Enter 처리와 지우기 후 입력창 포커스 복귀도 유지합니다.
 - 입력 검사·오류 및 성공 판정·인증 요청·타이머·금액 계산·데이터 저장은 사용하는 화면에서 연결합니다. `onValueChange`·`onAction`·`onSearch`를 사용하며 주민등록번호 값이나 전체 숫자 예시를 기록하지 않습니다.
-- `endAdornment`에 추가한 버튼의 disabled는 사용하는 화면에서 전달합니다. Modal·BottomSheet는 `useDialog`, 탭 계열은 TabList와 같은 폴더의 `useHorizontalDrag`, 하단 버튼 묶음은 ActionButtons의 기존 연결을 유지합니다. 버튼 순서·닫기·키보드 선택 위치·배경 스크롤 잠금을 보존합니다.
+- `endAdornment`에 추가한 버튼의 disabled는 사용하는 화면에서 전달합니다. Modal·BottomSheet는 `useDialog`, 탭 계열과 Table은 `src/hooks/useHorizontalDrag.ts`, 하단 버튼 묶음은 ActionButtons의 기존 연결을 유지합니다. 버튼 순서·닫기·키보드 선택 위치·배경 스크롤 잠금을 보존합니다.
 
 ## 아이콘과 이미지
 

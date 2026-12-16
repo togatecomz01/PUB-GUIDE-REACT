@@ -9,18 +9,26 @@ type Gesture = {
   dragging: boolean;
 };
 
-export function useHorizontalDrag(content: readonly unknown[]) {
+/* 가로로 넘치는 목록을 마우스로 드래그하고 필요할 때 오른쪽에 남은 내용 확인 */
+export function useHorizontalDrag(content: unknown, { trackEnd = false } = {}) {
   const listRef = useRef<HTMLDivElement>(null);
   const gesture = useRef<Gesture | null>(null);
   const suppressClick = useRef(false);
   const [scrollable, setScrollable] = useState(false);
   const [dragging, setDragging] = useState(false);
+  const [hasMore, setHasMore] = useState(false);
 
   useLayoutEffect(() => {
     const list = listRef.current;
     if (!list) return;
 
+    /* 스크롤 끝의 소수점 오차를 제외하고 오른쪽에 남은 너비 확인 */
+    function updateEnd() {
+      if (list) setHasMore(list.scrollWidth - list.clientWidth - list.scrollLeft > 1);
+    }
+
     const measure = () => {
+      if (trackEnd) updateEnd();
       // 1px 이내의 반올림 차이는 드래그할 콘텐츠로 보지 않습니다.
       const canScroll = list.scrollWidth > list.clientWidth + 1;
       setScrollable(canScroll);
@@ -35,10 +43,14 @@ export function useHorizontalDrag(content: readonly unknown[]) {
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(list);
-    // 글꼴 로드·문구·선택 굵기에 따른 메뉴 너비 변화도 확인합니다.
+    // 글꼴 로드·문구·선택 굵기에 따른 콘텐츠 너비 변화도 확인합니다.
     for (const item of list.children) observer.observe(item);
-    return () => observer.disconnect();
-  }, [content]);
+    if (trackEnd) list.addEventListener('scroll', updateEnd);
+    return () => {
+      observer.disconnect();
+      if (trackEnd) list.removeEventListener('scroll', updateEnd);
+    };
+  }, [content, trackEnd]);
 
   function onPointerDown(event: PointerEvent<HTMLDivElement>) {
     suppressClick.current = false;
@@ -98,6 +110,7 @@ export function useHorizontalDrag(content: readonly unknown[]) {
 
   return {
     ref: listRef,
+    'data-more': (trackEnd && hasMore) || undefined,
     'data-scrollable': scrollable || undefined,
     'data-dragging': dragging || undefined,
     onPointerDown,
