@@ -191,13 +191,13 @@ export const definitions = {
     itemDefault('options'),
   ]),
   checkbox: define('Checkbox', 'selection/Checkbox', [checkboxVariant, ...choiceOptions]),
-  checkboxgroup: define('SelectionGroup', 'selection/SelectionGroup', [
+  checkboxgroup: define('SelectionGroup', 'SelectionGroup', [
     ...groupOptions,
     checkboxVariant,
     groupItems,
   ]),
   radio: define('Radio', 'selection/Radio', [...choiceOptions]),
-  radiogroup: define('SelectionGroup', 'selection/SelectionGroup', [
+  radiogroup: define('SelectionGroup', 'SelectionGroup', [
     ...groupOptions,
     toggle('required', '필수 선택'),
     groupItems,

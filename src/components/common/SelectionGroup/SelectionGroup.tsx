@@ -1,15 +1,17 @@
 import type { ReactNode } from 'react';
-import { cx } from '../../../../utils/cx.ts';
+import { cx } from '../../../utils/cx.ts';
 import styles from './SelectionGroup.module.scss';
+
+export type SelectionLayout = 'horizontal' | 'vertical';
 
 export type SelectionGroupProps = {
   legend: ReactNode;
-  layout?: 'horizontal' | 'vertical';
+  layout?: SelectionLayout;
   className?: string;
   children: ReactNode;
 };
 
-/* 제목과 선택 항목을 하나의 그룹으로 배치 */
+/* 제목 아래 체크박스나 라디오를 가로 또는 세로로 배치 */
 export default function SelectionGroup({
   legend,
   layout = 'horizontal',
@@ -19,9 +21,7 @@ export default function SelectionGroup({
   return (
     <fieldset className={cx(styles['selection-group'], className)}>
       <legend>{legend}</legend>
-      <div className={styles.options} data-layout={layout}>
-        {children}
-      </div>
+      <div className={cx(styles.options, styles[layout])}>{children}</div>
     </fieldset>
   );
 }

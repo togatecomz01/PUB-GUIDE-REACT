@@ -9,7 +9,7 @@ import SearchField from '../../../components/mobile/fields/SearchField/SearchFie
 import SelectField from '../../../components/mobile/fields/SelectField/SelectField.tsx';
 import Checkbox from '../../../components/mobile/selection/Checkbox/Checkbox.tsx';
 import Radio from '../../../components/mobile/selection/Radio/Radio.tsx';
-import SelectionGroup from '../../../components/mobile/selection/SelectionGroup/SelectionGroup.tsx';
+import SelectionGroup from '../../../components/common/SelectionGroup/SelectionGroup.tsx';
 import Switch from '../../../components/mobile/selection/Switch/Switch.tsx';
 import Tab from '../../../components/mobile/tabs/Tab/Tab.tsx';
 import TabClip from '../../../components/mobile/tabs/TabClip/TabClip.tsx';

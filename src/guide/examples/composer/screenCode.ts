@@ -463,7 +463,7 @@ export function generateTsx(screen: ScreenBlock[]): string {
   const declarations = [...groupNames, ...state];
   const componentImports = Array.from(components, (type) => {
     const { component, path } = definitions[type];
-    const folder = type === 'icon' ? 'common' : 'mobile';
+    const folder = component === 'Icon' || component === 'SelectionGroup' ? 'common' : 'mobile';
     return `import ${component} from '../components/${folder}/${path}/${component}.tsx';`;
   });
   const imports = [
