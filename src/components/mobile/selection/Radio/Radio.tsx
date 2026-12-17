@@ -1,6 +1,4 @@
 import type { ComponentPropsWithRef, ReactNode } from 'react';
-import SelectionImages from '../SelectionImages/SelectionImages.tsx';
-import { radioImages } from '../SelectionImages/assets.ts';
 import { cx } from '../../../../utils/cx.ts';
 import styles from './Radio.module.scss';
 
@@ -17,9 +15,7 @@ export default function Radio({ size = 's', label, className, disabled, ...input
       data-disabled={disabled || undefined}
     >
       <input {...input} className={styles.input} type="radio" disabled={disabled} />
-      <span className={styles.visual} aria-hidden="true">
-        <SelectionImages images={radioImages[size]} />
-      </span>
+      <span className={styles.visual} aria-hidden="true" />
       {label != null && <span className={styles.label}>{label}</span>}
     </label>
   );

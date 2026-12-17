@@ -2,16 +2,32 @@
 @use '../../../../assets/styles/tokens/semantic-colors' as *;
 @use '../../../../assets/styles/mixins/selection';
 
-@include selection.base(
-  $text-color: $text-strong,
-  $disabled-color: $text-disabled,
-  $focus-color: $border-focus
-);
+@include selection.base();
+
+.visual {
+  justify-content: flex-start;
+  padding: 2px;
+  border-radius: $radius-full;
+  background: $gray-500;
+
+  &::before {
+    content: '';
+    height: 100%;
+    border-radius: 50%;
+    background: $bg-surface;
+  }
+}
 
 .s {
   .visual {
     width: 42px;
     height: 28px;
+    &::before {
+      width: 24px;
+    }
+  }
+  .input:checked + .visual::before {
+    transform: translateX(14px);
   }
 }
 
@@ -19,9 +35,32 @@
   .visual {
     width: 52px;
     height: 30px;
+    &::before {
+      width: 26px;
+    }
+  }
+  .input:checked + .visual::before {
+    transform: translateX(22px);
   }
 }
 
-.visual {
-  border-radius: $radius-full;
+.input {
+  &:checked + .visual {
+    background: $fill-brand;
+  }
+  &:disabled + .visual {
+    background: $bg-disabled;
+  }
+  &:checked:disabled + .visual {
+    background: $gray-200;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .visual {
+    transition: background-color 0.2s ease;
+    &::before {
+      transition: transform 0.2s ease;
+    }
+  }
 }

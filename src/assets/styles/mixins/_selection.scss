@@ -41,17 +41,6 @@
     justify-content: center;
     flex-shrink: 0;
   }
-  .visual img {
-    display: none;
-    flex-shrink: 0;
-    max-width: none;
-  }
-  .input:not(:checked):not(:disabled) + .visual img[data-state='off'],
-  .input:checked:not(:disabled) + .visual img[data-state='on'],
-  .input:not(:checked):disabled + .visual img[data-state='offDisabled'],
-  .input:checked:disabled + .visual img[data-state='onDisabled'] {
-    display: block;
-  }
   .input:focus-visible + .visual {
     outline: 2px solid $focus-color;
     outline-offset: 3px;

@@ -1,6 +1,5 @@
 import type { ComponentPropsWithRef, ReactNode } from 'react';
-import SelectionImages from '../SelectionImages/SelectionImages.tsx';
-import { checkboxImages } from '../SelectionImages/assets.ts';
+import Icon from '../../../common/Icon/Icon.tsx';
 import { cx } from '../../../../utils/cx.ts';
 import styles from './Checkbox.module.scss';
 
@@ -19,9 +18,8 @@ export default function Checkbox({
   disabled,
   ...input
 }: CheckboxProps) {
-  const isBox = variant === 'box';
-  const imageVariant = isBox ? 'square' : variant;
-  const images = checkboxImages[imageVariant][size];
+  const lineSize = size === 's' ? 20 : 24;
+  const iconSize = variant === 'line' ? lineSize : 16;
   return (
     <label
       className={cx(styles.root, styles[variant], styles[size], className)}
@@ -29,7 +27,7 @@ export default function Checkbox({
     >
       <input {...input} className={styles.input} type="checkbox" disabled={disabled} />
       <span className={styles.visual} aria-hidden="true">
-        {!isBox && <SelectionImages images={images} />}
+        {variant !== 'box' && <Icon name="check" className={styles.mark} size={iconSize} />}
       </span>
       {label != null && <span className={styles.label}>{label}</span>}
     </label>

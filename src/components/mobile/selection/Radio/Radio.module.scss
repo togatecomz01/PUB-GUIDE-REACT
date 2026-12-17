@@ -2,21 +2,15 @@
 @use '../../../../assets/styles/tokens/semantic-colors' as *;
 @use '../../../../assets/styles/mixins/selection';
 
-@include selection.base(
-  $text-color: $text-strong,
-  $disabled-color: $text-disabled,
-  $focus-color: $border-focus
-);
+@include selection.base();
 
 .root {
   font-weight: $font-weight-500;
 }
 
-.s {
-  .visual {
-    width: 24px;
-    height: 24px;
-  }
+.s .visual {
+  width: $icon-24;
+  height: $icon-24;
 }
 
 .m {
@@ -24,11 +18,36 @@
   line-height: 24px;
 
   .visual {
-    width: 28px;
-    height: 28px;
+    width: $icon-28;
+    height: $icon-28;
   }
 }
 
 .visual {
+  border: 1px solid currentColor;
   border-radius: 50%;
+  background: $bg-surface;
+  color: $border-default;
+
+  &::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+}
+
+.input {
+  &:checked + .visual {
+    color: $border-selected;
+  }
+  &:disabled + .visual {
+    background: $fill-secondary;
+  }
+  &:checked:disabled + .visual {
+    border-color: $gray-200;
+    background: $gray-200;
+    color: $icon-inverse;
+  }
 }

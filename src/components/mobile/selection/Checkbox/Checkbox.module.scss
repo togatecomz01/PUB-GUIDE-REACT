@@ -2,30 +2,43 @@
 @use '../../../../assets/styles/tokens/semantic-colors' as *;
 @use '../../../../assets/styles/mixins/selection';
 
-@include selection.base(
-  $text-color: $text-strong,
-  $disabled-color: $text-disabled,
-  $focus-color: $border-focus
-);
+@include selection.base();
 
-.s {
-  .visual {
-    width: 20px;
-    height: 20px;
-  }
+.s .visual {
+  width: $icon-20;
+  height: $icon-20;
 }
-
 .m {
   font-size: $font-size-16;
   line-height: 24px;
 
   .visual {
-    width: 24px;
-    height: 24px;
+    width: $icon-24;
+    height: $icon-24;
   }
 }
 
+// 모든 크기에서 체크 선은 1.5px로 유지합니다.
+.mark [stroke] {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1.5px;
+}
+
+.square,
+.line {
+  .visual {
+    color: $icon-secondary;
+  }
+  .input:disabled + .visual {
+    color: $gray-50;
+  }
+}
 .square {
+  &.s .mark {
+    width: 14px;
+    height: 14px;
+  }
+
   .visual {
     border: 1px solid $border-strong;
     border-radius: $radius-4;
@@ -33,22 +46,29 @@
   }
 
   .input {
-    &:checked + .visual {
-      border: 0;
-      background: $fill-brand;
-    }
-
     &:disabled + .visual {
       border-color: $border-disabled;
       background: $fill-secondary;
     }
-
+    &:checked + .visual {
+      border: 0;
+      color: $icon-inverse;
+      background: $fill-brand;
+    }
     &:checked:disabled + .visual {
       background: $gray-200;
     }
   }
 }
 
+.line .input {
+  &:checked + .visual {
+    color: $icon-brand;
+  }
+  &:checked:disabled + .visual {
+    color: $gray-200;
+  }
+}
 .box {
   width: 160px;
   justify-content: center;

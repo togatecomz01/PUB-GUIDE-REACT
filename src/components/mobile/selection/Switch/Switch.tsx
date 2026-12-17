@@ -1,6 +1,4 @@
 import type { ComponentPropsWithRef, ReactNode } from 'react';
-import SelectionImages from '../SelectionImages/SelectionImages.tsx';
-import { switchImages } from '../SelectionImages/assets.ts';
 import { cx } from '../../../../utils/cx.ts';
 import styles from './Switch.module.scss';
 
@@ -23,9 +21,7 @@ export default function Switch({ size = 'm', label, className, disabled, ...inpu
         role="switch"
         disabled={disabled}
       />
-      <span className={styles.visual} aria-hidden="true">
-        <SelectionImages images={switchImages[size]} />
-      </span>
+      <span className={styles.visual} aria-hidden="true" />
       {label != null && <span className={styles.label}>{label}</span>}
     </label>
   );
