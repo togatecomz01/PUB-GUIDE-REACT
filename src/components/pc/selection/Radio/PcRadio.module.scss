@@ -1,0 +1,137 @@
+@use '../../../../assets/styles/tokens/primitives' as *;
+@use '../../../../assets/styles/tokens/semantic-colors' as *;
+@use '../../../../assets/styles/mixins/selection';
+
+@include selection.base($text-color: $text-secondary);
+
+.root {
+  max-width: 100%;
+  font-size: $font-size-18;
+  font-weight: $font-weight-400;
+  line-height: 26px;
+  letter-spacing: 0;
+
+  .visual {
+    flex-shrink: 1;
+    min-width: 0;
+    max-width: 100%;
+    gap: 8px;
+    justify-content: flex-start;
+    cursor: inherit;
+  }
+
+  .mark {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: $icon-24;
+    height: $icon-24;
+    border-radius: 50%;
+    background: $bg-disabled;
+
+    &::before {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: $bg-surface;
+    }
+  }
+
+  .input:checked:not(:disabled) + .visual .mark {
+    background: $fill-brand;
+  }
+
+  .input:checked:disabled + .visual .mark::before {
+    background: $gray-300;
+  }
+
+  .label {
+    min-width: 0;
+  }
+
+  .input:checked:not(:disabled) + .visual {
+    color: $text-strong;
+    font-weight: $font-weight-500;
+  }
+}
+
+.default {
+  .detail {
+    width: 296px;
+    min-width: 0;
+    height: 24px;
+    padding: 0 8px;
+    border: 1px solid $border-default;
+    border-radius: 0;
+    background: $bg-surface;
+    color: $text-strong;
+    font:
+      $font-weight-400 #{$font-size-14}/ 24px 'Pretendard',
+      sans-serif;
+    letter-spacing: 0;
+    opacity: 1;
+
+    &::placeholder {
+      color: $text-strong;
+      opacity: 1;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      color: $text-placeholder;
+
+      &::placeholder {
+        color: $text-placeholder;
+      }
+    }
+
+    &[data-disabled] {
+      background: $bg-disabled;
+      border-color: $border-disabled;
+      color: $text-disabled;
+
+      &::placeholder {
+        color: $text-disabled;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid $border-focus;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.box {
+  .visual {
+    min-width: min(159px, 100%);
+    height: 48px;
+    padding: 0 16px;
+    border: 1px solid $border-subtle;
+    border-radius: $radius-4;
+    background: $bg-surface;
+    color: $text-default;
+  }
+
+  .label {
+    // 시안에서 올림 처리한 글자 폭을 고려해 끝에 1px 여유를 둡니다.
+    padding-right: 1px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .input {
+    &:checked + .visual {
+      border-color: $border-selected;
+    }
+
+    &:disabled + .visual {
+      border-color: $border-strong;
+      color: $text-disabled;
+      background: transparent;
+    }
+  }
+}
