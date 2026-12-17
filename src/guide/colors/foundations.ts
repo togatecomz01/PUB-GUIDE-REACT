@@ -38,6 +38,7 @@ const displayOrder: Record<string, string[]> = {
     'Secondary',
     'Secondary-Hover',
     'Disabled',
+    'Switch-Handle-Disabled',
     'Overlay',
     'Error',
     'Success',

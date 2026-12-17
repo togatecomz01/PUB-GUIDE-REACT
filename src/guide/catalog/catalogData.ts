@@ -3,6 +3,8 @@ export const pcCheckbox = { id: 'pc-checkbox', label: 'PC 체크박스', node: '
 
 export const pcRadio = { id: 'pc-radio', label: 'PC 라디오', node: '40:54' };
 
+export const pcSwitch = { id: 'pc-switch', label: 'PC 스위치', node: '21:3708' };
+
 export const componentItems = [
   {
     id: 'button',

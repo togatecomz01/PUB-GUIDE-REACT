@@ -1,0 +1,51 @@
+@use '../../../../assets/styles/tokens/primitives' as *;
+@use '../../../../assets/styles/tokens/semantic-colors' as *;
+@use '../../../../assets/styles/mixins/selection';
+
+@include selection.base();
+
+.visual {
+  box-sizing: border-box;
+  justify-content: flex-start;
+  width: 40px;
+  height: 24px;
+  padding: 0 3px;
+  border-radius: $radius-full;
+  background: $bg-subtle;
+
+  &::before {
+    content: '';
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: $bg-surface;
+  }
+}
+
+.input {
+  &:checked + .visual {
+    background: $fill-brand;
+
+    &::before {
+      transform: translateX(14px);
+    }
+  }
+
+  &:disabled + .visual {
+    background: $bg-disabled;
+
+    &::before {
+      background: $fill-switch-handle-disabled;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .visual {
+    transition: background-color 0.2s ease;
+
+    &::before {
+      transition: transform 0.2s ease;
+    }
+  }
+}

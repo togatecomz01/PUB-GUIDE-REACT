@@ -4,7 +4,8 @@ import BodyButton from '../../components/pc/buttons/BodyButton/BodyButton.tsx';
 import DownloadButton from '../../components/pc/buttons/DownloadButton/DownloadButton.tsx';
 import Checkbox from '../../components/pc/selection/Checkbox/Checkbox.tsx';
 import Radio from '../../components/pc/selection/Radio/Radio.tsx';
-import { pcCheckbox, pcRadio } from './catalogData.ts';
+import Switch from '../../components/pc/selection/Switch/Switch.tsx';
+import { pcCheckbox, pcRadio, pcSwitch } from './catalogData.ts';
 import { pcActions } from './pcActions.ts';
 import { PageTitle } from '../ui/GuideUi.tsx';
 import styles from './ComponentCatalog.module.scss';
@@ -67,6 +68,17 @@ export default function PcCatalog() {
             <span aria-hidden="true">↗</span>
           </a>
           <p>한 항목 선택 · Default, Box, 직접 입력</p>
+        </article>
+        <article className={styles.card}>
+          <div className={styles.sample} inert aria-hidden="true">
+            <Switch aria-label="알림 수신" defaultChecked />
+          </div>
+          <a href={'#' + pcSwitch.id}>
+            <strong>스위치</strong>
+            <code>Switch</code>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <p>설정 켜기·끄기 및 비활성 상태</p>
         </article>
       </div>
     </>

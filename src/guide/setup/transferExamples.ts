@@ -113,9 +113,14 @@ export const dependencyRows = [
     extra: 'assets/styles/mixins/_selection.scss + assets/icons/ico_*.svg (공통 Icon의 check 사용)',
   },
   {
-    component: 'Radio / Switch',
+    component: 'Radio / Switch (모바일)',
     folders: 'selection/에서 사용할 컴포넌트 폴더 + utils/cx.ts',
     extra: 'assets/styles/mixins/_selection.scss 포함. 상태별 이미지는 필요하지 않습니다.',
+  },
+  {
+    component: 'Switch (PC)',
+    folders: 'components/pc/selection/Switch/ + utils/cx.ts',
+    extra: '공통 스타일과 폰트 포함. mixins/_selection.scss와 tokens/의 두 파일을 함께 가져오세요.',
   },
   {
     component: 'SelectionGroup',
