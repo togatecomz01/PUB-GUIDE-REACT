@@ -1,5 +1,6 @@
-import { lazy, useId, useState } from 'react';
+import { lazy, useState } from 'react';
 import { CodeBlock, PageTitle, PreviewStage, PropTable, SourceFiles } from '../../ui/GuideUi.tsx';
+import ChoicePreview from './ChoicePreview.tsx';
 import ChoiceUsageGuide from './ChoiceUsageGuide.tsx';
 import ui from '../../ui/GuideUi.module.scss';
 import styles from '../../ui/ControlGuide.module.scss';
@@ -17,15 +18,36 @@ const definitions = {
 
 export default function ChoiceGuide({ kind }: { kind: ChoiceKind }) {
   const definition = definitions[kind];
-  const groupId = useId();
   const [size, setSize] = useState<'s' | 'm'>(kind === 'switch' ? 'm' : 's');
   const [variant, setVariant] = useState<'square' | 'line' | 'box'>('square');
   const [disabled, setDisabled] = useState(false);
   const [showLabel, setShowLabel] = useState(true);
   const [checked, setChecked] = useState(false);
-  const [radioValue, setRadioValue] = useState('first');
-  const label = kind === 'checkbox' ? '체크 항목' : kind === 'switch' ? '알림 사용' : '선택 항목';
-  const code = `<${definition.name}\n  size="${size}"${kind === 'checkbox' ? `\n  variant="${variant}"` : ''}\n  ${showLabel ? `label=${JSON.stringify(label)}` : `aria-label=${JSON.stringify(label)}`}${disabled ? '\n  disabled' : ''}${kind === 'radio' ? '\n  name="choice"\n  value="first"' : ''}\n/>`;
+
+  const label = '알림 사용';
+  const code = [
+    '<Switch',
+    '  size="' + size + '"',
+    '  ' + (showLabel ? 'label' : 'aria-label') + '="' + label + '"',
+    checked && '  defaultChecked',
+    disabled && '  disabled',
+    '/>',
+  ]
+    .filter(Boolean)
+    .join('\n');
+  const sizeControl = (
+    <label>
+      크기
+      <select
+        aria-label="크기"
+        value={size}
+        onChange={(event) => setSize(event.target.value as 's' | 'm')}
+      >
+        <option value="s">S</option>
+        <option value="m">M</option>
+      </select>
+    </label>
+  );
   const variants = kind === 'checkbox' ? (['square', 'line', 'box'] as const) : [undefined];
   return (
     <>
@@ -35,98 +57,72 @@ export default function ChoiceGuide({ kind }: { kind: ChoiceKind }) {
         description="기본 input의 선택·키보드·disabled 동작을 유지하는 퍼블리싱 컴포넌트입니다."
         node={definition.node}
       />
-      <section className={ui.workbench} aria-label={`${definition.name} 실행 예제`}>
-        <div className={ui.liveStage}>
-          <span className={ui.stageLabel}>직접 눌러보기</span>
-          <div className={kind === 'radio' ? styles.radioChoices : styles.choices}>
-            {kind === 'checkbox' && (
-              <Checkbox
-                size={size}
-                variant={variant}
-                disabled={disabled}
-                label={showLabel ? label : undefined}
-                aria-label={label}
-                checked={checked}
-                onChange={(event) => setChecked(event.target.checked)}
-              />
-            )}
-            {kind === 'switch' && (
-              <Switch
-                size={size}
-                disabled={disabled}
-                label={showLabel ? label : undefined}
-                aria-label={label}
-                checked={checked}
-                onChange={(event) => setChecked(event.target.checked)}
-              />
-            )}
-            {kind === 'radio' &&
-              ['first', 'second'].map((value, index) => (
-                <Radio
-                  key={value}
-                  name={groupId}
-                  value={value}
-                  size={size}
-                  disabled={disabled}
-                  label={showLabel ? `선택 항목 ${index + 1}` : undefined}
-                  aria-label={`선택 항목 ${index + 1}`}
-                  checked={radioValue === value}
-                  onChange={() => setRadioValue(value)}
-                />
-              ))}
-          </div>
-          <p className={styles.status} role="status">
-            {kind === 'radio'
-              ? `선택: ${radioValue === 'first' ? '첫 번째' : '두 번째'}`
-              : `선택: ${checked ? '켜짐' : '꺼짐'}`}
-          </p>
-        </div>
-        <form className={ui.controls} onSubmit={(event) => event.preventDefault()}>
-          <h2>미리보기 설정</h2>
+
+      {kind === 'checkbox' && (
+        <ChoicePreview platform="mobile" kind="checkbox" size={size} variant={variant}>
+          {sizeControl}
           <label>
-            크기
+            종류
             <select
-              aria-label="크기"
-              value={size}
-              onChange={(event) => setSize(event.target.value as 's' | 'm')}
+              aria-label="종류"
+              value={variant}
+              onChange={(event) => setVariant(event.target.value as typeof variant)}
             >
-              <option value="s">S</option>
-              <option value="m">M</option>
+              <option value="square">사각형</option>
+              <option value="line">체크 표시</option>
+              <option value="box">박스형</option>
             </select>
           </label>
-          {kind === 'checkbox' && (
-            <label>
-              종류
-              <select
-                aria-label="종류"
-                value={variant}
-                onChange={(event) => setVariant(event.target.value as typeof variant)}
-              >
-                <option value="square">사각형</option>
-                <option value="line">체크 표시</option>
-                <option value="box">박스형</option>
-              </select>
-            </label>
-          )}
-          <label className={ui.check}>
-            <input
-              type="checkbox"
-              checked={showLabel}
-              onChange={(event) => setShowLabel(event.target.checked)}
-            />
-            레이블 표시
-          </label>
-          <label className={ui.check}>
-            <input
-              type="checkbox"
-              checked={disabled}
-              onChange={(event) => setDisabled(event.target.checked)}
-            />
-            비활성화
-          </label>
-        </form>
-      </section>
-      <CodeBlock label={`<${definition.name}> 사용 코드`} code={code} />
+        </ChoicePreview>
+      )}
+      {kind === 'radio' && (
+        <ChoicePreview platform="mobile" kind="radio" size={size}>
+          {sizeControl}
+        </ChoicePreview>
+      )}
+      {kind === 'switch' && (
+        <>
+          <section className={ui.workbench} aria-label="Switch 실행 예제">
+            <div className={ui.liveStage}>
+              <span className={ui.stageLabel}>직접 눌러보기</span>
+              <div className={styles.choices}>
+                <Switch
+                  size={size}
+                  disabled={disabled}
+                  label={showLabel ? label : undefined}
+                  aria-label={label}
+                  checked={checked}
+                  onChange={(event) => setChecked(event.target.checked)}
+                />
+              </div>
+              <p className={styles.status} role="status">
+                선택: {checked ? '켜짐' : '꺼짐'}
+              </p>
+            </div>
+            <form className={ui.controls} onSubmit={(event) => event.preventDefault()}>
+              <h2>미리보기 설정</h2>
+              {sizeControl}
+              <label className={ui.check}>
+                <input
+                  type="checkbox"
+                  checked={showLabel}
+                  onChange={(event) => setShowLabel(event.target.checked)}
+                />
+                레이블 표시
+              </label>
+              <label className={ui.check}>
+                <input
+                  type="checkbox"
+                  checked={disabled}
+                  onChange={(event) => setDisabled(event.target.checked)}
+                />
+                비활성화
+              </label>
+            </form>
+          </section>
+          <CodeBlock label="<Switch> 사용 코드" code={code} />
+        </>
+      )}
       <ChoiceUsageGuide kind={kind} />
       <details className={ui.disclosure}>
         <summary>전체 상태 비교</summary>
@@ -217,17 +213,19 @@ export default function ChoiceGuide({ kind }: { kind: ChoiceKind }) {
           {kind === 'checkbox'
             ? '문구는 선택 요소이며 최대 2줄을 권장합니다. Square와 Line을 함께 사용하면 Square를 상위에 둡니다. 비활성 Box의 문구는 미선택이면 기본 글자색, 선택되어 있으면 비활성 글자색입니다.'
             : kind === 'radio'
-              ? '같은 선택 그룹 안에서는 S·M 크기를 섞지 않습니다. 그룹의 설명은 사용하는 화면에서 fieldset·legend 등으로 제공합니다.'
+              ? '같은 선택 그룹 안에서는 S·M 크기를 섞지 않습니다. SelectionGroup의 legend로 묶음 제목을 지정하세요.'
               : '실제 설정 저장은 onChange에서 연결합니다. 켜짐/꺼짐에 따라 별도 업무 동작을 자동으로 추가하지 않습니다.'}
         </p>
         <SourceFiles
           files={[
             `src/components/mobile/selection/${definition.name}/${definition.name}.tsx`,
             `src/components/mobile/selection/${definition.name}/${definition.name}.module.scss`,
-            'src/components/mobile/selection/SelectionImages/SelectionImages.tsx',
-            'src/components/mobile/selection/SelectionImages/assets.ts',
+
+            ...(kind === 'switch' ? [] : ['src/components/common/SelectionGroup/']),
             'src/assets/styles/mixins/_selection.scss',
-            'src/assets/icons/selection/',
+            ...(kind === 'checkbox'
+              ? ['src/components/common/Icon/', 'src/assets/icons/ico_*.svg']
+              : []),
             'src/utils/cx.ts',
           ]}
         />

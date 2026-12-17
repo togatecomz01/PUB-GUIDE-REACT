@@ -11,10 +11,18 @@
   flex-wrap: wrap;
   gap: 24px;
 }
-.radioChoices {
+.choiceCount {
   display: flex;
-  flex-direction: column;
-  gap: 20px;
+  align-items: center;
+  gap: 8px;
+
+  span {
+    margin-right: auto;
+  }
+  button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
 }
 .panel {
   margin: 0;

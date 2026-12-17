@@ -295,13 +295,8 @@ function ExpansionPage({
       )}
       {id === 'icon' && (
         <details className={ui.disclosure}>
-          <summary>assets.ts와 Icon 역할 · 새 아이콘 추가하기</summary>
+          <summary>공통 Icon 사용법 · 새 아이콘 추가하기</summary>
           <ul className={ui.checkList}>
-            <li>
-              <code>SelectionImages/assets.ts</code>: 체크박스·라디오·스위치의 크기·상태별 SVG
-              목록입니다. 선택 컴포넌트 내부에서 사용하며, 페이지에서는 Checkbox·Radio·Switch를
-              배치합니다.
-            </li>
             <li>
               <code>components/common/Icon/Icon.tsx</code>: 검색·닫기 같은 공통 SVG를 화면에
               그립니다. 페이지와 컴포넌트에서 <code>&lt;Icon name="search" /&gt;</code>로
@@ -319,8 +314,7 @@ function ExpansionPage({
               <code>iconSources</code>에 <code>credit_card</code>를 추가합니다.
             </li>
             <li>
-              <strong>화면에서 사용:</strong> 아래 페이지 예시처럼 Icon을 import합니다. 일반 아이콘
-              추가 시 assets.ts는 수정하지 않습니다.
+              <strong>화면에서 사용:</strong> 아래 페이지 예시처럼 Icon을 import합니다.
             </li>
           </ol>
           <CodeBlock
@@ -341,9 +335,8 @@ function ExpansionPage({
             폴더 위치가 달라지면 import 상대 경로도 맞춥니다.
           </p>
           <p className={ui.muted}>
-            체크박스·라디오·스위치의 SVG는 아이콘 폴더의 selection/에 두고
-            SelectionImages/assets.ts에 연결합니다. 계좌형 체크와 입력용 SVG는 쓰는 컴포넌트에서
-            직접 불러옵니다.
+            체크박스는 공통 check 아이콘의 색을 바꾸고, 라디오와 스위치는 SCSS로 그립니다. 계좌형
+            체크와 입력용 SVG는 쓰는 컴포넌트에서 직접 불러옵니다.
           </p>
         </details>
       )}

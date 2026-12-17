@@ -33,6 +33,17 @@ export default function TransferGuide() {
           <a href="#pc-checkbox">PC 체크박스 예제 보기 →</a>
         </p>
         <p className={ui.muted}>
+          PC 라디오는 <code>src/components/pc/selection/Radio/</code>와 <code>src/utils/cx.ts</code>
+          , 공통 스타일과 폰트를 가져오세요. 라디오 표시에는 별도 이미지가 필요 없습니다.{' '}
+          <a href="#pc-radio">PC 라디오 예제 보기 →</a>
+        </p>
+        <p className={ui.muted}>
+          체크박스나 라디오를 묶을 때는 <code>src/components/common/SelectionGroup/</code>과{' '}
+          <code>src/utils/cx.ts</code>, 공통 스타일을 가져오세요. 모바일과 PC 모두{' '}
+          <code>layout="horizontal"</code>은 가로, <code>layout="vertical"</code>은 세로 배치입니다.{' '}
+          <code>legend</code>에 넣은 제목은 부모의 글꼴을 따릅니다.
+        </p>
+        <p className={ui.muted}>
           모바일과 PC에서 아이콘을 쓰려면 <code>src/components/common/Icon/</code>과{' '}
           <code>src/assets/icons/</code> 바로 아래의 <code>ico_*.svg</code> 전체,{' '}
           <code>src/utils/cx.ts</code>와 공통 스타일을 함께 가져오세요. 크기는 <code>size</code>로
@@ -64,8 +75,8 @@ export default function TransferGuide() {
           버튼은 components/mobile/buttons/, 입력창은 components/mobile/fields/,
           체크박스·라디오·스위치는 components/mobile/selection/, 탭은 components/mobile/tabs/에서
           찾아 가져옵니다. 전체를 복사할 때는 각 폴더의 보조 부품과 internal/ActionButtons/도
-          포함합니다. 탭과 표의 드래그 훅은 hooks/에, 체크박스·라디오·스위치의 SVG 목록은
-          SelectionImages/assets.ts에 있습니다. 세 컴포넌트의 공통 스타일은
+          포함합니다. 탭과 표의 드래그 훅은 hooks/에 있습니다. 체크박스는 공통 Icon의 check를
+          사용하고 라디오와 스위치는 SCSS로 그립니다. 세 컴포넌트의 공통 스타일은
           assets/styles/mixins/_selection.scss에 있습니다. 아이콘 파일명은 ico_ 접두사와
           소문자·밑줄로 통일합니다.
           <a href="#icon"> 아이콘 역할·추가 방법 →</a>
@@ -78,9 +89,7 @@ export default function TransferGuide() {
           </p>
           <div className={ui.tableWrap}>
             <table className={ui.table}>
-              <caption className={ui.sr}>
-                공통 함수·이미지 목록·훅의 사용 시점과 실제 사용처
-              </caption>
+              <caption className={ui.sr}>공통 함수·훅의 사용 시점과 실제 사용처</caption>
               <thead>
                 <tr>
                   <th scope="col">파일</th>
@@ -117,7 +126,7 @@ export default function TransferGuide() {
             </div>
           ))}
           <p className={ui.muted}>
-            <a href="#icon">assets.ts와 Icon의 차이·새 아이콘 추가 방법 →</a>
+            <a href="#icon">공통 Icon 사용법·새 아이콘 추가 방법 →</a>
           </p>
         </details>
         <details className={ui.disclosure}>
@@ -159,8 +168,8 @@ export default function TransferGuide() {
           <p className={ui.muted}>
             기본 색상, 크기, 글자 굵기는 <code>assets/styles/tokens/_primitives.scss</code>에
             있습니다. 용도별 색상은 <code>assets/styles/tokens/_semantic-colors.scss</code>에
-            있습니다. 모바일 폴더는 components/mobile/ 기준이며 Icon은 components/common/Icon/에
-            있습니다. 컴포넌트를 가져올 때 두 토큰 파일도 함께 복사합니다.
+            있습니다. 모바일 폴더는 components/mobile/ 기준이며 Icon과 SelectionGroup은
+            components/common/에 있습니다. 컴포넌트를 가져올 때 두 토큰 파일도 함께 복사합니다.
           </p>
           <div className={ui.tableWrap}>
             <table className={ui.table}>

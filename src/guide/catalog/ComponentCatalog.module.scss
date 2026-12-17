@@ -179,6 +179,7 @@
   color: $icon-strong;
 }
 
+.groupTitle,
 .card a {
   display: flex;
   align-items: center;
@@ -186,10 +187,12 @@
   gap: 6px 12px;
   text-decoration: none;
 }
+.groupTitle strong,
 .card a strong {
   font-size: 18px;
   font-weight: 600;
 }
+.groupTitle code,
 .card a code {
   font-size: 16px;
   color: #60758b;
@@ -206,6 +209,20 @@
   color: #60758b;
   font-size: 16px;
   line-height: 1.6;
+}
+.groupLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 12px;
+
+  a {
+    color: $text-brand;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
 }
 .iconRow {
   display: flex;

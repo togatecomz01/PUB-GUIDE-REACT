@@ -13,7 +13,9 @@ export const foundationFiles = [
 ];
 export const allComponentsTree = `src/
 ├─ components/
-│  ├─ common/Icon/             모바일·PC 공통 아이콘
+│  ├─ common/
+│  │  ├─ Icon/                  모바일·PC 공통 아이콘
+│  │  └─ SelectionGroup/        체크박스·라디오 묶음 배치
 │  └─ mobile/
 │     ├─ buttons/                 Button·TextButton·FormButton
 │     ├─ fields/
@@ -21,9 +23,7 @@ export const allComponentsTree = `src/
 │     │  ├─ SearchField/·SelectField/
 │     │  └─ FieldFrame/          레이블·안내문구 공통
 │     ├─ selection/
-│     │  ├─ Checkbox/·Radio/·Switch/
-│     │  ├─ SelectionGroup/     체크박스·라디오 묶음 배치
-│     │  └─ SelectionImages/     상태별 SVG 목록·출력
+│     │  └─ Checkbox/·Radio/·Switch/
 │     ├─ tabs/
 │     │  ├─ Tab/·TabClip/·SegmentedControl/
 │     │  └─ TabList/             탭 선택·키보드 이동·가로 드래그
@@ -36,7 +36,7 @@ export const allComponentsTree = `src/
 └─ assets/
    ├─ icons/
    │  ├─ ico_*.svg             일반 73 + Header 전용 5 SVG
-   │  ├─ selection/            체크박스·라디오·스위치·계좌형 바텀시트 상태 SVG
+   │  ├─ selection/            계좌형 바텀시트 체크 SVG
    │  └─ fields/               입력창 아이콘과 추가 구현용 SVG
    ├─ fonts/                   Pretendard 400·500·600·700 + 라이선스
    └─ styles/                  공통 SCSS
@@ -108,15 +108,19 @@ export const dependencyRows = [
     extra: 'assets/icons/ico_*.svg',
   },
   {
-    component: 'Checkbox / Radio / Switch',
-    folders: 'selection/에서 사용할 컴포넌트 폴더 + selection/SelectionImages/ + utils/cx.ts',
-    extra:
-      'assets/styles/mixins/_selection.scss + SelectionImages/assets.ts가 참조하는 체크박스·라디오·스위치 SVG 30개',
+    component: 'Checkbox',
+    folders: 'selection/Checkbox/ + utils/cx.ts + components/common/Icon/',
+    extra: 'assets/styles/mixins/_selection.scss + assets/icons/ico_*.svg (공통 Icon의 check 사용)',
+  },
+  {
+    component: 'Radio / Switch',
+    folders: 'selection/에서 사용할 컴포넌트 폴더 + utils/cx.ts',
+    extra: 'assets/styles/mixins/_selection.scss 포함. 상태별 이미지는 필요하지 않습니다.',
   },
   {
     component: 'SelectionGroup',
-    folders: 'selection/SelectionGroup/ + utils/cx.ts',
-    extra: '묶음 안에 넣을 Checkbox 또는 Radio와 그에 필요한 공통 스타일·SVG도 함께 복사',
+    folders: 'components/common/SelectionGroup/ + utils/cx.ts',
+    extra: '공통 스타일과 해당 기기의 Checkbox 또는 Radio도 함께 복사',
   },
   {
     component: 'TextField',
@@ -158,13 +162,6 @@ export const commonCodeRows = [
     usedBy: 'FormButton·Checkbox 등 여러 컴포넌트',
     note: '기본 클래스와 페이지에서 전달한 className을 합칩니다. false·undefined는 제외합니다. 클래스 하나면 cx 없이 작성해도 됩니다.',
     code: "import { cx } from '../../../../utils/cx.ts';\n\n// components/mobile/buttons/FormButton/FormButton.tsx 내부: styles는 SCSS Modules, className은 전달받은 속성입니다.\n<button className={cx(styles['form-button'], className)}>확인</button>\n\n// cx('button', undefined) → 'button'\n// cx('button', 'wide') → 'button wide'",
-  },
-  {
-    file: 'components/mobile/selection/SelectionImages/assets.ts',
-    when: '체크박스·라디오·스위치의 크기·상태별 SVG 연결을 확인하거나 수정할 때.',
-    usedBy: 'Checkbox·Radio·Switch 내부',
-    note: '페이지에서는 Checkbox·Radio·Switch를 사용합니다. 일반 아이콘 추가 방법은 아이콘 안내를 참고하세요.',
-    code: "import { checkboxImages } from '../SelectionImages/assets.ts';\n\n// Checkbox.tsx에서 사용하는 작은 사각형 체크박스의 이미지 목록\nconst images = checkboxImages.square.s;\n// images.off / images.on / images.offDisabled / images.onDisabled",
   },
   {
     file: 'hooks/useValue.ts',

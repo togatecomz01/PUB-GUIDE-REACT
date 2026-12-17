@@ -6,61 +6,23 @@ export const choiceNames = {
   switch: 'Switch',
 } as const;
 
-export function choicePage(kind: ChoiceKind) {
-  if (kind === 'radio') {
-    return `import { useId, useState } from 'react';
-import Radio from '../components/mobile/selection/Radio/Radio.tsx';
-import SelectionGroup from '../components/mobile/selection/SelectionGroup/SelectionGroup.tsx';
+export const switchPage = `import { useState } from 'react';
+import Switch from '../components/mobile/selection/Switch/Switch.tsx';
 
 export default function ExamplePage() {
-  const groupName = useId();
-  const [method, setMethod] = useState('email');
+  const [notifications, setNotifications] = useState(false);
 
   return (
-    <div>
-      <SelectionGroup legend="연락 방법" layout="horizontal">
-        <Radio
-          name={groupName}
-          label="이메일"
-          value="email"
-          checked={method === 'email'}
-          onChange={() => setMethod('email')}
-        />
-        <Radio
-          name={groupName}
-          label="문자"
-          value="sms"
-          checked={method === 'sms'}
-          onChange={() => setMethod('sms')}
-        />
-      </SelectionGroup>
-      <p role="status">선택: {method === 'email' ? '이메일' : '문자'}</p>
-    </div>
-  );
-}`;
-  }
-  const name = choiceNames[kind];
-  const state = kind === 'checkbox' ? 'agreed' : 'notifications';
-  const setter = kind === 'checkbox' ? 'setAgreed' : 'setNotifications';
-  const label = kind === 'checkbox' ? '이용약관 동의' : '알림 사용';
-  return `import { useState } from 'react';
-import ${name} from '../components/mobile/selection/${name}/${name}.tsx';
-
-export default function ExamplePage() {
-  const [${state}, ${setter}] = useState(false);
-
-  return (
-    <section aria-label="${label}">
-      <${name}
-        label="${label}"
-        checked={${state}}
-        onChange={(event) => ${setter}(event.target.checked)}
+    <section aria-label="알림 사용">
+      <Switch
+        label="알림 사용"
+        checked={notifications}
+        onChange={(event) => setNotifications(event.target.checked)}
       />
-      <p role="status">{${state} ? '켜짐' : '꺼짐'}</p>
+      <p role="status">{notifications ? '켜짐' : '꺼짐'}</p>
     </section>
   );
 }`;
-}
 
 export function choiceStyles(kind: ChoiceKind) {
   const name = choiceNames[kind];
@@ -96,39 +58,3 @@ export function choiceOptions(kind: ChoiceKind) {
       : []),
   ];
 }
-
-export const checkboxGroupPage = `import { useState } from 'react';
-import Checkbox from '../components/mobile/selection/Checkbox/Checkbox.tsx';
-import SelectionGroup from '../components/mobile/selection/SelectionGroup/SelectionGroup.tsx';
-
-export default function ExamplePage() {
-  const [selected, setSelected] = useState<string[]>([]);
-
-  function changeOption(value: string, checked: boolean) {
-    setSelected((current) =>
-      checked ? [...current, value] : current.filter((item) => item !== value),
-    );
-  }
-
-  return (
-    <div>
-      <SelectionGroup legend="알림 수신 방법" layout="horizontal">
-        <Checkbox
-          name="notifications"
-          label="이메일"
-          value="email"
-          checked={selected.includes('email')}
-          onChange={(event) => changeOption('email', event.target.checked)}
-        />
-        <Checkbox
-          name="notifications"
-          label="문자"
-          value="sms"
-          checked={selected.includes('sms')}
-          onChange={(event) => changeOption('sms', event.target.checked)}
-        />
-      </SelectionGroup>
-      <p role="status">선택 값: {selected.join(', ') || '없음'}</p>
-    </div>
-  );
-}`;

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { componentItems, pcCheckbox } from './catalog/catalogData.ts';
+import { componentItems, pcCheckbox, pcRadio } from './catalog/catalogData.ts';
 import { expansionPages } from './components/extra/expansionData.ts';
 import { pcActions } from './catalog/pcActions.ts';
 import { figmaLink, pcButtonLink, pcFigmaLink } from './colors/foundations.ts';
@@ -7,6 +7,7 @@ import styles from './GuideHome.module.scss';
 
 const CommonCatalog = lazy(() => import('./catalog/CommonCatalog.tsx'));
 const PcCatalog = lazy(() => import('./catalog/PcCatalog.tsx'));
+const PcRadioGuide = lazy(() => import('./components/selection/PcRadioGuide.tsx'));
 const PcCheckboxGuide = lazy(() => import('./components/selection/PcCheckboxGuide.tsx'));
 const PcActionGuide = lazy(() => import('./components/button/PcActionGuide.tsx'));
 const PcButtonGuide = lazy(() => import('./components/button/PcButtonGuide.tsx'));
@@ -44,6 +45,7 @@ function readRoute() {
   if (
     navigation.some((item) => item.id === hash) ||
     hash === pcCheckbox.id ||
+    hash === pcRadio.id ||
     pcActions.some((item) => item.id === hash) ||
     componentItems.some((item) => item.id === hash) ||
     ['color-base', 'color-semantic', 'pc-button'].includes(hash)
@@ -54,7 +56,7 @@ function readRoute() {
 export default function GuideHome() {
   const [page, setPage] = useState(readRoute);
   const action = pcActions.find((item) => item.id === page);
-  const pcItem = page === pcCheckbox.id ? pcCheckbox : action;
+  const pcItem = [pcCheckbox, pcRadio].find((item) => item.id === page) ?? action;
   const isPc = page === 'pc' || page === 'pc-button' || Boolean(pcItem);
   const sourceUrl = pcItem ? pcFigmaLink(pcItem.node) : isPc ? pcButtonLink : figmaLink('22:624');
   const component =
@@ -136,6 +138,7 @@ export default function GuideHome() {
             {page === 'pc-button' && <PcButtonGuide />}
             {action && <PcActionGuide item={action} />}
             {page === pcCheckbox.id && <PcCheckboxGuide />}
+            {page === pcRadio.id && <PcRadioGuide />}
             {page === 'composition' && <CompositionGuide />}
             {page === 'styles' && <TransferGuide />}
             {page === 'color-base' && <ColorGuide />}

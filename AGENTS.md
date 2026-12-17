@@ -9,7 +9,7 @@
 
 ## 폴더 역할
 
-- `src/components/common/`은 모바일·PC 공통 UI입니다. Icon은 `common/Icon/`에서 가져옵니다. 아이콘 이름마다 `src/assets/icons/`의 SVG 하나를 공통으로 사용하고 크기는 `size`로 지정합니다.
+- `src/components/common/`은 모바일·PC 공통 UI입니다. Icon은 `common/Icon/`, 체크박스·라디오 묶음은 `common/SelectionGroup/`에서 가져옵니다. SelectionGroup은 모바일과 PC에서 같은 간격을 쓰고 `layout`으로 배치 방향을 정합니다. 아이콘 이름마다 `src/assets/icons/`의 SVG 하나를 공통으로 사용하고 크기는 `size`로 지정합니다.
 - `src/components/pc/`: PC용 UI. 버튼은 `pc/buttons/`에서 종류별 폴더로 나눕니다. 모바일과 CSS 클래스가 겹치지 않도록 스타일 파일 이름에 Pc를 붙입니다(예: `PcFormButton.module.scss`).
 - `src/components/mobile/`: 페이지에서 직접 사용하는 모바일 UI. TSX와 해당 컴포넌트의 `module.scss`를 함께 둡니다.
 - Button·TextButton·FormButton은 `components/mobile/buttons/`에 둡니다. 최상위 클래스는 `.button`·`.text-button`·`.form-button`을 사용합니다.
@@ -41,8 +41,7 @@
 
 - 아이콘 파일은 `ico_` 접두사와 소문자·밑줄을 사용합니다. 일반 SVG는 `src/assets/icons/`, 상태별 SVG는 `icons/selection/`, 입력용 기본 SVG는 `icons/fields/`에 둡니다.
 - import 변수는 종류·크기·상태를 알 수 있는 camelCase 이름을 사용합니다. 순번만 있는 이름은 사용하지 않습니다. Icon의 기존 `name`과 원본 파일 연결을 유지하며 기본 `#222222`와 `#1E1E1E`를 currentColor로 연결하는 규칙을 보존합니다.
-- PC Checkbox는 `pc/selection/Checkbox/`에서 공통 Icon의 check를 사용합니다.
-- 모바일 Checkbox·Radio·Switch의 SVG import와 상태별 목록은 `src/components/mobile/selection/SelectionImages/assets.ts`에서 관리합니다. 다른 프로젝트로 가져갈 때는 이 파일과 참조하는 선택 상태 SVG 전체를 함께 포함합니다.
+- 모바일·PC Checkbox는 공통 Icon의 check를 사용합니다. 라디오와 스위치는 각 모듈의 SCSS에서 선택·비활성 상태를 표현합니다.
 - 디자인에서 제공한 기본 SVG는 현재 사용 여부와 관계없이 보존합니다. 불필요한 import 정리와 원본 이미지 삭제를 구분합니다.
 
 ## 가이드와 문서

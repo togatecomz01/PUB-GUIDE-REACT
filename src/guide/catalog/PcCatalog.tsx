@@ -3,7 +3,8 @@ import FormButton from '../../components/pc/buttons/FormButton/FormButton.tsx';
 import BodyButton from '../../components/pc/buttons/BodyButton/BodyButton.tsx';
 import DownloadButton from '../../components/pc/buttons/DownloadButton/DownloadButton.tsx';
 import Checkbox from '../../components/pc/selection/Checkbox/Checkbox.tsx';
-import { pcCheckbox } from './catalogData.ts';
+import Radio from '../../components/pc/selection/Radio/Radio.tsx';
+import { pcCheckbox, pcRadio } from './catalogData.ts';
 import { pcActions } from './pcActions.ts';
 import { PageTitle } from '../ui/GuideUi.tsx';
 import styles from './ComponentCatalog.module.scss';
@@ -55,6 +56,17 @@ export default function PcCatalog() {
             <span aria-hidden="true">↗</span>
           </a>
           <p>여러 항목 선택 · Fill, Outline, Line, Box</p>
+        </article>
+        <article className={styles.card}>
+          <div className={styles.sample} inert aria-hidden="true">
+            <Radio label="선택 항목" defaultChecked />
+          </div>
+          <a href={'#' + pcRadio.id}>
+            <strong>라디오</strong>
+            <code>Radio</code>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <p>한 항목 선택 · Default, Box, 직접 입력</p>
         </article>
       </div>
     </>

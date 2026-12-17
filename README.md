@@ -34,14 +34,16 @@ npm run dev
 ```text
 src/
 ├─ components/
-│  ├─ common/Icon/       모바일·PC 공통 아이콘
+│  ├─ common/
+│  │  ├─ Icon/            모바일·PC 공통 아이콘
+│  │  └─ SelectionGroup/  체크박스·라디오 묶음 배치
 │  ├─ pc/
 │  │  ├─ buttons/         Button·FormButton·BodyButton·DownloadButton
-│  │  └─ selection/       Checkbox
+│  │  └─ selection/       Checkbox·Radio
 │  └─ mobile/          페이지에서 사용하는 모바일 UI 22종
 │     ├─ buttons/          Button·TextButton·FormButton
 │     ├─ fields/           입력창과 공통 레이블·안내문구
-│     ├─ selection/        체크박스·라디오·스위치와 상태별 이미지
+│     ├─ selection/        체크박스·라디오·스위치
 │     ├─ tabs/             탭 UI와 드래그를 처리하는 TabList
 │     ├─ BottomSheet/      바텀시트와 은행·계좌 선택 목록
 │     └─ internal/         BottomCTA·BottomSheet 공통 버튼 배치
@@ -58,7 +60,7 @@ src/
 
 화면과 컴포넌트는 `.tsx`, 일반 함수·데이터·타입은 `.ts`, 컴포넌트별 스타일은 `.module.scss`로 구분합니다.
 
-`components/mobile/internal/`에서 ActionButtons를 공유합니다. InputBody는 components/mobile/fields/TextField/ 안에 두고, FieldFrame·SelectionImages·TabList는 각각 사용하는 컴포넌트와 같은 그룹에 둡니다. 페이지에서는 Button·TextField·Tab 등 공개 컴포넌트를 사용합니다.
+`components/mobile/internal/`에서 ActionButtons를 공유합니다. InputBody는 components/mobile/fields/TextField/ 안에 두고, FieldFrame·TabList는 각각 사용하는 컴포넌트와 같은 그룹에 둡니다. 페이지에서는 Button·TextField·Tab 등 공개 컴포넌트를 사용합니다.
 
 체크박스·라디오·스위치 공통 스타일은 `src/assets/styles/mixins/_selection.scss`에 있습니다. 각 컴포넌트의 `module.scss`에서 포함하므로 페이지에서 따로 로드하지 않습니다.
 
@@ -66,7 +68,13 @@ src/
 
 PC 버튼은 `src/components/pc/buttons/`에서 필요한 버튼 폴더와 `src/utils/cx.ts`, `src/assets/styles/`, `src/assets/fonts/`를 복사하고 2단계처럼 공통 스타일을 연결합니다. DownloadButton은 공통 Icon과 SVG도 함께 가져옵니다. 페이지에서는 `import Button from '../components/pc/buttons/Button/Button.tsx';`로 불러옵니다.
 
+모바일과 PC 모두 체크박스나 라디오를 묶을 때 `src/components/common/SelectionGroup/`과 `src/utils/cx.ts`, 공통 스타일을 가져옵니다. 제목은 부모의 글꼴을 따르며 제목 아래 간격은 8px입니다. 항목 간격은 가로 16px, 세로 8px입니다. `legend`로 묶음 제목을 지정하고 `layout="horizontal"`(가로) 또는 `layout="vertical"`(세로)을 선택합니다. 가로 배치는 너비가 부족하면 다음 줄로 넘어갑니다.
+
+모바일과 PC 체크박스는 공통 Icon의 `check`를 사용합니다. 라디오와 스위치는 SCSS로 그리며 상태별 SVG를 가져올 필요가 없습니다.
+
 PC 체크박스는 `src/components/pc/selection/Checkbox/`와 공통 Icon, SVG, `src/utils/cx.ts`, 공통 스타일과 폰트를 가져옵니다. `variant`로 fill·outline·line·box를 선택합니다.
+
+PC 라디오는 `src/components/pc/selection/Radio/`, `src/utils/cx.ts`, 공통 스타일과 폰트를 가져옵니다. 같은 묶음은 `name`을 같게 지정합니다. 기본형에 직접 입력칸을 붙일 때는 `label`, `checked`, `onChange`, `inputProps`를 함께 전달합니다.
 
 모바일 컴포넌트는 아래 순서로 가져옵니다.
 
