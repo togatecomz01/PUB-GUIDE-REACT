@@ -40,7 +40,7 @@ src/
 │  ├─ pc/
 │  │  ├─ buttons/         Button·FormButton·BodyButton·DownloadButton
 │  │  ├─ selection/       Checkbox·Radio·Switch
-│  │  ├─ fields/          TextField·RrnTextField
+│  │  ├─ fields/          TextField·RrnTextField·PhoneTextField
 │  │  └─ Table/           가로형·세로형·혼합형 표
 │  └─ mobile/          페이지에서 사용하는 모바일 UI 22종
 │     ├─ buttons/          Button·TextButton·FormButton
@@ -81,6 +81,8 @@ PC 라디오는 `src/components/pc/selection/Radio/`, `src/utils/cx.ts`, 공통 
 PC 입력창은 `src/components/pc/fields/TextField/`와 `src/components/pc/buttons/FormButton/`, 공통 Icon과 SVG, `src/hooks/useValue.ts`, `src/utils/cx.ts`, 공통 스타일과 폰트를 가져옵니다. `kind`로 기본 입력(`basic`), 단위 표시(`unit`), 목록 선택(`select`)을 지정합니다.
 
 PC 주민등록번호 입력창은 위 PC 입력창 파일과 `src/components/pc/fields/RrnTextField/`를 함께 가져옵니다. `<RrnTextField label="주민등록번호" />`로 사용하며 뒷자리 7개는 화면에서만 가려집니다.
+
+PC 휴대폰 번호 입력창은 PC 입력창 파일과 `src/components/pc/fields/PhoneTextField/`를 함께 가져옵니다. `<PhoneTextField label="휴대폰 번호" />`로 사용하고, 서비스에 맞춰 `carrierOptions`(통신사)와 `phonePrefixes`(국번)를 지정합니다. 통신사와 번호는 각각 `onCarrierChange`, `onValueChange`로 전달합니다.
 
 PC 테이블은 `src/components/pc/Table/`, `src/hooks/useHorizontalDrag.ts`, `src/utils/cx.ts`, 공통 스타일과 폰트를 가져옵니다. `caption`으로 표 제목을 지정하며, 왼쪽에 제목을 둘 때는 `variant="vertical"`을 사용합니다. 표는 `headers`·`rows`·`footer`로 값을 넘기거나 기존처럼 `thead`·`tbody`·`tfoot`을 직접 넣습니다. 두 방식 모두 `rowSpan`과 `colSpan`으로 셀을 병합합니다. 기본 너비는 부모 영역에 맞추며 `fixedWidth`를 지정하면 1200px로 표시합니다. PC 테이블 가이드에서 열 너비를 따로 지정한 예제는 해당 SCSS도 TSX와 같은 폴더에 복사합니다.
 

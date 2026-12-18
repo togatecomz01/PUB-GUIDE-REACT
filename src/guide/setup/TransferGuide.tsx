@@ -53,6 +53,11 @@ export default function TransferGuide() {
           <a href="#pc-rrn-textfield">주민등록번호 입력 예제 보기 →</a>
         </p>
         <p className={ui.muted}>
+          PC 휴대폰 번호 입력창은 PC 입력창 파일과{' '}
+          <code>src/components/pc/fields/PhoneTextField/</code>를 함께 가져오세요.{' '}
+          <a href="#pc-phone-textfield">휴대폰 번호 입력 예제 보기 →</a>
+        </p>
+        <p className={ui.muted}>
           PC 테이블은 <code>src/components/pc/Table/</code>과{' '}
           <code>src/hooks/useHorizontalDrag.ts</code>, <code>src/utils/cx.ts</code>, 공통 스타일과
           폰트를 가져오세요. 값으로 작성할 때와 태그로 작성할 때 모두 <code>TableContent.tsx</code>

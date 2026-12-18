@@ -1,0 +1,207 @@
+import { useState } from 'react';
+import PhoneTextField from '../../../components/pc/fields/PhoneTextField/PhoneTextField.tsx';
+import fieldSource from '../../../components/pc/fields/PhoneTextField/PhoneTextField.tsx?raw';
+import { pcPhoneTextField } from '../../catalog/catalogData.ts';
+import { pcFigmaLink } from '../../colors/foundations.ts';
+import { jsxAttribute } from '../../ui/codeExamples.ts';
+import {
+  PageTitle,
+  CodeBlock,
+  CodeReadingGuide,
+  PropTable,
+  SourceFiles,
+} from '../../ui/GuideUi.tsx';
+import ui from '../../ui/GuideUi.module.scss';
+import styles from '../../ui/ControlGuide.module.scss';
+
+/* 설정만 복사 코드에 반영하고 미리보기에 입력한 번호는 제외 */
+export default function PcPhoneTextFieldGuide() {
+  const [label, setLabel] = useState('휴대폰 번호');
+  const [showLabel, setShowLabel] = useState(true);
+  const [disabled, setDisabled] = useState(false);
+  const [readOnly, setReadOnly] = useState(false);
+  const title = label.trim() || '휴대폰 번호';
+  const attributes = [
+    (showLabel ? 'label=' : 'aria-label=') + jsxAttribute(title),
+    readOnly && 'readOnly',
+    disabled && 'disabled',
+  ]
+    .filter(Boolean)
+    .join(' ');
+  const code = '<PhoneTextField ' + attributes + ' />';
+  const page = `import { useState } from 'react';
+import PhoneTextField from '../components/pc/fields/PhoneTextField/PhoneTextField.tsx';
+
+export default function ExamplePage() {
+  const [carrier, setCarrier] = useState('');
+  const [value, setValue] = useState('');
+
+  return (
+    <PhoneTextField
+      ${attributes}
+      carrier={carrier}
+      onCarrierChange={setCarrier}
+      value={value}
+      onValueChange={setValue}
+    />
+  );
+}`;
+
+  return (
+    <>
+      <PageTitle
+        title="PC 휴대폰 번호 입력창"
+        description="통신사와 국번을 고르고 임의의 숫자를 입력해 보세요. 가운데 네 자리를 채우면 끝자리로 이동합니다."
+        sourceUrl={pcFigmaLink(pcPhoneTextField.node)}
+      />
+      <section className={ui.workbench} aria-label="PC 휴대폰 번호 입력 예제">
+        <div className={ui.liveStage}>
+          <span className={ui.stageLabel}>직접 입력해 보기</span>
+          <PhoneTextField
+            className={styles['pc-field']}
+            label={showLabel ? title : undefined}
+            aria-label={showLabel ? undefined : title}
+            disabled={disabled}
+            readOnly={readOnly}
+          />
+        </div>
+        <div className={ui.controls}>
+          <h2>미리보기 설정</h2>
+          <label>
+            {showLabel ? '레이블' : '화면 읽기용 이름'}
+            <input
+              value={label}
+              placeholder="휴대폰 번호"
+              onChange={(event) => setLabel(event.target.value)}
+            />
+          </label>
+          <label className={ui.check}>
+            <input
+              type="checkbox"
+              checked={showLabel}
+              onChange={(event) => setShowLabel(event.target.checked)}
+            />{' '}
+            레이블 표시
+          </label>
+          <label className={ui.check}>
+            <input
+              type="checkbox"
+              checked={readOnly}
+              onChange={(event) => setReadOnly(event.target.checked)}
+            />{' '}
+            읽기 전용
+          </label>
+          <label className={ui.check}>
+            <input
+              type="checkbox"
+              checked={disabled}
+              onChange={(event) => setDisabled(event.target.checked)}
+            />{' '}
+            비활성화
+          </label>
+        </div>
+      </section>
+      <CodeBlock label="PC PhoneTextField 사용 코드" code={code} />
+      <p className={ui.muted}>
+        번호 칸에 전체 번호를 붙여넣으면 국번과 나머지 숫자가 나뉩니다. 미리보기에 입력한 번호는
+        복사 코드에 포함되지 않습니다.
+      </p>
+      <details className={ui.disclosure}>
+        <summary>입력값 관리까지 포함한 페이지 전체 예제</summary>
+        <p className={ui.muted}>
+          src/pages/ExamplePage.tsx 기준입니다. 통신사는 onCarrierChange로, 하이픈을 포함한 번호는
+          onValueChange로 전달합니다.
+        </p>
+        <CodeBlock label="PC PhoneTextField 전체 예제" code={page} />
+      </details>
+      <CodeReadingGuide
+        note="PC TextField의 선택형 두 개와 기본형 두 개를 함께 씁니다. 통신사와 국번 목록은 화면에 맞게 바꿀 수 있습니다."
+        sources={[{ name: 'PhoneTextField.tsx', code: fieldSource }]}
+      />
+      <details className={ui.disclosure}>
+        <summary>사용 옵션과 가져올 파일</summary>
+        <PropTable
+          rows={[
+            {
+              name: 'label / aria-label',
+              type: 'string',
+              defaultValue: '휴대폰 번호',
+              description:
+                'label은 화면에 표시할 이름입니다. 생략할 때는 aria-label로 화면 읽기용 이름을 지정할 수 있습니다.',
+            },
+            {
+              name: 'value / onValueChange',
+              type: 'string / 함수',
+              defaultValue: '생략',
+              description: '입력값을 화면에서 관리할 때 함께 사용',
+            },
+            {
+              name: 'carrier / onCarrierChange',
+              type: 'string / 함수',
+              defaultValue: '생략',
+              description: '통신사 선택값을 화면에서 관리할 때 함께 사용',
+            },
+            {
+              name: 'defaultCarrier / defaultValue',
+              type: 'string',
+              defaultValue: '빈 값',
+              description: '처음에 표시할 통신사 값과 번호',
+            },
+            {
+              name: 'carrierOptions',
+              type: 'SelectOption[]',
+              defaultValue: '예시 6개',
+              description: '통신사 목록. 항목마다 value와 label을 지정합니다.',
+            },
+            {
+              name: 'phonePrefixes',
+              type: 'string[]',
+              defaultValue: '010 등 6개',
+              description: "국번 목록. 010만 허용하려면 ['010']을 전달합니다.",
+            },
+            {
+              name: 'id / name / carrierName',
+              type: 'string',
+              defaultValue: '생략',
+              description:
+                'id는 통신사 선택칸에 연결합니다. name은 번호, carrierName은 통신사를 제출할 때 사용합니다.',
+            },
+            {
+              name: 'required',
+              type: 'boolean',
+              defaultValue: 'false',
+              description:
+                '통신사와 번호를 모두 필수로 지정합니다. 선택 입력도 입력을 시작하면 모두 완성해야 합니다.',
+            },
+            {
+              name: 'readOnly / disabled',
+              type: 'boolean',
+              defaultValue: 'false',
+              description: '읽기 전용은 값을 제출하고, 비활성화는 제출에서 제외합니다.',
+            },
+            {
+              name: 'className',
+              type: 'string',
+              defaultValue: '생략',
+              description: '네 칸을 감싼 영역에 추가할 클래스',
+            },
+          ]}
+        />
+        <SourceFiles
+          files={[
+            'src/components/pc/fields/PhoneTextField/PhoneTextField.tsx',
+            'src/components/pc/fields/PhoneTextField/PcPhoneTextField.module.scss',
+            'src/components/pc/fields/TextField/',
+            'src/components/pc/buttons/FormButton/',
+            'src/components/common/Icon/',
+            'src/assets/icons/ico_*.svg',
+            'src/hooks/useValue.ts',
+            'src/utils/cx.ts',
+            'src/assets/styles/',
+            'src/assets/fonts/',
+          ]}
+        />
+      </details>
+    </>
+  );
+}

@@ -7,6 +7,7 @@ import Radio from '../../components/pc/selection/Radio/Radio.tsx';
 import Switch from '../../components/pc/selection/Switch/Switch.tsx';
 import TextField from '../../components/pc/fields/TextField/TextField.tsx';
 import RrnTextField from '../../components/pc/fields/RrnTextField/RrnTextField.tsx';
+import PhoneTextField from '../../components/pc/fields/PhoneTextField/PhoneTextField.tsx';
 import Table from '../../components/pc/Table/Table.tsx';
 import {
   pcCheckbox,
@@ -14,6 +15,7 @@ import {
   pcSwitch,
   pcTextField,
   pcRrnTextField,
+  pcPhoneTextField,
   pcTable,
 } from './catalogData.ts';
 import { pcActions } from './pcActions.ts';
@@ -111,6 +113,17 @@ export default function PcCatalog() {
             <span aria-hidden="true">↗</span>
           </a>
           <p>앞 6자리 입력 · 뒤 7자리 가리기</p>
+        </article>
+        <article className={styles.card}>
+          <div className={styles.sample} inert aria-hidden="true">
+            <PhoneTextField className={styles['phone-preview']} aria-label="휴대폰 번호" />
+          </div>
+          <a href={'#' + pcPhoneTextField.id}>
+            <strong>휴대폰 번호</strong>
+            <code>PhoneTextField</code>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <p>통신사·국번 선택과 휴대폰 번호 입력</p>
         </article>
         <article className={styles.card}>
           <div className={styles.sample} inert aria-hidden="true">

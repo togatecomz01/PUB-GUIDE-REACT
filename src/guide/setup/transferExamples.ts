@@ -140,6 +140,11 @@ export const dependencyRows = [
     extra: '뒷자리 입력에 type="password"를 지원하는 PC TextField를 사용합니다.',
   },
   {
+    component: 'PhoneTextField (PC)',
+    folders: 'components/pc/fields/PhoneTextField/ + 위 TextField (PC)의 전체 파일',
+    extra: '통신사 목록은 carrierOptions, 국번 목록은 phonePrefixes로 지정합니다.',
+  },
+  {
     component: 'TextField (모바일)',
     folders:
       'fields/TextField/ 전체(InputBody/ 포함) + fields/FieldFrame/ + buttons/FormButton/ + components/common/Icon/ + utils/cx.ts + hooks/useValue.ts',

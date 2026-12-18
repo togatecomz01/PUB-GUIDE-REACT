@@ -13,6 +13,12 @@ export const pcRrnTextField = {
   node: '35:2506',
 };
 
+export const pcPhoneTextField = {
+  id: 'pc-phone-textfield',
+  label: 'PC 휴대폰 번호 입력창',
+  node: '62:245',
+};
+
 export const pcTable = { id: 'pc-table', label: 'PC 테이블', node: '64:162' };
 
 export const componentItems = [
