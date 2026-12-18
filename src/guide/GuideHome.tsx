@@ -1,5 +1,11 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { componentItems, pcCheckbox, pcRadio, pcSwitch } from './catalog/catalogData.ts';
+import {
+  componentItems,
+  pcCheckbox,
+  pcRadio,
+  pcSwitch,
+  pcTextField,
+} from './catalog/catalogData.ts';
 import { expansionPages } from './components/extra/expansionData.ts';
 import { pcActions } from './catalog/pcActions.ts';
 import { figmaLink, pcButtonLink, pcFigmaLink } from './colors/foundations.ts';
@@ -7,6 +13,7 @@ import styles from './GuideHome.module.scss';
 
 const CommonCatalog = lazy(() => import('./catalog/CommonCatalog.tsx'));
 const PcCatalog = lazy(() => import('./catalog/PcCatalog.tsx'));
+const PcTextFieldGuide = lazy(() => import('./components/fields/PcTextFieldGuide.tsx'));
 const PcSwitchGuide = lazy(() => import('./components/selection/PcSwitchGuide.tsx'));
 const PcRadioGuide = lazy(() => import('./components/selection/PcRadioGuide.tsx'));
 const PcCheckboxGuide = lazy(() => import('./components/selection/PcCheckboxGuide.tsx'));
@@ -28,7 +35,7 @@ const FieldGuide = lazy(() => import('./components/fields/FieldGuide.tsx'));
 const ColorGuide = lazy(() => import('./colors/ColorGuide.tsx'));
 const TransferGuide = lazy(() => import('./setup/TransferGuide.tsx'));
 
-const pcSelections = [pcCheckbox, pcRadio, pcSwitch];
+const pcComponents = [pcCheckbox, pcRadio, pcSwitch, pcTextField];
 const mobileMenu = { id: 'components', title: '모바일 컴포넌트' };
 const navigation = [
   { id: 'common', title: '공통 컴포넌트' },
@@ -46,7 +53,7 @@ function readRoute() {
     return 'styles';
   if (
     navigation.some((item) => item.id === hash) ||
-    pcSelections.some((item) => item.id === hash) ||
+    pcComponents.some((item) => item.id === hash) ||
     pcActions.some((item) => item.id === hash) ||
     componentItems.some((item) => item.id === hash) ||
     ['color-base', 'color-semantic', 'pc-button'].includes(hash)
@@ -57,7 +64,7 @@ function readRoute() {
 export default function GuideHome() {
   const [page, setPage] = useState(readRoute);
   const action = pcActions.find((item) => item.id === page);
-  const pcItem = pcSelections.find((item) => item.id === page) ?? action;
+  const pcItem = pcComponents.find((item) => item.id === page) ?? action;
   const isPc = page === 'pc' || page === 'pc-button' || Boolean(pcItem);
   const sourceUrl = pcItem ? pcFigmaLink(pcItem.node) : isPc ? pcButtonLink : figmaLink('22:624');
   const component =
@@ -141,6 +148,7 @@ export default function GuideHome() {
             {page === pcCheckbox.id && <PcCheckboxGuide />}
             {page === pcRadio.id && <PcRadioGuide />}
             {page === pcSwitch.id && <PcSwitchGuide />}
+            {page === pcTextField.id && <PcTextFieldGuide />}
             {page === 'composition' && <CompositionGuide />}
             {page === 'styles' && <TransferGuide />}
             {page === 'color-base' && <ColorGuide />}

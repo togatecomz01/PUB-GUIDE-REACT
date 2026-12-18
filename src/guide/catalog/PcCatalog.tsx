@@ -5,7 +5,8 @@ import DownloadButton from '../../components/pc/buttons/DownloadButton/DownloadB
 import Checkbox from '../../components/pc/selection/Checkbox/Checkbox.tsx';
 import Radio from '../../components/pc/selection/Radio/Radio.tsx';
 import Switch from '../../components/pc/selection/Switch/Switch.tsx';
-import { pcCheckbox, pcRadio, pcSwitch } from './catalogData.ts';
+import TextField from '../../components/pc/fields/TextField/TextField.tsx';
+import { pcCheckbox, pcRadio, pcSwitch, pcTextField } from './catalogData.ts';
 import { pcActions } from './pcActions.ts';
 import { PageTitle } from '../ui/GuideUi.tsx';
 import styles from './ComponentCatalog.module.scss';
@@ -79,6 +80,17 @@ export default function PcCatalog() {
             <span aria-hidden="true">↗</span>
           </a>
           <p>설정 켜기·끄기 및 비활성 상태</p>
+        </article>
+        <article className={styles.card}>
+          <div className={styles.sample} inert aria-hidden="true">
+            <TextField aria-label="이름" placeholder="이름을 입력해 주세요." />
+          </div>
+          <a href={'#' + pcTextField.id}>
+            <strong>입력창</strong>
+            <code>TextField</code>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <p>기본 입력 · 단위 표시 · 목록 선택</p>
         </article>
       </div>
     </>

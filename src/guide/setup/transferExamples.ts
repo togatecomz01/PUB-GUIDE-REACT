@@ -128,7 +128,14 @@ export const dependencyRows = [
     extra: '공통 스타일과 해당 기기의 Checkbox 또는 Radio도 함께 복사',
   },
   {
-    component: 'TextField',
+    component: 'TextField (PC)',
+    folders:
+      'components/pc/fields/TextField/ + components/pc/buttons/FormButton/ + components/common/Icon/ + hooks/useValue.ts + utils/cx.ts',
+    extra:
+      'assets/icons/ico_*.svg와 공통 스타일·폰트. 기본형도 FormButton과 Icon을 함께 가져오세요.',
+  },
+  {
+    component: 'TextField (모바일)',
     folders:
       'fields/TextField/ 전체(InputBody/ 포함) + fields/FieldFrame/ + buttons/FormButton/ + components/common/Icon/ + utils/cx.ts + hooks/useValue.ts',
     extra:

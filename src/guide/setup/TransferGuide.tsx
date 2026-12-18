@@ -43,6 +43,11 @@ export default function TransferGuide() {
           그립니다. <a href="#pc-switch">PC 스위치 예제 보기 →</a>
         </p>
         <p className={ui.muted}>
+          PC 입력창은 <code>src/components/pc/fields/TextField/</code>와 PC FormButton, 공통 Icon과
+          SVG, <code>useValue.ts</code>, <code>cx.ts</code>, 공통 스타일과 폰트를 가져오세요.{' '}
+          <a href="#pc-textfield">PC 입력창 예제 보기 →</a>
+        </p>
+        <p className={ui.muted}>
           체크박스나 라디오를 묶을 때는 <code>src/components/common/SelectionGroup/</code>과{' '}
           <code>src/utils/cx.ts</code>, 공통 스타일을 가져오세요. 모바일과 PC 모두{' '}
           <code>layout="horizontal"</code>은 가로, <code>layout="vertical"</code>은 세로 배치입니다.{' '}

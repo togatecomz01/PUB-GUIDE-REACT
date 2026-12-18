@@ -1,0 +1,126 @@
+@use '../../../../assets/styles/tokens/primitives' as *;
+@use '../../../../assets/styles/tokens/semantic-colors' as *;
+
+.text-field {
+  min-width: 0;
+  width: 100%;
+  font-family: 'Pretendard', sans-serif;
+  font-weight: $font-weight-400;
+  font-size: $font-size-18;
+  line-height: 26px;
+  letter-spacing: 0;
+  color: $text-strong;
+
+  label {
+    display: block;
+    margin-bottom: 12px;
+    color: $text-secondary;
+    overflow-wrap: anywhere;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .action {
+    min-width: min(107px, 45%);
+    max-width: 45%;
+    margin-left: 12px;
+  }
+}
+
+.control {
+  position: relative;
+  display: flex;
+  flex: 1 1 0px;
+  min-width: 0;
+  height: 58px;
+  align-items: center;
+  background: $bg-surface;
+  outline: 1px solid $border-default;
+  outline-offset: -1px;
+
+  &:focus-within {
+    outline-color: $border-focus;
+  }
+
+  input,
+  select {
+    flex: 1 1 0px;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 0 20px;
+    margin: 0;
+    background: transparent;
+    border: 0;
+    border-radius: $radius-0;
+    font: inherit;
+    font-weight: $font-weight-500;
+    letter-spacing: inherit;
+    color: inherit;
+    appearance: none;
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  input::placeholder,
+  select[data-empty] {
+    color: $text-placeholder;
+    font-weight: $font-weight-400;
+    opacity: 1;
+  }
+
+  &[data-unit] input {
+    padding-right: 12px;
+  }
+
+  .unit {
+    flex: 0 0 auto;
+    max-width: 45%;
+    margin-right: 20px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  select {
+    padding-right: calc(20px + $icon-24 + 12px);
+    text-overflow: ellipsis;
+    cursor: pointer;
+
+    option {
+      color: $text-strong;
+
+      &:disabled {
+        color: $text-disabled;
+      }
+    }
+  }
+
+  .arrow {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  &[data-disabled] {
+    background: $fill-secondary;
+    color: $text-disabled;
+
+    input,
+    input::placeholder,
+    select {
+      opacity: 1;
+      color: inherit;
+      font-weight: $font-weight-400;
+      -webkit-text-fill-color: currentColor;
+      cursor: not-allowed;
+    }
+  }
+}
