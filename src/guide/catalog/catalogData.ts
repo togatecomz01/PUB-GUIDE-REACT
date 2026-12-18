@@ -7,6 +7,12 @@ export const pcSwitch = { id: 'pc-switch', label: 'PC 스위치', node: '21:3708
 
 export const pcTextField = { id: 'pc-textfield', label: 'PC 입력창', node: '48:323' };
 
+export const pcRrnTextField = {
+  id: 'pc-rrn-textfield',
+  label: 'PC 주민등록번호 입력창',
+  node: '35:2506',
+};
+
 export const componentItems = [
   {
     id: 'button',

@@ -5,6 +5,7 @@ import {
   pcRadio,
   pcSwitch,
   pcTextField,
+  pcRrnTextField,
 } from './catalog/catalogData.ts';
 import { expansionPages } from './components/extra/expansionData.ts';
 import { pcActions } from './catalog/pcActions.ts';
@@ -14,6 +15,7 @@ import styles from './GuideHome.module.scss';
 const CommonCatalog = lazy(() => import('./catalog/CommonCatalog.tsx'));
 const PcCatalog = lazy(() => import('./catalog/PcCatalog.tsx'));
 const PcTextFieldGuide = lazy(() => import('./components/fields/PcTextFieldGuide.tsx'));
+const PcRrnTextFieldGuide = lazy(() => import('./components/fields/PcRrnTextFieldGuide.tsx'));
 const PcSwitchGuide = lazy(() => import('./components/selection/PcSwitchGuide.tsx'));
 const PcRadioGuide = lazy(() => import('./components/selection/PcRadioGuide.tsx'));
 const PcCheckboxGuide = lazy(() => import('./components/selection/PcCheckboxGuide.tsx'));
@@ -35,7 +37,7 @@ const FieldGuide = lazy(() => import('./components/fields/FieldGuide.tsx'));
 const ColorGuide = lazy(() => import('./colors/ColorGuide.tsx'));
 const TransferGuide = lazy(() => import('./setup/TransferGuide.tsx'));
 
-const pcComponents = [pcCheckbox, pcRadio, pcSwitch, pcTextField];
+const pcComponents = [pcCheckbox, pcRadio, pcSwitch, pcTextField, pcRrnTextField];
 const mobileMenu = { id: 'components', title: '모바일 컴포넌트' };
 const navigation = [
   { id: 'common', title: '공통 컴포넌트' },
@@ -149,6 +151,7 @@ export default function GuideHome() {
             {page === pcRadio.id && <PcRadioGuide />}
             {page === pcSwitch.id && <PcSwitchGuide />}
             {page === pcTextField.id && <PcTextFieldGuide />}
+            {page === pcRrnTextField.id && <PcRrnTextFieldGuide />}
             {page === 'composition' && <CompositionGuide />}
             {page === 'styles' && <TransferGuide />}
             {page === 'color-base' && <ColorGuide />}

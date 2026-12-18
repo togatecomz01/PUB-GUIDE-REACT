@@ -59,6 +59,13 @@ export default function PcTextFieldGuide() {
               description: '입력 이름. 레이블을 숨기면 화면 읽기용 이름을 전달',
             },
             {
+              name: 'type',
+              type: 'text | password',
+              defaultValue: 'text',
+              description:
+                '입력 내용을 가릴 때 password를 사용합니다. 선택형에는 적용하지 않습니다.',
+            },
+            {
               name: 'placeholder',
               type: 'string',
               defaultValue: '종류별 안내',

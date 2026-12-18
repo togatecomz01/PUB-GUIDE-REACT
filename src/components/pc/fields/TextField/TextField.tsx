@@ -28,7 +28,11 @@ export type SelectOption = { value: string; label: string; disabled?: boolean };
 export type TextFieldProps = FieldName &
   FieldOptions &
   (
-    | (NativeField<'input'> & { kind?: 'basic' | 'unit'; unit?: string })
+    | (NativeField<'input'> & {
+        kind?: 'basic' | 'unit';
+        unit?: string;
+        type?: 'text' | 'password';
+      })
     | (NativeField<'select'> & { kind: 'select'; options: SelectOption[] })
   );
 
@@ -76,7 +80,7 @@ export default function TextField({
       </>
     );
   } else {
-    const { kind, unit = '원', ...input } = field;
+    const { kind, unit = '원', type = 'text', ...input } = field;
     const showUnit = kind === 'unit' && Boolean(unit);
     const unitId = fieldId + '-unit';
     control = (
@@ -84,7 +88,7 @@ export default function TextField({
         <input
           {...input}
           id={fieldId}
-          type="text"
+          type={type}
           placeholder={
             placeholder ?? (kind === 'unit' ? '금액을 입력하세요.' : '내용을 입력해 주세요.')
           }

@@ -135,6 +135,11 @@ export const dependencyRows = [
       'assets/icons/ico_*.svg와 공통 스타일·폰트. 기본형도 FormButton과 Icon을 함께 가져오세요.',
   },
   {
+    component: 'RrnTextField (PC)',
+    folders: 'components/pc/fields/RrnTextField/ + 위 TextField (PC)의 전체 파일',
+    extra: '뒷자리 입력에 type="password"를 지원하는 PC TextField를 사용합니다.',
+  },
+  {
     component: 'TextField (모바일)',
     folders:
       'fields/TextField/ 전체(InputBody/ 포함) + fields/FieldFrame/ + buttons/FormButton/ + components/common/Icon/ + utils/cx.ts + hooks/useValue.ts',

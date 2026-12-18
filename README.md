@@ -40,7 +40,7 @@ src/
 │  ├─ pc/
 │  │  ├─ buttons/         Button·FormButton·BodyButton·DownloadButton
 │  │  ├─ selection/       Checkbox·Radio·Switch
-│  │  └─ fields/          TextField
+│  │  └─ fields/          TextField·RrnTextField
 │  └─ mobile/          페이지에서 사용하는 모바일 UI 22종
 │     ├─ buttons/          Button·TextButton·FormButton
 │     ├─ fields/           입력창과 공통 레이블·안내문구
@@ -78,6 +78,8 @@ PC 체크박스는 `src/components/pc/selection/Checkbox/`와 공통 Icon, SVG, 
 PC 라디오는 `src/components/pc/selection/Radio/`, `src/utils/cx.ts`, 공통 스타일과 폰트를 가져옵니다. 같은 묶음은 `name`을 같게 지정합니다. 기본형에 직접 입력칸을 붙일 때는 `label`, `checked`, `onChange`, `inputProps`를 함께 전달합니다.
 
 PC 입력창은 `src/components/pc/fields/TextField/`와 `src/components/pc/buttons/FormButton/`, 공통 Icon과 SVG, `src/hooks/useValue.ts`, `src/utils/cx.ts`, 공통 스타일과 폰트를 가져옵니다. `kind`로 기본 입력(`basic`), 단위 표시(`unit`), 목록 선택(`select`)을 지정합니다.
+
+PC 주민등록번호 입력창은 위 PC 입력창 파일과 `src/components/pc/fields/RrnTextField/`를 함께 가져옵니다. `<RrnTextField label="주민등록번호" />`로 사용하며 뒷자리 7개는 화면에서만 가려집니다.
 
 PC 스위치는 `src/components/pc/selection/Switch/`, `src/utils/cx.ts`, `src/assets/styles/`, `src/assets/fonts/`를 가져옵니다. 40×24px 한 크기이며 `aria-label` 또는 `aria-labelledby`로 설정 이름을 전달합니다.
 

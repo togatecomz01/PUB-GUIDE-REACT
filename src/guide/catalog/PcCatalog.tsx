@@ -6,7 +6,8 @@ import Checkbox from '../../components/pc/selection/Checkbox/Checkbox.tsx';
 import Radio from '../../components/pc/selection/Radio/Radio.tsx';
 import Switch from '../../components/pc/selection/Switch/Switch.tsx';
 import TextField from '../../components/pc/fields/TextField/TextField.tsx';
-import { pcCheckbox, pcRadio, pcSwitch, pcTextField } from './catalogData.ts';
+import RrnTextField from '../../components/pc/fields/RrnTextField/RrnTextField.tsx';
+import { pcCheckbox, pcRadio, pcSwitch, pcTextField, pcRrnTextField } from './catalogData.ts';
 import { pcActions } from './pcActions.ts';
 import { PageTitle } from '../ui/GuideUi.tsx';
 import styles from './ComponentCatalog.module.scss';
@@ -91,6 +92,17 @@ export default function PcCatalog() {
             <span aria-hidden="true">↗</span>
           </a>
           <p>기본 입력 · 단위 표시 · 목록 선택</p>
+        </article>
+        <article className={styles.card}>
+          <div className={styles.sample} inert aria-hidden="true">
+            <RrnTextField aria-label="주민등록번호" />
+          </div>
+          <a href={'#' + pcRrnTextField.id}>
+            <strong>주민등록번호</strong>
+            <code>RrnTextField</code>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <p>앞 6자리 입력 · 뒤 7자리 가리기</p>
         </article>
       </div>
     </>
