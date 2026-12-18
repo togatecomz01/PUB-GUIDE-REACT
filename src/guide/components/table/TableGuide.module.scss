@@ -15,3 +15,15 @@ section > .preview {
   width: 327px;
   max-width: 100%;
 }
+
+section > .settings {
+  p {
+    margin: 0;
+  }
+
+  // 작은 화면에서 선택한 항목이 잘리지 않도록 한 줄에 하나씩 표시
+  @media (max-width: 520px) {
+    display: flex;
+    flex-direction: column;
+  }
+}

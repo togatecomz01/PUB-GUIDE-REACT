@@ -167,7 +167,8 @@ export const dependencyRows = [
   {
     component: 'Table (모바일)',
     folders: 'Table/ + hooks/useHorizontalDrag.ts + utils/cx.ts',
-    extra: '표 제목은 caption, 열과 행은 thead·tbody로 작성합니다.',
+    extra:
+      '표 제목은 caption으로 지정하고, headers·rows로 값을 넣거나 thead·tbody를 직접 작성합니다.',
   },
   {
     component: 'Tab / TabClip / SegmentedControl',
