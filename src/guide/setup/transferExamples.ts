@@ -159,7 +159,13 @@ export const dependencyRows = [
     extra: 'assets/icons/ico_*.svg와 assets/icons/fields/ico_input_clear_focus.svg',
   },
   {
-    component: 'Table',
+    component: 'Table (PC)',
+    folders: 'components/pc/Table/ + hooks/useHorizontalDrag.ts + utils/cx.ts',
+    extra:
+      '두 방식 모두 TableContent.tsx와 공통 스타일·폰트를 포함합니다. 열 너비 예제의 SCSS도 TSX와 같은 폴더에 복사합니다.',
+  },
+  {
+    component: 'Table (모바일)',
     folders: 'Table/ + hooks/useHorizontalDrag.ts + utils/cx.ts',
     extra: '표 제목은 caption, 열과 행은 thead·tbody로 작성합니다.',
   },
@@ -198,7 +204,7 @@ export const commonCodeRows = [
     file: 'hooks/useHorizontalDrag.ts',
     when: '탭이나 표의 가로 넘침 감지와 마우스 드래그를 확인하거나 수정할 때.',
     usedBy: 'Tab·TabClip·SegmentedControl·Table',
-    note: 'TabList는 탭 이동을, Table은 오른쪽에 더 볼 내용이 있을 때 그라데이션 표시를 처리합니다.',
+    note: '탭과 표를 가로로 드래그할 때 사용합니다. 모바일 표에만 오른쪽에 더 볼 내용이 있으면 그라데이션을 표시합니다.',
     code: "import { useHorizontalDrag } from '../../../../hooks/useHorizontalDrag.ts';\n\n// TabList.tsx 함수 내부. items는 목록 항목 배열입니다.\nconst drag = useHorizontalDrag(items);\n\n// drag에는 ref·포인터 이벤트·넘침/드래그 상태 속성이 들어 있습니다.\n<div {...drag} className={styles.list}>목록 내용</div>",
   },
 ];

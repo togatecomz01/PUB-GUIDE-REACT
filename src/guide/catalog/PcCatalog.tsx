@@ -7,7 +7,15 @@ import Radio from '../../components/pc/selection/Radio/Radio.tsx';
 import Switch from '../../components/pc/selection/Switch/Switch.tsx';
 import TextField from '../../components/pc/fields/TextField/TextField.tsx';
 import RrnTextField from '../../components/pc/fields/RrnTextField/RrnTextField.tsx';
-import { pcCheckbox, pcRadio, pcSwitch, pcTextField, pcRrnTextField } from './catalogData.ts';
+import Table from '../../components/pc/Table/Table.tsx';
+import {
+  pcCheckbox,
+  pcRadio,
+  pcSwitch,
+  pcTextField,
+  pcRrnTextField,
+  pcTable,
+} from './catalogData.ts';
 import { pcActions } from './pcActions.ts';
 import { PageTitle } from '../ui/GuideUi.tsx';
 import styles from './ComponentCatalog.module.scss';
@@ -103,6 +111,39 @@ export default function PcCatalog() {
             <span aria-hidden="true">↗</span>
           </a>
           <p>앞 6자리 입력 · 뒤 7자리 가리기</p>
+        </article>
+        <article className={styles.card}>
+          <div className={styles.sample} inert aria-hidden="true">
+            <Table caption="거래 내역 예시" className={styles['pc-table-preview']}>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">입금액</th>
+                  <th scope="col">출금액</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1월</td>
+                  <td>30만원</td>
+                  <td>10만원</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row">합계</th>
+                  <td>30만원</td>
+                  <td>10만원</td>
+                </tr>
+              </tfoot>
+            </Table>
+          </div>
+          <a href={'#' + pcTable.id}>
+            <strong>테이블</strong>
+            <code>Table</code>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <p>가로형·세로형·혼합형과 합계 행</p>
         </article>
       </div>
     </>

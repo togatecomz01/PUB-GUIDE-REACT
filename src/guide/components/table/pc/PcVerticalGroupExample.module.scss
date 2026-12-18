@@ -1,0 +1,12 @@
+// 1200px 시안에서 제목 두 칸은 각각 178px, 141px입니다.
+.group {
+  width: 14.833333%;
+}
+.item {
+  width: 11.75%;
+}
+// children은 행에, props는 병합한 제목 칸에 적용합니다.
+tr.details,
+tr > th.details {
+  height: 124px;
+}

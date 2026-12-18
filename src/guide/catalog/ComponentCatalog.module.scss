@@ -74,6 +74,11 @@
 .sample > div {
   max-width: 100%;
 }
+.sample > .pc-table-preview {
+  flex: 0 0 460px;
+  max-width: none;
+  transform: scale(0.4);
+}
 .table-preview {
   max-width: 220px;
 }

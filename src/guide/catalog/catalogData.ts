@@ -13,6 +13,8 @@ export const pcRrnTextField = {
   node: '35:2506',
 };
 
+export const pcTable = { id: 'pc-table', label: 'PC 테이블', node: '64:162' };
+
 export const componentItems = [
   {
     id: 'button',

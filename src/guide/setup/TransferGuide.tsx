@@ -53,6 +53,13 @@ export default function TransferGuide() {
           <a href="#pc-rrn-textfield">주민등록번호 입력 예제 보기 →</a>
         </p>
         <p className={ui.muted}>
+          PC 테이블은 <code>src/components/pc/Table/</code>과{' '}
+          <code>src/hooks/useHorizontalDrag.ts</code>, <code>src/utils/cx.ts</code>, 공통 스타일과
+          폰트를 가져오세요. 값으로 작성할 때와 태그로 작성할 때 모두 <code>TableContent.tsx</code>
+          를 포함해 Table 폴더 전체가 필요합니다. 열 너비를 따로 지정한 예제는 페이지용 SCSS도
+          복사하세요. <a href="#pc-table">PC 테이블 예제 보기 →</a>
+        </p>
+        <p className={ui.muted}>
           체크박스나 라디오를 묶을 때는 <code>src/components/common/SelectionGroup/</code>과{' '}
           <code>src/utils/cx.ts</code>, 공통 스타일을 가져오세요. 모바일과 PC 모두{' '}
           <code>layout="horizontal"</code>은 가로, <code>layout="vertical"</code>은 세로 배치입니다.{' '}
