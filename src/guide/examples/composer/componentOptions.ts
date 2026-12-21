@@ -1,4 +1,5 @@
 import { iconNames, iconSizes } from '../../../components/common/Icon/Icon.tsx';
+import { exampleDomains } from '../../components/fields/fieldExamples.ts';
 import { componentItems } from '../../catalog/catalogData.ts';
 
 export type Item = {
@@ -167,7 +168,11 @@ export const definitions = {
       'basic',
     ),
     when(text('unit', '단위', '원'), 'kind', 'price'),
-    when(text('emailDomains', '이메일 도메인 (쉼표로 구분)', 'naver.com'), 'kind', 'email'),
+    when(
+      text('emailDomains', '이메일 도메인 (쉼표로 구분)', exampleDomains.join(', ')),
+      'kind',
+      'email',
+    ),
     when(text('phonePrefixes', '휴대폰 앞자리 (쉼표로 구분)', '010'), 'kind', 'phone'),
     when(text('remainingTime', '남은 시간', '03:00'), 'kind', 'code'),
     when(text('actionLabel', '코드 입력 버튼 문구'), 'kind', 'code'),

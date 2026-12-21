@@ -39,7 +39,6 @@
   }
 
   .input,
-  .email-user,
   .first-digit,
   .secret {
     &:focus-visible {
@@ -65,7 +64,6 @@
 }
 
 .input,
-.email-user,
 .first-digit,
 .secret {
   flex: 1 1 0;
@@ -83,22 +81,39 @@
   letter-spacing: inherit;
 }
 
-.input,
-.email-user {
+.input {
   &::placeholder {
     opacity: 1;
     color: $text-placeholder;
   }
-}
 
-.input {
   &[data-align='right'] {
     text-align: right;
   }
 }
 
 .email-user {
-  flex: 0 1 45%;
+  position: relative;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 40%;
+  height: 36px;
+
+  > span {
+    display: block;
+    visibility: hidden;
+    overflow: hidden;
+    height: 0;
+    padding-right: 1px;
+    white-space: pre;
+  }
+
+  .input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
 }
 
 .separator,
@@ -113,10 +128,48 @@
   align-items: center;
   flex: 1 1 0;
   min-width: 0;
-  padding-right: 28px;
 
-  input::-webkit-calendar-picker-indicator {
-    opacity: 0;
+  select {
+    width: 100%;
+    min-width: 0;
+    height: 36px;
+    padding: 0 28px 0 0;
+    border: 0;
+    appearance: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-overflow: ellipsis;
+    cursor: pointer;
+
+    &[data-empty] {
+      color: $text-placeholder;
+    }
+
+    &:disabled {
+      cursor: default;
+    }
+
+    .control[data-disabled] & {
+      color: $text-disabled;
+    }
+
+    /* 직접 입력 중에도 화살표에서 목록을 다시 열 수 있게 합니다. */
+    &[data-direct] {
+      flex: 0 0 28px;
+      width: 28px;
+      color: transparent;
+    }
+
+    option {
+      color: $text-strong;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $border-focus;
+      outline-offset: 2px;
+    }
   }
 }
 

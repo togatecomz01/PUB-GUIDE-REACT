@@ -2,6 +2,7 @@ import { lazy, useState } from 'react';
 import type { InputKind } from '../../../components/mobile/fields/TextField/TextField.tsx';
 import type { FieldState } from '../../../components/mobile/fields/FieldFrame/FieldFrame.tsx';
 import { CodeBlock, PageTitle, PreviewStage, PropTable, SourceFiles } from '../../ui/GuideUi.tsx';
+import { domainProp, exampleDomains } from './fieldExamples.ts';
 import FieldUsageGuide from './FieldUsageGuide.tsx';
 import ui from '../../ui/GuideUi.module.scss';
 import styles from '../../ui/ControlGuide.module.scss';
@@ -38,8 +39,10 @@ export default function FieldGuide({ search = false }: { search?: boolean }) {
   const [message, setMessage] = useState('');
   const name = search ? 'SearchField' : 'TextField';
   const accessibleName = label.trim() || (search ? '검색어' : '입력값');
-  const previewHint =
-    !search && kind === 'price'
+  const isEmail = !search && kind === 'email';
+  const previewHint = isEmail
+    ? '도메인을 선택하거나 직접 입력하세요. 아이디 칸에 이메일 전체를 붙여넣어도 돼요.'
+    : !search && kind === 'price'
       ? '금액을 입력하면 값이 오른쪽에 정렬되고 단위가 표시돼요.'
       : '값을 입력해 동작을 확인해 주세요.';
   const props = {
@@ -52,7 +55,7 @@ export default function FieldGuide({ search = false }: { search?: boolean }) {
     value,
     onValueChange: setValue,
   };
-  const code = `<${name}${!search ? `\n  variant="${variant}"\n  kind="${kind}"` : searchButton ? '\n  searchButton' : ''}${showLabel && label ? `\n  label=${JSON.stringify(label)}` : `\n  aria-label=${JSON.stringify(accessibleName)}`}${showHelp && helperText ? `\n  helperText=${JSON.stringify(helperText)}` : ''}\n  value={value}\n  onValueChange={setValue}${status !== 'default' ? `\n  status="${status}"` : ''}${disabled ? '\n  disabled' : ''}${readOnly ? '\n  readOnly' : ''}${search ? '\n  onSearch={handleSearch}' : kind === 'phone' || kind === 'code' ? `\n  onAction={${kind === 'phone' ? 'requestCode' : 'extendTime'}}${kind === 'code' ? '\n  remainingTime="3:30"' : ''}` : ''}\n/>`;
+  const code = `<${name}${!search ? `\n  variant="${variant}"\n  kind="${kind}"${isEmail ? `\n  ${domainProp}` : ''}` : searchButton ? '\n  searchButton' : ''}${showLabel && label ? `\n  label=${JSON.stringify(label)}` : `\n  aria-label=${JSON.stringify(accessibleName)}`}${showHelp && helperText ? `\n  helperText=${JSON.stringify(helperText)}` : ''}\n  value={value}\n  onValueChange={setValue}${status !== 'default' ? `\n  status="${status}"` : ''}${disabled ? '\n  disabled' : ''}${readOnly ? '\n  readOnly' : ''}${search ? '\n  onSearch={handleSearch}' : kind === 'phone' || kind === 'code' ? `\n  onAction={${kind === 'phone' ? 'requestCode' : 'extendTime'}}${kind === 'code' ? '\n  remainingTime="3:30"' : ''}` : ''}\n/>`;
 
   function changeKind(next: InputKind) {
     setKind(next);
@@ -98,6 +101,7 @@ export default function FieldGuide({ search = false }: { search?: boolean }) {
                 {...props}
                 variant={variant}
                 kind={kind}
+                emailDomains={isEmail ? exampleDomains : undefined}
                 remainingTime={kind === 'code' ? '3:30' : undefined}
                 onAction={action}
               />
@@ -271,6 +275,7 @@ export default function FieldGuide({ search = false }: { search?: boolean }) {
                               {...base}
                               variant={shape}
                               kind={inputKind}
+                              emailDomains={inputKind === 'email' ? exampleDomains : undefined}
                               remainingTime={inputKind === 'code' ? '3:30' : undefined}
                             />
                           )}
@@ -399,7 +404,8 @@ export default function FieldGuide({ search = false }: { search?: boolean }) {
                     name: 'emailDomains / phonePrefixes',
                     type: 'string[]',
                     defaultValue: "['naver.com'] / ['010']",
-                    description: '프로젝트에서 선택 항목 제공. 이메일 도메인은 직접 입력 가능',
+                    description:
+                      '목록에 표시할 도메인과 전화번호 앞자리. 도메인은 직접 입력도 가능',
                   },
                   {
                     name: 'onAction / actionLabel / remainingTime',

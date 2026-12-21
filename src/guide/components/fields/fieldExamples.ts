@@ -1,5 +1,8 @@
 import type { InputKind } from '../../../components/mobile/fields/TextField/TextField.tsx';
 
+export const exampleDomains = ['naver.com', 'gmail.com', 'daum.net', 'kakao.com'];
+export const domainProp = `emailDomains={${JSON.stringify(exampleDomains)}}`;
+
 export const inputKinds: { kind: InputKind; label: string }[] = [
   { kind: 'basic', label: '이름' },
   { kind: 'price', label: '금액' },
@@ -34,6 +37,7 @@ export function fieldSnippet({
   const helpText = search ? '검색할 단어를 입력해 주세요.' : `${text} 정보를 입력해 주세요.`;
   const props = [
     !search && `kind="${kind}"`,
+    !search && kind === 'email' && domainProp,
     !search && variant && `variant="${variant}"`,
     `${label ? 'label' : 'aria-label'}=${JSON.stringify(text)}`,
     help && `helperText=${JSON.stringify(helpText)}`,
@@ -51,6 +55,7 @@ export default function ExamplePage() {
   return (
     <TextField
       kind="email"
+      ${domainProp}
       variant="box"
       label="이메일"
       helperText="안내받을 이메일을 입력해 주세요."

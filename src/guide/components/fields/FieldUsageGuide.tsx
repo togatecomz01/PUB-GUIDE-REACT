@@ -177,8 +177,9 @@ export function FieldStructureGuide({ name }: { name: keyof typeof fieldSources 
       {name === 'TextField' && (
         <>
           <p className={ui.muted}>
-            기본·금액·인증번호는 입력칸 하나를 공유합니다. 이메일은 입력 길이가 바뀌어도 아이디
-            영역의 비율이 유지되어 @와 도메인 위치가 움직이지 않습니다.
+            기본·금액·인증번호는 입력칸 하나를 공유합니다. 이메일 아이디 칸은 안내 문구 너비에서
+            시작해 입력한 글자에 맞춰 최대 40%까지 늘어납니다. 그보다 긴 아이디는 칸 안에서 가로로
+            스크롤됩니다. 도메인을 직접 입력하다가 화살표로 다시 선택할 수 있습니다.
           </p>
           <CodeBlock
             label="InputBody.tsx · 입력 유형 선택과 기본 입력 구현"
