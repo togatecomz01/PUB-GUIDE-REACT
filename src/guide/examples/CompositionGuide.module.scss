@@ -15,18 +15,20 @@
   margin: 0 0 32px;
   padding: 0;
   list-style: none;
-}
-.flow li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #506781;
-  font-size: 16px;
-  line-height: 26px;
-}
-.flow b {
-  color: #2272eb;
-  font-size: 16px;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #506781;
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  b {
+    color: #2272eb;
+    font-size: 16px;
+  }
 }
 .workbench {
   display: grid;
@@ -40,33 +42,37 @@
   border: 1px solid #d7e4f1;
   border-radius: 20px;
   background: #edf3fa;
-}
-.live > header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 16px;
-  color: #506781;
-  font-size: 16px;
-  line-height: 24px;
-}
-.live > header span {
-  font-size: 16px;
+
+  > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    color: #506781;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  > header span {
+    font-size: 16px;
+  }
 }
 .assembly {
   min-width: 0;
-}
-.assembly h2 {
-  margin: 0 0 12px;
-  font-size: 22px;
-  line-height: 32px;
-}
-.assembly > p {
-  margin: 0 0 20px;
-  color: #60758b;
-  font-size: 16px;
-  line-height: 28px;
+
+  h2 {
+    margin: 0 0 12px;
+    font-size: 22px;
+    line-height: 32px;
+  }
+
+  > p {
+    margin: 0 0 20px;
+    color: #60758b;
+    font-size: 16px;
+    line-height: 28px;
+  }
 }
 @media (max-width: 1150px) {
   .workbench {
@@ -83,21 +89,24 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   margin: 0 0 24px;
-}
-.basics > div {
-  padding: 20px;
-  border: 1px solid #d7e4f1;
-  border-radius: 12px;
-  background: white;
-}
-.basics dt {
-  font-weight: 600;
-  color: #24324a;
-}
-.basics dd {
-  margin: 8px 0 0;
-  color: #60758b;
-  line-height: 1.7;
+
+  > div {
+    padding: 20px;
+    border: 1px solid #d7e4f1;
+    border-radius: 12px;
+    background: white;
+  }
+
+  dt {
+    font-weight: 600;
+    color: #24324a;
+  }
+
+  dd {
+    margin: 8px 0 0;
+    color: #60758b;
+    line-height: 1.7;
+  }
 }
 .flow li {
   flex-direction: column;
@@ -114,21 +123,24 @@
   grid-template-columns: minmax(150px, 1fr) 2fr;
   gap: 12px 20px;
   padding: 8px 0;
-}
-.roles dt {
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-.roles dd {
-  margin: 0;
-  color: #60758b;
+
+  dt {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  dd {
+    margin: 0;
+    color: #60758b;
+  }
 }
 .explanation {
   padding-left: 24px;
   line-height: 1.8;
-}
-.explanation li {
-  margin: 12px 0;
+
+  li {
+    margin: 12px 0;
+  }
 }
 @media (max-width: 720px) {
   .basics {
@@ -137,8 +149,9 @@
   .roles {
     grid-template-columns: 1fr;
     gap: 6px;
-  }
-  .roles dd {
-    margin-bottom: 12px;
+
+    dd {
+      margin-bottom: 12px;
+    }
   }
 }

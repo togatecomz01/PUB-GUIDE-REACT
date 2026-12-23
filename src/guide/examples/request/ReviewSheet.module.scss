@@ -7,12 +7,14 @@
   margin: 8px 0 0;
   font-size: 16px;
   line-height: 26px;
-}
-.summary dt {
-  color: $text-secondary;
-}
-.summary dd {
-  margin: 0;
-  color: $text-strong;
-  overflow-wrap: anywhere;
+
+  dt {
+    color: $text-secondary;
+  }
+
+  dd {
+    margin: 0;
+    color: $text-strong;
+    overflow-wrap: anywhere;
+  }
 }

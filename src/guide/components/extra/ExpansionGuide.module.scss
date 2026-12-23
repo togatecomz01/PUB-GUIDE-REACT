@@ -40,29 +40,32 @@
   align-items: start;
   flex-wrap: wrap;
   gap: 48px;
-}
-.states > div {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
 
-  > button {
-    margin-top: 24px;
+  > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    > button {
+      margin-top: 24px;
+    }
   }
-}
-.states small {
-  color: #60758b;
+
+  small {
+    color: #60758b;
+  }
 }
 .textGallery {
   display: grid;
   grid-template-columns: repeat(6, minmax(120px, 1fr));
   gap: 36px 24px;
-}
-.textGallery > div {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 20px;
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
 }
 .icon-size {
   display: flex;
@@ -92,23 +95,25 @@
   gap: 1px;
   background: #d7e4f1;
   border: 1px solid #d7e4f1;
-}
-.icons > div {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  min-height: 110px;
-  padding: 12px;
-  background: white;
-  color: $icon-strong;
-}
-.icons code {
-  color: #60758b;
-  font-size: 16px;
-  overflow-wrap: anywhere;
-  text-align: center;
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 110px;
+    padding: 12px;
+    background: white;
+    color: $icon-strong;
+  }
+
+  code {
+    color: #60758b;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
 }
 .sheetGrid {
   display: grid;
