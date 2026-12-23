@@ -9,8 +9,8 @@ export default function PcButtonGuide() {
       platform="pc"
       Button={Button}
       sizes={[
-        { value: 'l', label: 'L · 좌우 56px' },
-        { value: 'm', label: 'M · 좌우 48px' },
+        { value: 'l', label: 'L · 기본 좌우 56px' },
+        { value: 'm', label: 'M · 기본 좌우 48px' },
       ]}
       componentSource={componentSource}
       preview={preview}

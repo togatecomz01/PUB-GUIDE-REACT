@@ -6,7 +6,7 @@
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  min-width: 107px;
+  min-width: min(107px, 100%);
   max-width: 100%;
   border: 1px solid $border-default;
   background: $bg-surface;
@@ -14,7 +14,8 @@
   cursor: pointer;
   appearance: none;
   height: 58px;
-  padding: 0 20px;
+  // 좁은 영역에서는 문구에 약 72px을 남기고 좌우 여백을 8px까지 줄입니다.
+  padding: 0 clamp(8px, 50% - 36px, 20px);
   border-radius: $radius-full;
   font-family: 'Pretendard', sans-serif;
   font-weight: $font-weight-500;

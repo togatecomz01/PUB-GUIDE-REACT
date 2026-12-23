@@ -17,6 +17,8 @@
 table.matrix {
   min-width: 1100px;
   td {
+    // 상태 비교표에서는 L 버튼의 기본 좌우 여백을 확보합니다.
+    min-width: 176px;
     padding: 0 8px;
     white-space: nowrap;
   }

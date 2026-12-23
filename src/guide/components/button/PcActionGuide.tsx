@@ -56,7 +56,10 @@ export default function PcActionGuide({ item }: { item: PcAction }) {
       />
       <div className={styles.componentMeta}>
         <code>{item.code}.tsx</code>
-        <span>{item.note}</span>
+        <span>
+          {item.note}{' '}
+          {!icon && '공간이 좁으면 좌우 여백이 줄고, 그래도 문구가 길면 말줄임표가 표시됩니다.'}
+        </span>
       </div>
       <section className={styles.workbench} aria-label={item.label + ' 실행 예제'}>
         <div className={styles.liveStage}>

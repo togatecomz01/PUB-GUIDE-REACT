@@ -66,7 +66,7 @@ export default function ButtonShowcase<Size extends ButtonSize>({
         <code>Button.tsx</code>
         <span>
           {isPc
-            ? 'L과 M 모두 높이는 66px입니다. 버튼에 마우스를 올려 색상과 그림자를 확인하세요.'
+            ? 'L과 M 모두 높이는 66px입니다. 공간이 좁으면 좌우 여백이 줄고, 그래도 문구가 길면 말줄임표가 표시됩니다.'
             : '종류·크기·사용 가능 여부를 바꿔 보세요. 긴 텍스트는 버튼 폭에 맞춰 말줄임됩니다.'}
         </span>
       </div>
@@ -225,7 +225,7 @@ export default function ButtonShowcase<Size extends ButtonSize>({
               type: sizes.map(({ value }) => value).join(' | '),
               defaultValue: 'l',
               description: isPc
-                ? '높이 66px. 좌우 여백은 L 56px, M 48px입니다.'
+                ? '높이 66px. 기본 좌우 여백은 L 56px, M 48px이며 좁은 영역에서는 8px까지 줄어듭니다.'
                 : '높이 52 · 48 · 42px. 너비는 문구와 좌우 여백에 맞춰 늘어납니다.',
             },
             {

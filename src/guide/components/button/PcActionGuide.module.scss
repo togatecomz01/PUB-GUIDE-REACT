@@ -21,6 +21,9 @@
     > div {
       display: flex;
       flex: 1 0 auto;
+      // 상태별 버튼이 기본 여백을 유지하도록 예제 영역의 폭을 정합니다.
+      width: 168px;
+      justify-content: center;
       align-items: center;
     }
   }
