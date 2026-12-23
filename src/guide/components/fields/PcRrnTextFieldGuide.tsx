@@ -106,8 +106,9 @@ export default function ExamplePage() {
       <details className={ui.disclosure}>
         <summary>입력값 관리까지 포함한 페이지 전체 예제</summary>
         <p className={ui.muted}>
-          src/pages/ExamplePage.tsx 기준입니다. 뒷자리는 화면에서만 가려지며, onValueChange는 앞뒤
-          숫자를 하이픈으로 연결한 실제 값을 전달합니다.
+          src/pages/ExamplePage.tsx 기준입니다. 이 예제처럼 value를 직접 관리하면 폼의 onReset에서
+          setValue로 초기화하세요. 뒷자리는 화면에서만 가려지며, onValueChange는 앞뒤 숫자를
+          하이픈으로 연결한 실제 값을 전달합니다.
         </p>
         <CodeBlock label="PC RrnTextField 전체 예제" code={page} />
       </details>
@@ -136,7 +137,8 @@ export default function ExamplePage() {
               name: 'defaultValue',
               type: 'string',
               defaultValue: '빈 값',
-              description: '처음에 표시할 값',
+              description:
+                '처음 표시할 번호입니다. value를 생략하면 폼을 초기화할 때 두 칸 모두 이 번호로 돌아갑니다.',
             },
             {
               name: 'id / name',

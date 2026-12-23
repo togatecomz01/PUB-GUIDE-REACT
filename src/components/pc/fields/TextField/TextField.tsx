@@ -1,6 +1,7 @@
 import { useId, type ComponentPropsWithRef } from 'react';
 import Icon from '../../../common/Icon/Icon.tsx';
 import FormButton from '../../buttons/FormButton/FormButton.tsx';
+import { useFieldReset } from './useFieldReset.ts';
 import { useValue } from '../../../../hooks/useValue.ts';
 import { cx } from '../../../../utils/cx.ts';
 import styles from './PcTextField.module.scss';
@@ -52,7 +53,15 @@ export default function TextField({
 }: TextFieldProps) {
   const generatedId = useId();
   const fieldId = id ?? generatedId;
-  const [current, update] = useValue(value, defaultValue, onValueChange);
+  const [inputValue, update, reset] = useValue(value, defaultValue, onValueChange);
+
+  const fieldRef = useFieldReset(reset);
+  /* 선택할 수 없는 값은 화면, 폼 제출, 보조 버튼에서 모두 빈 값으로 처리 */
+  const current =
+    field.kind === 'select' &&
+    !field.options.some((option) => option.value === inputValue && !option.disabled)
+      ? ''
+      : inputValue;
 
   let control;
   if (field.kind === 'select') {
@@ -67,14 +76,14 @@ export default function TextField({
           data-empty={!current || undefined}
           onChange={(event) => update(event.target.value)}
         >
-          <option disabled value="">
-            {placeholder ?? '선택해 주세요.'}
-          </option>
-          {options.map((option) => (
-            <option key={option.value} value={option.value} disabled={option.disabled}>
-              {option.label}
-            </option>
-          ))}
+          <option value="">{placeholder ?? '선택해 주세요.'}</option>
+          {options
+            .filter((option) => option.value !== '')
+            .map((option) => (
+              <option key={option.value} value={option.value} disabled={option.disabled}>
+                {option.label}
+              </option>
+            ))}
         </select>
         <Icon className={styles.arrow} name="chevron_down" size={24} />
       </>
@@ -111,6 +120,7 @@ export default function TextField({
       {label && <label htmlFor={fieldId}>{label}</label>}
       <div className={styles.row}>
         <div
+          ref={fieldRef}
           className={styles.control}
           data-disabled={disabled || undefined}
           data-unit={field.kind === 'unit' || undefined}

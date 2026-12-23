@@ -1,5 +1,6 @@
 import { useId, useRef, type KeyboardEvent } from 'react';
 import TextField from '../TextField/TextField.tsx';
+import { useFieldReset } from '../TextField/useFieldReset.ts';
 import { useValue } from '../../../../hooks/useValue.ts';
 import { cx } from '../../../../utils/cx.ts';
 import styles from './PcRrnTextField.module.scss';
@@ -47,7 +48,8 @@ export default function RrnTextField({
   const generatedId = useId();
   const frontRef = useRef<HTMLInputElement>(null);
   const backRef = useRef<HTMLInputElement>(null);
-  const [current, update] = useValue(value, defaultValue, onValueChange);
+  const [current, update, reset] = useValue(value, defaultValue, onValueChange);
+  const fieldRef = useFieldReset(reset);
   const fieldId = id ?? generatedId;
   const title = ariaLabel || label || '주민등록번호';
   const [first, last] = current.split('-');
@@ -80,7 +82,7 @@ export default function RrnTextField({
   return (
     <div className={cx(styles['rrn-field'], className)} role="group" aria-label={title}>
       {label && <label htmlFor={fieldId}>{label}</label>}
-      <div className={styles.row}>
+      <div ref={fieldRef} className={styles.row}>
         <TextField
           {...inputProps}
           className={styles.part}

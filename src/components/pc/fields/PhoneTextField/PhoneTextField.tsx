@@ -1,5 +1,6 @@
 import { useId, useRef, type KeyboardEvent, type ClipboardEvent } from 'react';
 import TextField, { type SelectOption } from '../TextField/TextField.tsx';
+import { useFieldReset } from '../TextField/useFieldReset.ts';
 import { useValue } from '../../../../hooks/useValue.ts';
 import { cx } from '../../../../utils/cx.ts';
 import styles from './PcPhoneTextField.module.scss';
@@ -71,8 +72,13 @@ export default function PhoneTextField({
   const generatedId = useId();
   const middleRef = useRef<HTMLInputElement>(null);
   const lastRef = useRef<HTMLInputElement>(null);
-  const [current, update] = useValue(value, defaultValue, onValueChange);
-  const [provider, changeCarrier] = useValue(carrier, defaultCarrier, onCarrierChange);
+  const [current, update, reset] = useValue(value, defaultValue, onValueChange);
+  const [carrierValue, changeCarrier, resetCarrier] = useValue(
+    carrier,
+    defaultCarrier,
+    onCarrierChange,
+  );
+  const fieldRef = useFieldReset(reset, resetCarrier);
   const fieldId = id ?? generatedId;
   const title = ariaLabel || label || '휴대폰 번호';
   const [savedPrefix, middle, last] = splitPhone(current);
@@ -80,6 +86,12 @@ export default function PhoneTextField({
   const prefix = savedPrefix || prefixes[0];
   const prefixOptions = prefixes.includes(prefix) ? prefixes : [...prefixes, prefix];
   const number = middle || last ? [prefix, middle, last].join('-') : '';
+  /* 선택할 수 없는 통신사는 화면과 제출값에서 모두 비우기 */
+  const provider = carrierOptions.some(
+    (option) => option.value === carrierValue && !option.disabled,
+  )
+    ? carrierValue
+    : '';
   const isRequired = required || Boolean(number || provider);
   const selectProps = {
     kind: 'select',
@@ -137,7 +149,7 @@ export default function PhoneTextField({
   return (
     <div className={cx(styles['phone-field'], className)} role="group" aria-label={title}>
       {label && <label htmlFor={fieldId}>{label}</label>}
-      <div className={styles.row}>
+      <div ref={fieldRef} className={styles.row}>
         <TextField
           {...selectProps}
           className={styles.carrier}
@@ -156,7 +168,9 @@ export default function PhoneTextField({
             aria-label={title + ' 국번'}
             options={prefixOptions.map((item) => ({ value: item, label: item }))}
             value={prefix}
-            onValueChange={(next) => changeNumber(next, middle, last)}
+            onValueChange={(next) => {
+              if (next) changeNumber(next, middle, last);
+            }}
           />
           <span className={styles.separator} aria-hidden="true">
             -

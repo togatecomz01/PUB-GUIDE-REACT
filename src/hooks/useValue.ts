@@ -10,5 +10,11 @@ export function useValue(
     if (value === undefined) setInternal(next);
     onValueChange?.(next);
   }
-  return [value ?? internal, update] as const;
+
+  /* 폼 초기화는 사용자 입력과 구분해 변경 함수를 호출하지 않음 */
+  function reset() {
+    setInternal(defaultValue);
+  }
+
+  return [value ?? internal, update, value === undefined ? reset : undefined] as const;
 }

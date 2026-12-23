@@ -81,19 +81,22 @@ export default function PcTextFieldGuide() {
               name: 'options',
               type: '배열',
               defaultValue: '선택형 필수',
-              description: '각 항목에 value와 label 지정. 선택을 막으려면 disabled 추가',
+              description:
+                '항목마다 value와 label을 지정하세요. 빈 문자열은 선택을 비우는 안내 항목에 사용합니다. disabled로 항목을 비활성화할 수 있습니다.',
             },
             {
               name: 'defaultValue',
               type: 'string',
               defaultValue: '빈 값',
-              description: '처음에 표시할 값',
+              description:
+                '처음 표시할 값입니다. value를 생략하면 폼을 초기화할 때 이 값으로 돌아갑니다.',
             },
             {
               name: 'value / onValueChange',
               type: 'string / 함수',
               defaultValue: '생략',
-              description: '화면에서 입력값을 관리할 때 함께 사용',
+              description:
+                '화면에서 입력값을 관리할 때 함께 사용합니다. 선택을 비우면 onValueChange에 빈 문자열이 전달됩니다.',
             },
             {
               name: 'actionLabel / onAction',
@@ -118,6 +121,7 @@ export default function PcTextFieldGuide() {
         <SourceFiles
           files={[
             'src/components/pc/fields/TextField/TextField.tsx',
+            'src/components/pc/fields/TextField/useFieldReset.ts',
             'src/components/pc/fields/TextField/PcTextField.module.scss',
             'src/components/pc/buttons/FormButton/',
             'src/components/common/Icon/',
@@ -261,6 +265,13 @@ export default function ExamplePage() {
           </label>
         </div>
       </section>
+      {kind === 'select' && (
+        <p className={ui.muted}>
+          첫 번째 안내 항목을 다시 고르면 선택이 해제됩니다. 목록에 없거나 비활성화된 값은 안내
+          문구로 표시하고, 폼과 확인 버튼에 빈 문자열을 전달합니다. required를 지정하면 항목을
+          선택해야 제출할 수 있습니다.
+        </p>
+      )}
       <CodeBlock label="PC TextField 사용 코드" code={code} />
       <p className={ui.muted}>
         입력칸 높이는 58px입니다. 미리보기는 최대 580px이며, 실제 화면에서는 부모 너비에 맞춰집니다.
@@ -269,8 +280,8 @@ export default function ExamplePage() {
       <details className={ui.disclosure}>
         <summary>입력값 관리까지 포함한 페이지 전체 예제</summary>
         <p className={ui.muted}>
-          src/pages/ExamplePage.tsx 기준입니다. 입력값이 바뀔 때마다 onValueChange가 새 값을
-          전달합니다.
+          src/pages/ExamplePage.tsx 기준입니다. 이 예제처럼 value를 직접 관리하면 폼의 onReset에서
+          setValue로 초기화하세요. 입력값이 바뀔 때마다 onValueChange가 새 값을 전달합니다.
         </p>
         <CodeBlock label="PC TextField 전체 예제" code={page} />
       </details>

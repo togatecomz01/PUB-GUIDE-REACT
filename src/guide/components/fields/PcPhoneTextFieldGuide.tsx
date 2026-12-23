@@ -51,7 +51,7 @@ export default function ExamplePage() {
     <>
       <PageTitle
         title="PC 휴대폰 번호 입력창"
-        description="통신사와 국번을 고르고 임의의 숫자를 입력해 보세요. 가운데 네 자리를 채우면 끝자리로 이동합니다."
+        description="통신사와 국번을 고르고 임의의 숫자를 입력해 보세요. 목록 맨 위의 ‘통신사’를 다시 고르면 번호는 그대로 두고 통신사 선택만 취소합니다."
         sourceUrl={pcFigmaLink(pcPhoneTextField.node)}
       />
       <section className={ui.workbench} aria-label="PC 휴대폰 번호 입력 예제">
@@ -103,14 +103,15 @@ export default function ExamplePage() {
       </section>
       <CodeBlock label="PC PhoneTextField 사용 코드" code={code} />
       <p className={ui.muted}>
-        번호 칸에 전체 번호를 붙여넣으면 국번과 나머지 숫자가 나뉩니다. 미리보기에 입력한 번호는
-        복사 코드에 포함되지 않습니다.
+        가운데 네 자리를 채우면 끝자리로 이동합니다. 전체 번호를 붙여넣으면 세 칸에 나눠 표시합니다.
+        미리보기에 입력한 번호는 복사 코드에 포함되지 않습니다.
       </p>
       <details className={ui.disclosure}>
         <summary>입력값 관리까지 포함한 페이지 전체 예제</summary>
         <p className={ui.muted}>
-          src/pages/ExamplePage.tsx 기준입니다. 통신사는 onCarrierChange로, 하이픈을 포함한 번호는
-          onValueChange로 전달합니다.
+          src/pages/ExamplePage.tsx 기준입니다. 이 예제처럼 carrier와 value를 직접 관리하면 폼의
+          onReset에서 setCarrier와 setValue로 두 값을 초기화하세요. 통신사는 onCarrierChange로,
+          하이픈을 포함한 번호는 onValueChange로 전달합니다.
         </p>
         <CodeBlock label="PC PhoneTextField 전체 예제" code={page} />
       </details>
@@ -139,19 +140,22 @@ export default function ExamplePage() {
               name: 'carrier / onCarrierChange',
               type: 'string / 함수',
               defaultValue: '생략',
-              description: '통신사 선택값을 화면에서 관리할 때 함께 사용',
+              description:
+                '통신사 선택값을 화면에서 관리할 때 함께 씁니다. 선택을 취소하면 onCarrierChange에 빈 문자열을 전달합니다.',
             },
             {
               name: 'defaultCarrier / defaultValue',
               type: 'string',
               defaultValue: '빈 값',
-              description: '처음에 표시할 통신사 값과 번호',
+              description:
+                '처음 표시할 통신사와 번호입니다. 폼을 초기화하면 페이지에서 직접 관리하지 않는 값만 각 기본값으로 돌아갑니다.',
             },
             {
               name: 'carrierOptions',
               type: 'SelectOption[]',
               defaultValue: '예시 6개',
-              description: '통신사 목록. 항목마다 value와 label을 지정합니다.',
+              description:
+                '항목마다 value와 label을 지정합니다. 목록에 없거나 비활성화된 통신사는 선택 전 상태로 표시하고 제출값도 빈 문자열로 처리합니다.',
             },
             {
               name: 'phonePrefixes',
@@ -171,7 +175,7 @@ export default function ExamplePage() {
               type: 'boolean',
               defaultValue: 'false',
               description:
-                '통신사와 번호를 모두 필수로 지정합니다. 선택 입력도 입력을 시작하면 모두 완성해야 합니다.',
+                '통신사와 번호를 모두 필수로 지정합니다. 선택 사항이어도 번호를 입력했다면 통신사를 골라야 하고, 통신사를 골랐다면 번호를 완성해야 합니다.',
             },
             {
               name: 'readOnly / disabled',
