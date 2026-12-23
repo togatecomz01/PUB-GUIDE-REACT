@@ -20,9 +20,11 @@ export default function PcPhoneTextFieldGuide() {
   const [showLabel, setShowLabel] = useState(true);
   const [disabled, setDisabled] = useState(false);
   const [readOnly, setReadOnly] = useState(false);
+  const [only010, setOnly010] = useState(false);
   const title = label.trim() || '휴대폰 번호';
   const attributes = [
     (showLabel ? 'label=' : 'aria-label=') + jsxAttribute(title),
+    only010 && "phonePrefixes={['010']}",
     readOnly && 'readOnly',
     disabled && 'disabled',
   ]
@@ -51,7 +53,7 @@ export default function ExamplePage() {
     <>
       <PageTitle
         title="PC 휴대폰 번호 입력창"
-        description="통신사와 국번을 고르고 임의의 숫자를 입력해 보세요. 목록 맨 위의 ‘통신사’를 다시 고르면 번호는 그대로 두고 통신사 선택만 취소합니다."
+        description="통신사와 국번을 고르고 임의의 숫자를 입력해 보세요. 목록 맨 위의 ‘통신사’나 ‘국번’을 고르면 입력한 숫자는 그대로 두고 해당 선택만 취소합니다."
         sourceUrl={pcFigmaLink(pcPhoneTextField.node)}
       />
       <section className={ui.workbench} aria-label="PC 휴대폰 번호 입력 예제">
@@ -61,12 +63,21 @@ export default function ExamplePage() {
             className={styles['pc-field']}
             label={showLabel ? title : undefined}
             aria-label={showLabel ? undefined : title}
+            phonePrefixes={only010 ? ['010'] : undefined}
             disabled={disabled}
             readOnly={readOnly}
           />
         </div>
         <div className={ui.controls}>
           <h2>미리보기 설정</h2>
+          <label className={ui.check}>
+            <input
+              type="checkbox"
+              checked={only010}
+              onChange={(event) => setOnly010(event.target.checked)}
+            />{' '}
+            010만 허용
+          </label>
           <label>
             {showLabel ? '레이블' : '화면 읽기용 이름'}
             <input
@@ -103,7 +114,8 @@ export default function ExamplePage() {
       </section>
       <CodeBlock label="PC PhoneTextField 사용 코드" code={code} />
       <p className={ui.muted}>
-        가운데 네 자리를 채우면 끝자리로 이동합니다. 전체 번호를 붙여넣으면 세 칸에 나눠 표시합니다.
+        가운데 네 자리를 채우면 끝자리로 이동합니다. 전체 번호는 허용된 국번일 때만 세 칸에 나눠
+        붙여넣습니다. 국번을 비우거나 허용 목록에서 빠지면 다시 선택해야 번호를 제출할 수 있습니다.
         미리보기에 입력한 번호는 복사 코드에 포함되지 않습니다.
       </p>
       <details className={ui.disclosure}>
@@ -134,7 +146,8 @@ export default function ExamplePage() {
               name: 'value / onValueChange',
               type: 'string / 함수',
               defaultValue: '생략',
-              description: '입력값을 화면에서 관리할 때 함께 사용',
+              description:
+                '입력 중인 값도 하이픈으로 구분합니다. 국번을 비우면 첫 칸은 빈 값으로 두고 나머지 숫자를 유지합니다.',
             },
             {
               name: 'carrier / onCarrierChange',
@@ -161,7 +174,8 @@ export default function ExamplePage() {
               name: 'phonePrefixes',
               type: 'string[]',
               defaultValue: '010 등 6개',
-              description: "국번 목록. 010만 허용하려면 ['010']을 전달합니다.",
+              description:
+                "처음에는 목록의 첫 국번이 선택됩니다. ['010']은 010만 허용하고, 빈 배열은 모든 국번을 제외합니다. 목록에 없는 국번은 자동으로 추가하지 않습니다.",
             },
             {
               name: 'id / name / carrierName',

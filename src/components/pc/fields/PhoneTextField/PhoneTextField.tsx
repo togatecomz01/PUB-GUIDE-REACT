@@ -1,4 +1,4 @@
-import { useId, useRef, type KeyboardEvent, type ClipboardEvent } from 'react';
+import { useId, useRef, useState, type KeyboardEvent, type ClipboardEvent } from 'react';
 import TextField, { type SelectOption } from '../TextField/TextField.tsx';
 import { useFieldReset } from '../TextField/useFieldReset.ts';
 import { useValue } from '../../../../hooks/useValue.ts';
@@ -78,21 +78,24 @@ export default function PhoneTextField({
     defaultCarrier,
     onCarrierChange,
   );
-  const fieldRef = useFieldReset(reset, resetCarrier);
+  const [prefixCleared, setPrefixCleared] = useState(false);
+  const fieldRef = useFieldReset(resetNumber, resetCarrier);
   const fieldId = id ?? generatedId;
   const title = ariaLabel || label || '휴대폰 번호';
   const [savedPrefix, middle, last] = splitPhone(current);
-  const prefixes = phonePrefixes.length ? phonePrefixes : ['010'];
-  const prefix = savedPrefix || prefixes[0];
-  const prefixOptions = prefixes.includes(prefix) ? prefixes : [...prefixes, prefix];
-  const number = middle || last ? [prefix, middle, last].join('-') : '';
+  const prefixes = [...new Set(phonePrefixes.filter(Boolean))];
+  // 처음에는 첫 국번을 표시하고, 선택을 비우거나 허용 목록에서 빠지면 다시 고르게 합니다.
+  const initialPrefix = !current && !prefixCleared ? prefixes[0] : '';
+  const prefix = prefixes.includes(savedPrefix) ? savedPrefix : initialPrefix || '';
+  const hasDigits = Boolean(middle || last);
+  const number = prefix && hasDigits ? [prefix, middle, last].join('-') : '';
   /* 선택할 수 없는 통신사는 화면과 제출값에서 모두 비우기 */
   const provider = carrierOptions.some(
     (option) => option.value === carrierValue && !option.disabled,
   )
     ? carrierValue
     : '';
-  const isRequired = required || Boolean(number || provider);
+  const isRequired = required || Boolean(hasDigits || provider);
   const selectProps = {
     kind: 'select',
     disabled: disabled || readOnly,
@@ -111,8 +114,15 @@ export default function PhoneTextField({
     'aria-describedby': describedBy,
   } as const;
 
+  /* 폼 초기화 시 국번과 입력한 번호를 기본 상태로 복원 */
+  function resetNumber() {
+    setPrefixCleared(false);
+    reset?.();
+  }
+
   /* 앞자리 선택을 유지하고 입력한 번호만 하이픈으로 연결 */
   function changeNumber(first: string, second: string, third: string) {
+    setPrefixCleared(!first && !second && !third);
     if (!second && !third) {
       update(first === prefixes[0] ? '' : first);
       return;
@@ -166,11 +176,10 @@ export default function PhoneTextField({
             className={styles.prefix}
             id={fieldId + '-prefix'}
             aria-label={title + ' 국번'}
-            options={prefixOptions.map((item) => ({ value: item, label: item }))}
+            placeholder="국번"
+            options={prefixes.map((item) => ({ value: item, label: item }))}
             value={prefix}
-            onValueChange={(next) => {
-              if (next) changeNumber(next, middle, last);
-            }}
+            onValueChange={(next) => changeNumber(next, middle, last)}
           />
           <span className={styles.separator} aria-hidden="true">
             -
