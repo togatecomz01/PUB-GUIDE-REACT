@@ -275,7 +275,8 @@ export default function ExamplePage() {
       <CodeBlock label="PC TextField 사용 코드" code={code} />
       <p className={ui.muted}>
         입력칸 높이는 58px입니다. 미리보기는 최대 580px이며, 실제 화면에서는 부모 너비에 맞춰집니다.
-        두 칸을 같은 너비로 나란히 놓을 때는 사이를 40px 띄우세요.
+        보조 버튼을 표시하면 입력칸과 버튼 사이에 10px 간격이 자동으로 생깁니다. 두 칸을 같은 너비로
+        나란히 놓을 때는 사이를 40px 띄우세요.
       </p>
       <details className={ui.disclosure}>
         <summary>입력값 관리까지 포함한 페이지 전체 예제</summary>
