@@ -100,6 +100,7 @@ export function createModalExample({ kind, layout, title, description }: ModalEx
 
   const fullCode = [
     "import { useState } from 'react';",
+    "import Button from '../components/mobile/buttons/Button/Button.tsx';",
     "import Modal from '../components/mobile/Modal/Modal.tsx';",
     '',
     'export default function Example() {',
@@ -108,7 +109,7 @@ export function createModalExample({ kind, layout, title, description }: ModalEx
     '',
     '  return (',
     '    <>',
-    '      <button type="button" onClick={() => setOpen(true)}>열기</button>',
+    '      <Button variant="tertiary" size="s" onClick={() => setOpen(true)}>모달 실행</Button>',
     indent(code, 6),
     '    </>',
     '  );',

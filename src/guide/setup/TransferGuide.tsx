@@ -139,11 +139,11 @@ export default function TransferGuide() {
             </table>
           </div>
           <p className={ui.muted}>
-            아래 코드는 이 파일들을 사용하는 컴포넌트(TSX) 내부의 핵심 부분입니다. import는 파일
-            상단에, 훅 호출은 컴포넌트 함수의 최상단에 둡니다. 조건문·반복문·클릭 함수 안에서 훅을
-            호출하지 않습니다. 각 예시는 주석에 적힌 컴포넌트 파일 기준입니다. 예를 들어
-            components/mobile/fields/TextField/에서는 ../../../../hooks/를, pages/ 바로 아래에서는
-            ../hooks/를 사용합니다.
+            아래의 input·button·dialog는 공통 컴포넌트 내부 구현을 설명하는 예시입니다. 화면에서는
+            TextField·FormButton·Modal을 사용하세요. import는 파일 상단에, 훅 호출은 컴포넌트 함수의
+            최상단에 둡니다. 조건문·반복문·클릭 함수 안에서 훅을 호출하지 않습니다. 각 예시는 주석에
+            적힌 컴포넌트 파일 기준입니다. 예를 들어 components/mobile/fields/TextField/에서는
+            ../../../../hooks/를, pages/ 바로 아래에서는 ../hooks/를 사용합니다.
           </p>
           {commonCodeRows.map((row) => (
             <div key={row.file}>

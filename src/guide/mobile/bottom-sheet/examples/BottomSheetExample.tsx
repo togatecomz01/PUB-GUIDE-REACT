@@ -1,5 +1,7 @@
 import { Fragment, useState } from 'react';
 import Button from '../../../../components/mobile/buttons/Button/Button.tsx';
+import SelectField from '../../../../components/mobile/fields/SelectField/SelectField.tsx';
+import Checkbox from '../../../../components/mobile/selection/Checkbox/Checkbox.tsx';
 import BottomSheet, {
   SheetOptions,
 } from '../../../../components/mobile/BottomSheet/BottomSheet.tsx';
@@ -10,6 +12,11 @@ import type {
 import bankLogo from './bank-example.png';
 import styles from './BottomSheetExample.module.scss';
 
+const columnOptions = [
+  { value: '1', label: '1열' },
+  { value: '2', label: '2열' },
+  { value: '3', label: '3열' },
+];
 const accounts = ['a', 'b', 'c'].map((value, index) => ({
   value,
   label: '은행명',
@@ -62,33 +69,24 @@ export default function BottomSheetExample() {
       </Button>
       <details className={styles.settings}>
         <summary>시안 옵션</summary>
-        <label>
-          은행 열 수
-          <select
-            value={bankColumns}
-            onChange={(event) => setBankColumns(Number(event.target.value) as BankColumns)}
-          >
-            <option value={1}>1열</option>
-            <option value={2}>2열</option>
-            <option value={3}>3열</option>
-          </select>
-        </label>
-        <label>
-          <input
-            type="checkbox"
+        <div className={styles.options}>
+          <SelectField
+            label="은행 열 수"
+            options={columnOptions}
+            value={String(bankColumns)}
+            onValueChange={(value) => setBankColumns(Number(value) as BankColumns)}
+          />
+          <Checkbox
+            label="보조 설명 표시"
             checked={showDescription}
             onChange={(event) => setShowDescription(event.target.checked)}
           />
-          보조 설명 표시
-        </label>
-        <label>
-          <input
-            type="checkbox"
+          <Checkbox
+            label="계좌 선택 버튼 세로 배치"
             checked={verticalActions}
             onChange={(event) => setVerticalActions(event.target.checked)}
           />
-          계좌 선택 버튼 세로 배치
-        </label>
+        </div>
       </details>
       <BottomSheet
         open={sheet !== null}

@@ -290,7 +290,8 @@ function ExpansionPage({
         <>
           <p className={ui.muted}>
             예제 TSX와 아래 SCSS를 <code>src/pages</code>에 함께 저장하세요.
-            <code> bank-example.png</code>도 같은 폴더에 두세요.
+            <code> bank-example.png</code>도 같은 폴더에 두세요. 시안 옵션은 모바일 SelectField와
+            Checkbox를 사용합니다.
           </p>
           <CodeBlock
             label="BottomSheetExample.module.scss"
@@ -331,7 +332,8 @@ function ExpansionPage({
               <code>iconSources</code>에 <code>credit_card</code>를 추가합니다.
             </li>
             <li>
-              <strong>화면에서 사용:</strong> 아래 페이지 예시처럼 Icon을 import합니다.
+              <strong>화면에서 사용:</strong> 아래 모바일 예시에서는 공통 Icon을 TextButton 앞에
+              넣습니다.
             </li>
           </ol>
           <CodeBlock
@@ -343,13 +345,20 @@ function ExpansionPage({
           />
           <CodeBlock
             label="등록 후 사용 · src/pages/ExamplePage.tsx"
-            code={
-              'import Icon from \'../components/common/Icon/Icon.tsx\';\n\nexport default function ExamplePage() {\n  return (\n    <button type="button">\n      <Icon name="credit_card" size={24} />\n      카드 등록\n    </button>\n  );\n}'
-            }
+            code={`import Icon from '../components/common/Icon/Icon.tsx';
+import TextButton from '../components/mobile/buttons/TextButton/TextButton.tsx';
+
+export default function ExamplePage() {
+  return (
+    <TextButton icon={<Icon name="credit_card" size={24} />} iconPosition="start">
+      카드 등록
+    </TextButton>
+  );
+}`}
           />
           <p className={ui.muted}>
             단독 아이콘에는 label을 제공합니다. 버튼 문구가 있으면 위 예시처럼 label을 생략합니다.
-            폴더 위치가 달라지면 import 상대 경로도 맞춥니다.
+            이 예제는 모바일 TextButton이 필요합니다. 아이콘만 사용할 때는 Icon만 가져오세요.
           </p>
           <p className={ui.muted}>
             체크박스는 공통 check 아이콘의 색을 바꾸고, 라디오와 스위치는 SCSS로 그립니다. 계좌형
@@ -428,6 +437,20 @@ function ExpansionPage({
             ? [
                 'src/components/mobile/BottomSheet/SheetOptions/SheetOptions.tsx',
                 'src/components/mobile/BottomSheet/SheetOptions/SheetOptions.module.scss',
+                'src/components/mobile/buttons/Button/',
+                'src/components/mobile/internal/ActionButtons/',
+                'src/hooks/useDialog.ts',
+                'src/utils/cx.ts',
+                'src/assets/icons/selection/ico_account_selected.svg',
+                'src/assets/icons/selection/ico_account_inactive.svg',
+                'src/components/mobile/fields/SelectField/',
+                'src/components/mobile/fields/FieldFrame/',
+                'src/components/mobile/fields/TextField/TextField.module.scss',
+                'src/components/mobile/selection/Checkbox/',
+                'src/components/common/Icon/',
+                'src/assets/icons/ico_*.svg',
+                'src/assets/styles/mixins/_selection.scss',
+                'src/hooks/useValue.ts',
                 exampleFolder + 'BottomSheetExample.module.scss',
                 exampleFolder + 'bank-example.png',
               ]

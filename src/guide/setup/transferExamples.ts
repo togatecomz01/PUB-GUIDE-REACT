@@ -95,7 +95,7 @@ export const dependencyRows = [
     folders:
       'BottomSheet/ + buttons/Button/ + internal/ActionButtons/ + hooks/useDialog.ts + utils/cx.ts',
     extra:
-      'BottomSheet/SheetOptions/의 TSX·SCSS와 선택 체크 SVG 2개를 포함. 계좌·은행 로고는 image로 전달',
+      'BottomSheet/SheetOptions/의 TSX·SCSS와 선택 체크 SVG 2개를 포함. 계좌·은행 로고는 image로 전달. 시안 옵션까지 복사하면 SelectField와 Checkbox 항목의 파일도 함께 준비',
   },
   {
     component: 'Tooltip',

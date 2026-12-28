@@ -6,7 +6,7 @@ export const pcActions = [
     description: '입력창이나 선택창 옆에서 확인·인증 요청',
     node: '11:21',
     text: '인증 요청',
-    note: '높이는 58px입니다. 입력창과의 간격 10px은 두 요소를 감싸는 영역에서 지정합니다.',
+    note: '높이는 58px입니다. PC TextField의 actionLabel로 사용하면 입력창과 버튼 사이에 10px 간격이 적용됩니다.',
   },
   {
     id: 'pc-body-button',

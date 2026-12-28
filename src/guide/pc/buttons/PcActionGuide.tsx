@@ -130,16 +130,26 @@ export default function PcActionGuide({ item }: { item: PcAction }) {
           <summary>입력창 옆에 10px 간격으로 배치하기</summary>
           <FormRowExample />
           <p className={styles.muted}>
-            두 파일을 src/pages/에 함께 두세요. 입력창은 배치 확인용입니다.
+            PC TextField에 <code>actionLabel="확인"</code>을 지정하면 FormButton이 10px 간격으로
+            표시됩니다. <code>onAction</code>에서 입력값을 받습니다. 두 예제 파일은 src/pages/에
+            함께 두세요.
           </p>
           <CodeBlock
             label="FormRowExample.tsx"
             code={rowSource.replace('../../../../components/', '../components/').trim()}
           />
-          <CodeBlock
-            label="FormRowExample.module.scss"
-            language="SCSS"
-            code={rowStyles.replaceAll('../../../../assets/', '../assets/').trim()}
+          <CodeBlock label="FormRowExample.module.scss" language="SCSS" code={rowStyles.trim()} />
+          <SourceFiles
+            files={[
+              'src/components/pc/fields/TextField/',
+              'src/components/pc/buttons/FormButton/',
+              'src/components/common/Icon/',
+              'src/assets/icons/ico_*.svg',
+              'src/hooks/useValue.ts',
+              'src/utils/cx.ts',
+              'src/assets/styles/',
+              'src/assets/fonts/',
+            ]}
           />
         </details>
       )}

@@ -14,9 +14,7 @@ export default function IconExample() {
       <Icon name="envelope" size={20} label="편지" />
       <Icon name="message" size={24} label="대화" />
       <Icon name="user" size={28} label="사용자" />
-      <button type="button" aria-label="닫기">
-        <Icon name="close" size={20} />
-      </button>
+      <Icon name="close" size={20} label="닫기" />
     </div>
   );
 }
