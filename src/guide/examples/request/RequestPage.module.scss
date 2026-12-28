@@ -1,9 +1,20 @@
 @use '../../../assets/styles/tokens/semantic-colors' as *;
 
-.form {
-  display: flex;
-  flex-direction: column;
+// 조합 예제 화면 전용 폭·배치입니다. 공통 토큰/프로젝트 반응형 규칙이 아닙니다.
+.page {
+  width: 100%;
+  max-width: 375px;
+  margin: 0 auto;
+  background: $bg-surface;
+  color: $text-strong;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
 }
+.content {
+  padding: 24px;
+}
+
 .intro {
   display: flex;
   flex-direction: column;
@@ -44,9 +55,16 @@
     font-weight: 600;
   }
 }
-.form > * + * {
-  margin-top: 32px;
+
+.form {
+  display: flex;
+  flex-direction: column;
+
+  > * + * {
+    margin-top: 32px;
+  }
 }
+
 .footer {
   p {
     margin: 0;
@@ -58,5 +76,24 @@
   .cta {
     padding: 20px 0 0;
     background: transparent;
+  }
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 12px;
+  margin: 8px 0 0;
+  font-size: 16px;
+  line-height: 26px;
+
+  dt {
+    color: $text-secondary;
+  }
+
+  dd {
+    margin: 0;
+    color: $text-strong;
+    overflow-wrap: anywhere;
   }
 }

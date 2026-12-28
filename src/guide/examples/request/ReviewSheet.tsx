@@ -1,7 +1,6 @@
 import BottomSheet from '../../../components/mobile/BottomSheet/BottomSheet.tsx';
-import { serviceOptions } from './types.ts';
-import type { RequestValues } from './types.ts';
-import styles from './ReviewSheet.module.scss';
+import { serviceOptions, type RequestValues } from './useRequestExample.ts';
+import styles from './RequestPage.module.scss';
 
 type ReviewSheetProps = {
   open: boolean;

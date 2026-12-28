@@ -95,8 +95,9 @@ export default function TransferGuide() {
         </p>
         <CodeBlock label="모바일에 가져올 폴더" language="TEXT" code={allComponentsTree} />
         <p className={ui.muted}>
-          화면 예제의 RequestPage·RequestForm·useRequestExample·화면용 SCSS는 새 화면에 맞춰
-          작성·수정합니다. 가이드 화면 자체는 복사하지 않습니다.
+          화면 예제의
+          RequestPage·RequestForm·ReviewSheet·useRequestExample·RequestPage.module.scss는 새 화면에
+          맞춰 작성·수정합니다. 가이드 화면 자체는 복사하지 않습니다.
         </p>
         <p className={ui.muted}>
           버튼은 components/mobile/buttons/, 입력창은 components/mobile/fields/,

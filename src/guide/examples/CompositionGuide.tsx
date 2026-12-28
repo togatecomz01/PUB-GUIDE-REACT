@@ -1,6 +1,6 @@
+import { Fragment } from 'react';
 import RequestPage from './request/RequestPage.tsx';
 import ScreenComposer from './composer/ScreenComposer.tsx';
-import pageSource from './request/RequestPage.tsx?raw';
 import { CodeBlock, PageTitle, SourceFiles } from '../ui/GuideUi.tsx';
 import styles from './CompositionGuide.module.scss';
 import ui from '../ui/GuideUi.module.scss';
@@ -10,19 +10,13 @@ const files = import.meta.glob('./request/*.{tsx,ts,scss}', {
   import: 'default',
   eager: true,
 }) as Record<string, string>;
-const fileOrder = [
-  'RequestPage.tsx',
-  'useRequestExample.ts',
-  'RequestForm.tsx',
-  'ApplicantFields.tsx',
-  'ServiceFields.tsx',
-  'ReviewSheet.tsx',
-  'CompletionModal.tsx',
-  'RequestLayout.tsx',
-  'types.ts',
-  'RequestForm.module.scss',
-  'ReviewSheet.module.scss',
-  'RequestLayout.module.scss',
+
+const requestFiles = [
+  { name: 'RequestPage.tsx', role: '헤더와 신청서 배치, 확인 시트·완료 모달·토스트 연결' },
+  { name: 'RequestForm.tsx', role: '신청자 정보와 문의 내용 입력, 필수값 검사와 오류 표시' },
+  { name: 'ReviewSheet.tsx', role: '입력한 내용 표시, 수정하기와 예제 완료 버튼 연결' },
+  { name: 'useRequestExample.ts', role: '입력값과 문의 유형 목록 관리, 화면 단계 전환' },
+  { name: 'RequestPage.module.scss', role: '화면 너비와 여백, 신청서와 확인 시트의 배치' },
 ];
 
 export default function CompositionGuide() {
@@ -48,7 +42,10 @@ export default function CompositionGuide() {
             <h2>이 화면을 만든 코드</h2>
             <p>필요한 컴포넌트를 놓고 같은 값과 버튼 동작으로 연결합니다.</p>
             <div className={styles.assemblyCode}>
-              <CodeBlock label="RequestPage.tsx · 실제 조립 코드" code={pageSource.trim()} />
+              <CodeBlock
+                label="RequestPage.tsx · 실제 조립 코드"
+                code={files['./request/RequestPage.tsx'].trim()}
+              />
             </div>
           </section>
         </div>
@@ -91,22 +88,20 @@ export default function CompositionGuide() {
             충분합니다.
           </p>
           <p className={ui.muted}>
-            공통 UI는 components/mobile/, 이 예제는 guide/examples/request/에 있습니다. 새
-            프로젝트에서는 예제 폴더를 src/pages/examples/request/로 복사하고{' '}
-            <code>&lt;RequestPage /&gt;</code>를 화면에 표시하세요.
+            공통 UI를 준비한 뒤 <code>src/guide/examples/request/</code>의 다섯 파일을 모두{' '}
+            <code>src/pages/examples/request/</code>에 함께 두고 <code>&lt;RequestPage /&gt;</code>
+            를 화면에 표시하세요.
             <a href="#styles"> 공통 파일 가져오기 안내 →</a>
           </p>
           <dl className={styles.roles}>
-            <dt>RequestPage</dt>
-            <dd>화면 부품 조립 · 값과 실행할 함수(props) 전달</dd>
-            <dt>useRequestExample</dt>
-            <dd>입력값 · 단계 · 실행할 함수 관리</dd>
-            <dt>RequestForm</dt>
-            <dd>신청자 정보와 문의 내용 배치 · 입력 검사와 오류 표시 연결</dd>
-            <dt>ReviewSheet / CompletionModal</dt>
-            <dd>공통 시트·모달에 이 화면의 내용 연결</dd>
+            {requestFiles.map(({ name, role }) => (
+              <Fragment key={name}>
+                <dt>{name}</dt>
+                <dd>{role}</dd>
+              </Fragment>
+            ))}
           </dl>
-          {fileOrder.map((name) => (
+          {requestFiles.map(({ name }) => (
             <details key={name} className={ui.disclosure}>
               <summary>
                 {name.endsWith('.tsx')

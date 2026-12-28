@@ -2,11 +2,13 @@ import { useState } from 'react';
 import type { MouseEvent, SubmitEvent } from 'react';
 import Badge from '../../../components/mobile/Badge/Badge.tsx';
 import BottomCTA from '../../../components/mobile/BottomCTA/BottomCTA.tsx';
-import ApplicantFields from './ApplicantFields.tsx';
-import ServiceFields from './ServiceFields.tsx';
-import type { ChangeField, RequestErrors, RequestValues } from './types.ts';
-import styles from './RequestForm.module.scss';
+import TextField from '../../../components/mobile/fields/TextField/TextField.tsx';
+import FormButton from '../../../components/mobile/buttons/FormButton/FormButton.tsx';
+import SelectField from '../../../components/mobile/fields/SelectField/SelectField.tsx';
+import { serviceOptions, type ChangeField, type RequestValues } from './useRequestExample.ts';
+import styles from './RequestPage.module.scss';
 
+type RequestErrors = { name?: string; email?: string };
 type RequestFormProps = {
   values: RequestValues;
   onChange: ChangeField;
@@ -82,17 +84,47 @@ export default function RequestForm({
       </header>
       <fieldset className={styles.fields}>
         <legend>신청자 정보</legend>
-        <ApplicantFields
-          values={values}
-          errors={errors}
-          onChange={changeApplicantField}
-          onCheckEmail={checkEmail}
-          emailHelp={emailHelp}
+        <TextField
+          label="이름"
+          name="name"
+          autoComplete="off"
+          placeholder="이름을 입력해 주세요"
+          required
+          value={values.name}
+          status={errors.name ? 'error' : 'default'}
+          helperText={errors.name}
+          onValueChange={(value) => changeApplicantField('name', value)}
+        />
+        <TextField
+          label="이메일"
+          name="email"
+          type="email"
+          autoComplete="off"
+          placeholder="name@example.com"
+          required
+          value={values.email}
+          onValueChange={(value) => changeApplicantField('email', value)}
+          status={errors.email ? 'error' : 'default'}
+          helperText={errors.email ?? emailHelp}
+          endAdornment={<FormButton onClick={checkEmail}>입력 확인</FormButton>}
         />
       </fieldset>
       <fieldset className={styles.fields}>
         <legend>문의 내용</legend>
-        <ServiceFields values={values} onChange={onChange} />
+        <SelectField
+          label="문의 유형"
+          name="service"
+          options={serviceOptions}
+          value={values.service}
+          onValueChange={(value) => onChange('service', value)}
+        />
+        <TextField
+          label="요청사항 (선택)"
+          name="note"
+          placeholder="간단히 입력해 주세요"
+          value={values.note}
+          onValueChange={(value) => onChange('note', value)}
+        />
       </fieldset>
       <footer className={styles.footer}>
         <p>화면 연결 예제이며 실제 신청·인증·서버 전송은 하지 않습니다.</p>
