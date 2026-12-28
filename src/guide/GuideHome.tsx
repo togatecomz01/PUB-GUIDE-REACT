@@ -9,35 +9,35 @@ import {
   pcPhoneTextField,
   pcTable,
 } from './catalog/catalogData.ts';
-import { expansionPages } from './components/extra/expansionData.ts';
+import { expansionPages } from './ui/details/expansionData.ts';
 import { pcActions } from './catalog/pcActions.ts';
 import { figmaLink, pcButtonLink, pcFigmaLink } from './colors/foundations.ts';
 import styles from './GuideHome.module.scss';
 
 const CommonCatalog = lazy(() => import('./catalog/CommonCatalog.tsx'));
 const PcCatalog = lazy(() => import('./catalog/PcCatalog.tsx'));
-const PcTextFieldGuide = lazy(() => import('./components/fields/PcTextFieldGuide.tsx'));
-const PcRrnTextFieldGuide = lazy(() => import('./components/fields/PcRrnTextFieldGuide.tsx'));
-const PcPhoneTextFieldGuide = lazy(() => import('./components/fields/PcPhoneTextFieldGuide.tsx'));
-const PcTableGuide = lazy(() => import('./components/table/PcTableGuide.tsx'));
-const PcSwitchGuide = lazy(() => import('./components/selection/PcSwitchGuide.tsx'));
-const PcRadioGuide = lazy(() => import('./components/selection/PcRadioGuide.tsx'));
-const PcCheckboxGuide = lazy(() => import('./components/selection/PcCheckboxGuide.tsx'));
-const PcActionGuide = lazy(() => import('./components/button/PcActionGuide.tsx'));
-const PcButtonGuide = lazy(() => import('./components/button/PcButtonGuide.tsx'));
+const PcTextFieldGuide = lazy(() => import('./pc/fields/PcTextFieldGuide.tsx'));
+const PcRrnTextFieldGuide = lazy(() => import('./pc/fields/PcRrnTextFieldGuide.tsx'));
+const PcPhoneTextFieldGuide = lazy(() => import('./pc/fields/PcPhoneTextFieldGuide.tsx'));
+const PcTableGuide = lazy(() => import('./pc/table/PcTableGuide.tsx'));
+const PcSwitchGuide = lazy(() => import('./pc/selection/PcSwitchGuide.tsx'));
+const PcRadioGuide = lazy(() => import('./pc/selection/PcRadioGuide.tsx'));
+const PcCheckboxGuide = lazy(() => import('./pc/selection/PcCheckboxGuide.tsx'));
+const PcActionGuide = lazy(() => import('./pc/buttons/PcActionGuide.tsx'));
+const PcButtonGuide = lazy(() => import('./pc/buttons/PcButtonGuide.tsx'));
 const ComponentCatalog = lazy(() => import('./catalog/ComponentCatalog.tsx'));
 const CompositionGuide = lazy(() => import('./examples/CompositionGuide.tsx'));
-const ExpansionGuide = lazy(() => import('./components/extra/ExpansionGuide.tsx'));
+const ExpansionGuide = lazy(() => import('./ui/details/ExpansionGuide.tsx'));
 const ButtonGuide = lazy(() =>
-  import('./components/button/ButtonGuide.tsx').then((module) => ({ default: module.ButtonGuide })),
+  import('./mobile/buttons/ButtonGuide.tsx').then((module) => ({ default: module.ButtonGuide })),
 );
 const ModalGuide = lazy(() =>
-  import('./components/modal/ModalGuide.tsx').then((module) => ({ default: module.ModalGuide })),
+  import('./mobile/modal/ModalGuide.tsx').then((module) => ({ default: module.ModalGuide })),
 );
-const ChoiceGuide = lazy(() => import('./components/selection/ChoiceGuide.tsx'));
-const TableGuide = lazy(() => import('./components/table/TableGuide.tsx'));
-const TabsGuide = lazy(() => import('./components/tabs/TabsGuide.tsx'));
-const FieldGuide = lazy(() => import('./components/fields/FieldGuide.tsx'));
+const ChoiceGuide = lazy(() => import('./mobile/selection/ChoiceGuide.tsx'));
+const TableGuide = lazy(() => import('./mobile/table/TableGuide.tsx'));
+const TabsGuide = lazy(() => import('./mobile/tabs/TabsGuide.tsx'));
+const FieldGuide = lazy(() => import('./mobile/fields/FieldGuide.tsx'));
 const ColorGuide = lazy(() => import('./colors/ColorGuide.tsx'));
 const TransferGuide = lazy(() => import('./setup/TransferGuide.tsx'));
 

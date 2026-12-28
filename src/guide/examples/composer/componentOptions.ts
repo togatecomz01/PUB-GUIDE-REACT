@@ -1,5 +1,5 @@
 import { iconNames, iconSizes } from '../../../components/common/Icon/Icon.tsx';
-import { exampleDomains } from '../../components/fields/fieldExamples.ts';
+import { exampleDomains } from '../../mobile/fields/fieldExamples.ts';
 import { componentItems } from '../../catalog/catalogData.ts';
 
 export type Item = {
