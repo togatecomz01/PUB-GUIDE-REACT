@@ -1,8 +1,8 @@
 import { lazy, Suspense } from 'react';
 import GuideHome from './guide/GuideHome.tsx';
 
-const RequestPage = lazy(() => import('./guide/examples/request/RequestPage.tsx'));
-const ComposedPreview = lazy(() => import('./guide/examples/composer/ComposedPreview.tsx'));
+const RequestPage = lazy(() => import('./guide/pages/request/RequestPage.tsx'));
+const ComposedPreview = lazy(() => import('./guide/pages/composer/ComposedPreview.tsx'));
 
 export default function App() {
   const example = new URLSearchParams(window.location.search).get('example');

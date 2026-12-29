@@ -1,8 +1,8 @@
 import { Fragment, useState } from 'react';
 import { SheetCard, SheetOptions } from '../../../components/mobile/BottomSheet/BottomSheet.tsx';
-import bankLogo from './examples/bank-example.png';
+import bankLogo from './bank-example.png';
 import styles from '../../ui/details/ExpansionGuide.module.scss';
-import sheetExample from './examples/BottomSheetExample.module.scss';
+import sheetExample from './BottomSheetExample.module.scss';
 
 export default function SheetGallery() {
   const [value, setValue] = useState('a');

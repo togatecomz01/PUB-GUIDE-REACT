@@ -7,10 +7,10 @@ import {
   existingStyleEntry,
   existingEntryImports,
 } from './transferExamples.ts';
-import ImportExamplePage from '../examples/import/ImportExamplePage.tsx';
-import pageCode from '../examples/import/ImportExamplePage.tsx?raw';
-import hookCode from '../examples/import/useImportExample.ts?raw';
-import pageStyleCode from '../examples/import/ImportExamplePage.module.scss?raw';
+import ImportExamplePage from '../pages/import/ImportExamplePage.tsx';
+import pageCode from '../pages/import/ImportExamplePage.tsx?raw';
+import hookCode from '../pages/import/useImportExample.ts?raw';
+import pageStyleCode from '../pages/import/ImportExamplePage.module.scss?raw';
 import ui from '../ui/GuideUi.module.scss';
 export default function TransferGuide() {
   return (
@@ -90,8 +90,8 @@ export default function TransferGuide() {
           </li>
         </ol>
         <p className={ui.muted}>
-          guide/는 안내와 실행 예제 전용입니다. 실제 프로젝트 화면은 pages/에 작성합니다. 파일은
-          TSX=화면, TS=값·동작·타입, SCSS=모양·배치로 구분합니다.
+          src/guide/는 안내와 실행 예제 전용입니다. 실제 프로젝트 화면은 src/pages/에 작성합니다.
+          파일은 TSX=화면, TS=값·동작·타입, SCSS=모양·배치로 구분합니다.
         </p>
         <CodeBlock label="모바일에 가져올 폴더" language="TEXT" code={allComponentsTree} />
         <p className={ui.muted}>
@@ -160,7 +160,7 @@ export default function TransferGuide() {
         <details className={ui.disclosure}>
           <summary>실제 페이지에서 컴포넌트·훅을 import해서 쓰기</summary>
           <p className={ui.muted}>
-            이 예제는 src/guide/examples/import/ 기준입니다. ../../../는 src/까지 세 단계 올라간다는
+            이 예제는 src/guide/pages/import/ 기준입니다. ../../../는 src/까지 세 단계 올라간다는
             뜻입니다. 파일을 다른 폴더로 옮기면 상대 경로도 맞춥니다.
           </p>
           <div className={ui.liveStage}>

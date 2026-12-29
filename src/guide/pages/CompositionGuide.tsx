@@ -88,7 +88,7 @@ export default function CompositionGuide() {
             충분합니다.
           </p>
           <p className={ui.muted}>
-            공통 UI를 준비한 뒤 <code>src/guide/examples/request/</code>의 다섯 파일을 모두{' '}
+            공통 UI를 준비한 뒤 <code>src/guide/pages/request/</code>의 다섯 파일을 모두{' '}
             <code>src/pages/examples/request/</code>에 함께 두고 <code>&lt;RequestPage /&gt;</code>
             를 화면에 표시하세요.
             <a href="#styles"> 공통 파일 가져오기 안내 →</a>
@@ -121,9 +121,7 @@ export default function CompositionGuide() {
             </details>
           ))}
         </details>
-        <SourceFiles
-          files={['src/guide/examples/request/', 'src/guide/examples/CompositionGuide.tsx']}
-        />
+        <SourceFiles files={['src/guide/pages/request/', 'src/guide/pages/CompositionGuide.tsx']} />
       </details>
     </>
   );

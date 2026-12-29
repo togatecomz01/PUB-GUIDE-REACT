@@ -1,4 +1,4 @@
-import Icon from '../../../../components/common/Icon/Icon.tsx';
+import Icon from '../../../components/common/Icon/Icon.tsx';
 export default function IconExample() {
   return (
     // 가이드 예제에서 여러 아이콘의 크기와 색상을 함께 보여줍니다.

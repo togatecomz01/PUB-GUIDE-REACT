@@ -9,8 +9,8 @@ import {
   SourceFiles,
 } from '../../ui/GuideUi.tsx';
 import { createPcActionExample } from '../../ui/codeExamples.ts';
-import rowSource from './examples/FormRowExample.tsx?raw';
-import rowStyles from './examples/FormRowExample.module.scss?raw';
+import rowSource from './FormRowExample.tsx?raw';
+import rowStyles from './FormRowExample.module.scss?raw';
 import formSource from '../../../components/pc/buttons/FormButton/FormButton.tsx?raw';
 import bodySource from '../../../components/pc/buttons/BodyButton/BodyButton.tsx?raw';
 import downloadSource from '../../../components/pc/buttons/DownloadButton/DownloadButton.tsx?raw';
@@ -25,7 +25,7 @@ const buttons = {
   ),
 };
 const DownloadButton = buttons.DownloadButton;
-const FormRowExample = lazy(() => import('./examples/FormRowExample.tsx'));
+const FormRowExample = lazy(() => import('./FormRowExample.tsx'));
 const sources = { FormButton: formSource, BodyButton: bodySource, DownloadButton: downloadSource };
 
 export default function PcActionGuide({ item }: { item: PcAction }) {
@@ -136,7 +136,7 @@ export default function PcActionGuide({ item }: { item: PcAction }) {
           </p>
           <CodeBlock
             label="FormRowExample.tsx"
-            code={rowSource.replace('../../../../components/', '../components/').trim()}
+            code={rowSource.replace('../../../components/', '../components/').trim()}
           />
           <CodeBlock label="FormRowExample.module.scss" language="SCSS" code={rowStyles.trim()} />
           <SourceFiles

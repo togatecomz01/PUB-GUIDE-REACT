@@ -26,13 +26,13 @@ const PcCheckboxGuide = lazy(() => import('./pc/selection/PcCheckboxGuide.tsx'))
 const PcActionGuide = lazy(() => import('./pc/buttons/PcActionGuide.tsx'));
 const PcButtonGuide = lazy(() => import('./pc/buttons/PcButtonGuide.tsx'));
 const ComponentCatalog = lazy(() => import('./catalog/ComponentCatalog.tsx'));
-const CompositionGuide = lazy(() => import('./examples/CompositionGuide.tsx'));
+const CompositionGuide = lazy(() => import('./pages/CompositionGuide.tsx'));
 const ExpansionGuide = lazy(() => import('./ui/details/ExpansionGuide.tsx'));
 const ButtonGuide = lazy(() =>
   import('./mobile/buttons/ButtonGuide.tsx').then((module) => ({ default: module.ButtonGuide })),
 );
 const ModalGuide = lazy(() =>
-  import('./mobile/modal/ModalGuide.tsx').then((module) => ({ default: module.ModalGuide })),
+  import('./mobile/dialogs/ModalGuide.tsx').then((module) => ({ default: module.ModalGuide })),
 );
 const ChoiceGuide = lazy(() => import('./mobile/selection/ChoiceGuide.tsx'));
 const TableGuide = lazy(() => import('./mobile/table/TableGuide.tsx'));

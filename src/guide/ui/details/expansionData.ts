@@ -32,7 +32,7 @@ export const expansionPages = [
     node: '464:637',
     index: '16',
     description: '짧은 상태·속성 표시입니다. 보조 정보는 Line, 강조가 필요하면 Fill을 사용합니다.',
-    folder: 'mobile/badge',
+    folder: 'mobile/examples',
     example: 'Badge',
     notes: [
       'Brand · Error · Success · Warning · Gray를 의미에 맞게 사용합니다. Brand Weak는 Fill에서만 사용합니다.',
@@ -147,7 +147,7 @@ export const expansionPages = [
     index: '20',
     description:
       '현재 화면에서 안내·선택을 제공하는 하단 시트입니다. 기본 본문, 계좌 목록, 은행 그리드를 조합합니다.',
-    folder: 'mobile/bottom-sheet',
+    folder: 'mobile/dialogs',
     example: 'BottomSheet',
     notes: [
       '상단 손잡이, Esc, closeOnBackdrop이 켜진 상태의 배경 클릭은 onClose를 호출합니다. 이 함수에서 open을 false로 바꾸세요. 기본형은 확인, 계좌형은 취소·확인 버튼으로도 닫을 수 있습니다.',
@@ -201,7 +201,7 @@ export const expansionPages = [
     node: '450:3485',
     index: '21',
     description: '작업 결과를 짧게 전달합니다. 사용자 확인 버튼 없이 하단에 표시합니다.',
-    folder: 'mobile/toast',
+    folder: 'mobile/examples',
     example: 'Toast',
     notes: [
       '기본 3000ms(3초) 뒤에 onClose를 호출합니다. 화면에서 open을 false로 바꿔 메시지를 닫으세요. duration이 0 이하이면 시간이 지나도 onClose를 호출하지 않습니다.',
@@ -232,7 +232,7 @@ export const expansionPages = [
     node: '450:3576',
     index: '22',
     description: '안내 아이콘을 눌러 용어나 기능에 관한 보충 설명을 펼칩니다.',
-    folder: 'mobile/tooltip',
+    folder: 'mobile/examples',
     example: 'Tooltip',
     notes: [
       '버튼을 누르면 설명이 열리고 닫힙니다. 마우스를 올리는 동작만으로 열리는 방식은 아닙니다. aria-expanded로 열림 여부를 화면 읽기 프로그램에도 알립니다.',
@@ -262,7 +262,7 @@ export const expansionPages = [
     index: '23',
     description:
       '모바일 상단 헤드라인 5종입니다. 관리자 프로젝트의 PC Header와 역할·디자인이 다릅니다.',
-    folder: 'mobile/header',
+    folder: 'mobile/examples',
     example: 'Header',
     notes: [
       'main은 사용자명·알림·홈·메뉴, main-sub는 홈 생략, sub는 뒤로·닫기, sub-page는 중앙 제목, popup은 왼쪽 제목·닫기입니다. 사용자명은 굵고 진하게, ‘님’은 기본 글자색으로 표시합니다.',
@@ -336,7 +336,7 @@ export const expansionPages = [
     index: '25',
     description:
       '안내 내용을 접고 펼칩니다. full은 전체 너비형, box는 테두리형이며 상세 내용은 children으로 넣습니다.',
-    folder: 'mobile/accordion',
+    folder: 'mobile/examples',
     example: 'Accordion',
     notes: [
       'full은 페이지 하단 안내용입니다. 위쪽에 8px 구분선과 제목 안내 아이콘을 표시합니다. box는 모서리가 둥근 테두리로 감쌉니다. 목록이 필요하면 children에 ul과 li를 넣으세요.',
@@ -367,7 +367,7 @@ export const expansionPages = [
     node: '479:5555',
     index: '26',
     description: '숫자·금액 입력용 키패드입니다. 금액 보조 버튼은 FormButton을 재사용합니다.',
-    folder: 'mobile/keypad',
+    folder: 'mobile/examples',
     example: 'Keypad',
     notes: [
       '숫자 버튼은 onKey에 문자열을 전달합니다. 00 버튼은 "00"을 한 번 전달합니다. onBackspace의 지우기와 onAmount의 금액 계산은 사용하는 화면에서 처리하세요.',

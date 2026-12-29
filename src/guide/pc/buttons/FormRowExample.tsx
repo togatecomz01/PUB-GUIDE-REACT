@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import TextField from '../../../../components/pc/fields/TextField/TextField.tsx';
+import TextField from '../../../components/pc/fields/TextField/TextField.tsx';
 import styles from './FormRowExample.module.scss';
 
 /* actionLabel로 입력창 옆에 FormButton을 표시하고 onAction으로 입력값 확인 */

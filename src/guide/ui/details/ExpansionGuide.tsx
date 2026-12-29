@@ -24,7 +24,7 @@ const FormButton = lazy(
   () => import('../../../components/mobile/buttons/FormButton/FormButton.tsx'),
 );
 const Header = lazy(() => import('../../../components/mobile/Header/Header.tsx'));
-const SheetGallery = lazy(() => import('../../mobile/bottom-sheet/SheetGallery.tsx'));
+const SheetGallery = lazy(() => import('../../mobile/dialogs/SheetGallery.tsx'));
 const Toast = lazy(() => import('../../../components/mobile/Toast/Toast.tsx'));
 const FieldStructureGuide = lazy(() =>
   import('../../mobile/fields/FieldUsageGuide.tsx').then(({ FieldStructureGuide }) => ({
@@ -32,25 +32,24 @@ const FieldStructureGuide = lazy(() =>
   })),
 );
 
-const exampleSources = import.meta.glob<string>(
-  ['../../{common,mobile}/*/examples/*Example.tsx', '!../../mobile/table/**'],
-  { query: '?raw', import: 'default' },
+const exampleSources = import.meta.glob<string>('../../{common,mobile}/*/*Example.tsx', {
+  query: '?raw',
+  import: 'default',
+});
+const examples = import.meta.glob<{ default: ComponentType }>(
+  '../../{common,mobile}/*/*Example.tsx',
 );
-const examples = import.meta.glob<{ default: ComponentType }>([
-  '../../{common,mobile}/*/examples/*Example.tsx',
-  '!../../mobile/table/**',
-]);
 
 const guidePages = Object.fromEntries(
   expansionPages.map((page) => [
     page.id,
     lazy(async () => {
-      const key = '../../' + page.folder + '/examples/' + page.example + 'Example.tsx';
+      const key = '../../' + page.folder + '/' + page.example + 'Example.tsx';
       const [example, source, sheetStyles] = await Promise.all([
         examples[key]?.(),
         exampleSources[key]?.(),
         page.id === 'bottomsheet'
-          ? import('../../mobile/bottom-sheet/examples/BottomSheetExample.module.scss?raw')
+          ? import('../../mobile/dialogs/BottomSheetExample.module.scss?raw')
           : undefined,
       ]);
       return {
@@ -237,8 +236,8 @@ function ExpansionPage({
 }) {
   const { id } = page;
   const fileName = page.example + 'Example.tsx';
-  const exampleFolder = 'src/guide/' + page.folder + '/examples/';
-  const code = source?.replaceAll('../../../../components/', '../components/').trim();
+  const exampleFolder = 'src/guide/' + page.folder + '/';
+  const code = source?.replaceAll('../../../components/', '../components/').trim();
   const showGallery = ['icon', 'badge', 'formbutton', 'textbutton', 'header'].includes(id);
   const reading = readingGuides[id];
   return (
@@ -266,8 +265,9 @@ function ExpansionPage({
         <aside className={ui.callout}>
           <strong>예제 파일을 찾을 수 없습니다</strong>
           <p>
-            <code>{fileName}</code> 파일이 예제 폴더에 있는지 확인해 주세요. 파일명을 바꿨다면
-            <code> expansionData.ts</code>의 <code>example</code> 값도 함께 수정해 주세요.
+            <code>{exampleFolder + fileName}</code> 파일을 확인해 주세요. 파일을 옮기거나 이름을
+            바꿨다면 <code>expansionData.ts</code>의 <code>folder</code>와 <code>example</code>도
+            확인해 주세요.
           </p>
         </aside>
       )}
@@ -296,7 +296,7 @@ function ExpansionPage({
           <CodeBlock
             label="BottomSheetExample.module.scss"
             language="SCSS"
-            code={sheetStyles.replaceAll('../../../../assets/', '../assets/').trim()}
+            code={sheetStyles.replaceAll('../../../assets/', '../assets/').trim()}
           />
         </>
       )}
