@@ -233,11 +233,12 @@ export const expansionPages = [
     title: 'Tooltip',
     node: '450:3576',
     index: '22',
-    description: '안내 아이콘을 눌러 용어나 기능에 관한 보충 설명을 펼칩니다.',
+    description: '수수료 안내와 이체 한도 안내를 각각 열어 보고, 닫기 버튼이나 Esc로 닫아 보세요.',
     folder: 'mobile/examples',
     example: 'Tooltip',
     notes: [
-      '버튼을 누르면 설명이 열리고 닫힙니다. 마우스를 올리는 동작만으로 열리는 방식은 아닙니다. aria-expanded로 열림 여부를 화면 읽기 프로그램에도 알립니다.',
+      '한 화면에 도움말이 여러 개라면 label에 각각의 주제를 적으세요. 예를 들어 “수수료 안내”의 닫기 버튼은 “수수료 안내 닫기”로 읽힙니다.',
+      'aria-expanded는 열림 여부를 알립니다. 설명이 열려 있을 때만 aria-controls로 해당 영역을 연결하고, aria-labelledby로 영역의 제목을 연결합니다.',
       '아이콘·문구 클릭, 닫기, Escape, 바깥 클릭을 지원합니다. 닫기 버튼·Escape로 닫으면 안내를 열었던 버튼으로 키보드 선택 위치(포커스)를 돌립니다.',
       '내용은 children으로 전달합니다. 디자인의 목록은 ul/li로 구성하며, 열렸을 때 문서 흐름에서 아래 내용을 밀어냅니다.',
     ],
@@ -246,7 +247,7 @@ export const expansionPages = [
         'label / title / children',
         'string / string / ReactNode',
         '필수',
-        '안내를 여는 버튼 문구·제목·설명',
+        'label은 주제를 구분하는 버튼 문구, title은 펼친 영역의 제목, children은 설명',
       ),
       prop(
         'open / onOpenChange',

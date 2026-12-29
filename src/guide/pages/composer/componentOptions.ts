@@ -252,9 +252,9 @@ export const definitions = {
     when(select('icon', '아이콘', '', iconNamesWithDefault), 'showIcon', true),
   ]),
   tooltip: define('Tooltip', 'Tooltip', [
-    label('도움말 열기'),
-    text('title', '제목', '도움말'),
-    text('children', '본문', '추가 정보를 확인해 주세요.'),
+    text('label', '버튼 문구 (기능별로 구분)'),
+    text('title', '도움말 제목'),
+    text('children', '본문', '안내 내용을 입력해 주세요.'),
     toggle('defaultOpen', '처음부터 열기'),
   ]),
   badge: define('Badge', 'Badge', [
@@ -430,6 +430,26 @@ export function visibleOptions(block: Block) {
         : block.settings[name];
     return expected.some((value) => current === value);
   });
+}
+
+/* 같은 화면에서 이미 사용한 도움말 문구는 건너뜁니다. */
+export function tooltipPreset(blocks: Block[], id: number) {
+  const examples = [
+    {
+      label: '수수료 안내',
+      title: '수수료 적용 기준',
+      children: '거래 조건에 따라 수수료가 달라집니다.',
+    },
+    {
+      label: '이체 한도 안내',
+      title: '이체 한도 확인 방법',
+      children: '이체 전에 1회 한도와 오늘 남은 한도를 확인해 주세요.',
+    },
+  ];
+  const used = blocks
+    .filter((block) => block.type === 'tooltip')
+    .map(({ settings }) => String(settings.label).trim() || String(settings.title).trim());
+  return examples.find((example) => !used.includes(example.label)) ?? { label: '도움말 ' + id };
 }
 
 export function requestPreset(firstId: number): Block[] {

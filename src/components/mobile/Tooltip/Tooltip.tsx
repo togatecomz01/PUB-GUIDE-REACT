@@ -25,6 +25,9 @@ export default function Tooltip({
   const [local, setLocal] = useState(defaultOpen);
   const expanded = open ?? local;
   const id = useId();
+  const titleId = id + '-title';
+  const name = label.trim() || title.trim() || '도움말';
+  const hasTitle = Boolean(title.trim());
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   /* 열림 상태를 갱신하고 onOpenChange 호출 */
@@ -68,18 +71,25 @@ export default function Tooltip({
         ref={trigger}
         type="button"
         className={styles.trigger}
+        aria-label={label.trim() ? undefined : name}
         aria-expanded={expanded}
-        aria-controls={id}
+        aria-controls={expanded ? id : undefined}
         onClick={toggle}
       >
         {label}
         <Icon name="help_circle" size={16} />
       </button>
       {expanded && (
-        <div id={id} className={styles.box} role="region" aria-labelledby={id + '-title'}>
+        <div
+          id={id}
+          className={styles.box}
+          role="region"
+          aria-labelledby={hasTitle ? titleId : undefined}
+          aria-label={hasTitle ? undefined : name}
+        >
           <header className={styles.heading}>
-            <h3 id={id + '-title'}>{title}</h3>
-            <button type="button" aria-label={title + ' 닫기'} onClick={close}>
+            <h3 id={titleId}>{title}</h3>
+            <button type="button" aria-label={name + ' 닫기'} onClick={close}>
               <Icon name="close" size={24} />
             </button>
           </header>

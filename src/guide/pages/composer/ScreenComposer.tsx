@@ -8,6 +8,7 @@ import {
   makeBlock,
   popupTypes,
   requestPreset,
+  tooltipPreset,
 } from './componentOptions.ts';
 import type { Block, ComponentId, Setting } from './componentOptions.ts';
 import { buildScreen, componentTsx, generateTsx } from './screenCode.ts';
@@ -72,7 +73,9 @@ export default function ScreenComposer() {
   }, [blocks, previewReady]);
 
   function add() {
-    const block = makeBlock(nextId.current++, component);
+    const id = nextId.current++;
+    const preset = component === 'tooltip' ? tooltipPreset(blocks, id) : undefined;
+    const block = makeBlock(id, component, preset);
     setBlocks((current) => [...current, block]);
     setSelectedId(block.id);
   }

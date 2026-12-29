@@ -287,8 +287,10 @@ export function buildScreen(blocks: Block[]): ScreenBlock[] {
       props.title ??= componentLabels[type];
     if (type === 'toast') props.message ??= componentLabels[type];
     if (type === 'tooltip') {
-      props.label ??= '도움말 열기';
-      props.title ??= '도움말';
+      const label = getText('label').trim();
+      const title = getText('title').trim();
+      props.label = label || title || '도움말 ' + id;
+      props.title = title || props.label;
     }
 
     if ((type === 'accordion' || type === 'tooltip') && !children.length) props.children = '';

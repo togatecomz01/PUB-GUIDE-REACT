@@ -96,7 +96,7 @@ const readingGuides: Partial<Record<ExpansionId, { name: string; code: string; n
   tooltip: {
     name: 'Tooltip.tsx',
     code: TooltipSource,
-    note: 'toggle은 열기·닫기, close는 닫기와 안내 버튼으로 키보드 선택 위치 복귀, handleKeyDown은 Esc를 담당합니다. 외부 클릭 이벤트는 열렸을 때 연결하고 해제합니다.',
+    note: 'useId로 도움말마다 다른 ID를 만듭니다. toggle은 열기와 닫기를 전환하고, close는 닫기 버튼이나 Esc로 닫을 때 원래 버튼에 초점을 돌려줍니다.',
   },
   keypad: {
     name: 'Keypad.tsx',
@@ -432,13 +432,9 @@ export default function ExamplePage() {
             ? 'src/components/common/Icon/'
             : 'src/components/mobile/' + (componentGroups[id] ?? '') + page.title + '/',
           ...(id === 'icon' ? ['src/assets/icons/', 'src/utils/cx.ts'] : []),
-          ...(id === 'toast'
-            ? [
-                'src/components/mobile/buttons/Button/',
-                'src/components/common/Icon/',
-                'src/assets/icons/ico_*.svg',
-                'src/utils/cx.ts',
-              ]
+          ...(id === 'toast' ? ['src/components/mobile/buttons/Button/'] : []),
+          ...(id === 'toast' || id === 'tooltip'
+            ? ['src/components/common/Icon/', 'src/assets/icons/ico_*.svg', 'src/utils/cx.ts']
             : []),
           ...(Example || code !== undefined ? [exampleFolder + fileName] : []),
           ...(id === 'bottomsheet'
