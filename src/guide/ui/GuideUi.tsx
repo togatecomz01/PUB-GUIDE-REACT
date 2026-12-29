@@ -1,5 +1,6 @@
 import styles from './GuideUi.module.scss';
-import { useId, useState } from 'react';
+import { useContext, useId, useState } from 'react';
+import { AccessibilityContext } from './accessibility.ts';
 import { componentItems } from '../catalog/catalogData.ts';
 import type { ReactNode } from 'react';
 import { figmaLink } from '../colors/foundations.ts';
@@ -16,6 +17,7 @@ export function PageTitle({
   node?: string;
   sourceUrl?: string;
 }) {
+  const note = useContext(AccessibilityContext);
   const designUrl = sourceUrl ?? (node && figmaLink(node));
   const component = componentItems.find((item) => item.code === title.replace(/[<>]/g, ''));
   return (
@@ -28,6 +30,21 @@ export function PageTitle({
         <a className={styles.source} href={designUrl} target="_blank" rel="noreferrer">
           디자인 원본 ↗
         </a>
+      )}
+      {note && (
+        <details className={styles.disclosure}>
+          <summary>접근성 사용법과 주의사항</summary>
+          <p>
+            <strong>사용 방법</strong>
+            <br />
+            {note.usage}
+          </p>
+          <p>
+            <strong>확인할 점</strong>
+            <br />
+            {note.check}
+          </p>
+        </details>
       )}
     </header>
   );

@@ -12,6 +12,7 @@ import {
 import { expansionPages } from './ui/details/expansionData.ts';
 import { pcActions } from './catalog/pcActions.ts';
 import { figmaLink, pcButtonLink, pcFigmaLink } from './colors/foundations.ts';
+import { AccessibilityContext, accessibilityNotes } from './ui/accessibility.ts';
 import styles from './GuideHome.module.scss';
 
 const CommonCatalog = lazy(() => import('./catalog/CommonCatalog.tsx'));
@@ -153,35 +154,37 @@ export default function GuideHome() {
               ← {menu.title} 목록
             </a>
           )}
-          <Suspense fallback={<p role="status">가이드를 불러오는 중…</p>}>
-            {page === 'common' && <CommonCatalog />}
-            {page === 'components' && <ComponentCatalog />}
-            {page === 'pc' && <PcCatalog />}
-            {page === 'pc-button' && <PcButtonGuide />}
-            {action && <PcActionGuide item={action} />}
-            {page === pcCheckbox.id && <PcCheckboxGuide />}
-            {page === pcRadio.id && <PcRadioGuide />}
-            {page === pcSwitch.id && <PcSwitchGuide />}
-            {page === pcTextField.id && <PcTextFieldGuide />}
-            {page === pcRrnTextField.id && <PcRrnTextFieldGuide />}
-            {page === pcPhoneTextField.id && <PcPhoneTextFieldGuide />}
-            {page === pcTable.id && <PcTableGuide />}
-            {page === 'composition' && <CompositionGuide />}
-            {page === 'styles' && <TransferGuide />}
-            {page === 'color-base' && <ColorGuide />}
-            {page === 'color-semantic' && <ColorGuide semantic />}
-            {page === 'button' && <ButtonGuide />}
-            {page === 'modal' && <ModalGuide />}
-            {page === 'checkbox' && <ChoiceGuide kind="checkbox" />}
-            {page === 'radio' && <ChoiceGuide kind="radio" />}
-            {page === 'switch' && <ChoiceGuide kind="switch" />}
-            {page === 'table' && <TableGuide />}
-            {page === 'tab' && <TabsGuide />}
-            {page === 'tabclip' && <TabsGuide clip />}
-            {page === 'textfield' && <FieldGuide />}
-            {page === 'searchfield' && <FieldGuide search />}
-            {expanded && <ExpansionGuide id={expanded.id} />}
-          </Suspense>
+          <AccessibilityContext.Provider value={accessibilityNotes[page]}>
+            <Suspense fallback={<p role="status">가이드를 불러오는 중…</p>}>
+              {page === 'common' && <CommonCatalog />}
+              {page === 'components' && <ComponentCatalog />}
+              {page === 'pc' && <PcCatalog />}
+              {page === 'pc-button' && <PcButtonGuide />}
+              {action && <PcActionGuide item={action} />}
+              {page === pcCheckbox.id && <PcCheckboxGuide />}
+              {page === pcRadio.id && <PcRadioGuide />}
+              {page === pcSwitch.id && <PcSwitchGuide />}
+              {page === pcTextField.id && <PcTextFieldGuide />}
+              {page === pcRrnTextField.id && <PcRrnTextFieldGuide />}
+              {page === pcPhoneTextField.id && <PcPhoneTextFieldGuide />}
+              {page === pcTable.id && <PcTableGuide />}
+              {page === 'composition' && <CompositionGuide />}
+              {page === 'styles' && <TransferGuide />}
+              {page === 'color-base' && <ColorGuide />}
+              {page === 'color-semantic' && <ColorGuide semantic />}
+              {page === 'button' && <ButtonGuide />}
+              {page === 'modal' && <ModalGuide />}
+              {page === 'checkbox' && <ChoiceGuide kind="checkbox" />}
+              {page === 'radio' && <ChoiceGuide kind="radio" />}
+              {page === 'switch' && <ChoiceGuide kind="switch" />}
+              {page === 'table' && <TableGuide />}
+              {page === 'tab' && <TabsGuide />}
+              {page === 'tabclip' && <TabsGuide clip />}
+              {page === 'textfield' && <FieldGuide />}
+              {page === 'searchfield' && <FieldGuide search />}
+              {expanded && <ExpansionGuide id={expanded.id} />}
+            </Suspense>
+          </AccessibilityContext.Provider>
         </main>
       </div>
     </div>
