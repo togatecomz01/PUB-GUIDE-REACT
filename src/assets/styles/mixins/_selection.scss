@@ -5,7 +5,8 @@
 @mixin base(
   $text-color: colors.$text-strong,
   $disabled-color: colors.$text-disabled,
-  $focus-color: colors.$border-focus
+  $focus-color: colors.$border-focus,
+  $cover-label: false
 ) {
   .root {
     position: relative;
@@ -26,14 +27,37 @@
   }
   .input {
     position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
     padding: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
     border: 0;
+
+    @if $cover-label {
+      // 모바일에서는 실제 입력 영역을 아이콘과 문구를 감싼 label에 맞춥니다.
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: inherit;
+    } @else {
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+  @if $cover-label {
+    .visual,
+    .label {
+      pointer-events: none;
+    }
+
+    // 문구 안에 따로 넣은 링크 등은 자체 동작을 유지합니다.
+    .label > * {
+      pointer-events: auto;
+    }
   }
   .visual {
     display: inline-flex;

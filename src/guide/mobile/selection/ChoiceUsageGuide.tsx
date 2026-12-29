@@ -48,9 +48,9 @@ export default function ChoiceUsageGuide({ kind }: { kind: ChoiceKind }) {
       <details className={ui.disclosure}>
         <summary>레이블 생략·초기 선택·비활성화 예시</summary>
         <p className={ui.muted}>
-          label을 생략하면 문구 영역도 없어집니다. 이때 aria-label로 선택 목적을 알려주세요.
-          defaultChecked는 처음 상태만 정하며, 이후 선택은 기본 input이 관리합니다. 페이지에서 단일
-          항목의 선택값을 관리하려면 checked·onChange를 사용합니다.
+          실제 input은 아이콘과 문구를 감싼 label 전체에 맞춰집니다. 문구를 생략할 때는 aria-label로
+          선택 목적을 알려주세요. defaultChecked는 처음 상태만 정하며, 이후 선택은 기본 input이
+          관리합니다. 페이지에서 단일 항목의 선택값을 관리하려면 checked·onChange를 사용합니다.
         </p>
         <div className={ui.twoColumn}>
           {choiceOptions(kind).map(({ title, code }) => (

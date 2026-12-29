@@ -2,7 +2,7 @@
 @use '../../../../assets/styles/tokens/semantic-colors' as *;
 @use '../../../../assets/styles/mixins/selection';
 
-@include selection.base();
+@include selection.base($cover-label: true);
 
 .s .visual {
   width: $icon-20;
