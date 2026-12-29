@@ -28,8 +28,32 @@ export default function Toast({
   }, [onClose]);
   useEffect(() => {
     if (!open || duration <= 0) return;
-    const timer = window.setTimeout(() => close.current(), duration);
-    return () => window.clearTimeout(timer);
+    let remaining = duration;
+    let startedAt = 0;
+    let timer: number | undefined;
+
+    /* 다른 탭이나 앱에 머문 시간은 알림 표시 시간에서 제외 */
+    function syncTimer() {
+      if (timer !== undefined) {
+        window.clearTimeout(timer);
+        remaining -= performance.now() - startedAt;
+        timer = undefined;
+      }
+      if (document.hidden) return;
+
+      startedAt = performance.now();
+      timer = window.setTimeout(() => {
+        document.removeEventListener('visibilitychange', syncTimer);
+        close.current();
+      }, remaining);
+    }
+
+    syncTimer();
+    document.addEventListener('visibilitychange', syncTimer);
+    return () => {
+      document.removeEventListener('visibilitychange', syncTimer);
+      window.clearTimeout(timer);
+    };
   }, [open, message, duration]);
   return (
     <div

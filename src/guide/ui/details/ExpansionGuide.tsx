@@ -432,6 +432,14 @@ export default function ExamplePage() {
             ? 'src/components/common/Icon/'
             : 'src/components/mobile/' + (componentGroups[id] ?? '') + page.title + '/',
           ...(id === 'icon' ? ['src/assets/icons/', 'src/utils/cx.ts'] : []),
+          ...(id === 'toast'
+            ? [
+                'src/components/mobile/buttons/Button/',
+                'src/components/common/Icon/',
+                'src/assets/icons/ico_*.svg',
+                'src/utils/cx.ts',
+              ]
+            : []),
           ...(Example || code !== undefined ? [exampleFolder + fileName] : []),
           ...(id === 'bottomsheet'
             ? [

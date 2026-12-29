@@ -246,7 +246,7 @@ export const definitions = {
   ]),
   toast: define('Toast', 'Toast', [
     text('message', '메시지', '저장했어요'),
-    number('duration', '표시 시간(ms, 0은 계속 표시)', 3000),
+    number('duration', '표시 시간(ms, 0 이하는 직접 닫기 버튼 포함)', 3000),
     select('position', '위치', 'fixed', ['fixed', 'inline']),
     toggle('showIcon', '아이콘 표시', true),
     when(select('icon', '아이콘', '', iconNamesWithDefault), 'showIcon', true),

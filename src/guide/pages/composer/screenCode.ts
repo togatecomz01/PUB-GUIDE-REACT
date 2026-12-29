@@ -294,6 +294,20 @@ export function buildScreen(blocks: Block[]): ScreenBlock[] {
     if ((type === 'accordion' || type === 'tooltip') && !children.length) props.children = '';
 
     let rendered = node(type, props, ...children);
+    // 자동으로 닫지 않는 토스트는 같은 버튼으로 열고 닫습니다.
+    if (type === 'toast' && Number(settings.duration) <= 0) {
+      const toggle = node('button', {
+        variant: 'secondary',
+        onClick: bind(
+          '() => setOpenPopup(openPopup === ' + id + ' ? null : ' + id + ')',
+          (state) => () => state.setOpenPopup(state.openPopup === id ? null : id),
+        ),
+        children: bind('openPopup === ' + id + ' ? "안내 닫기" : "안내 보기"', (state) =>
+          state.openPopup === id ? '안내 닫기' : '안내 보기',
+        ),
+      });
+      rendered = node('div', {}, toggle, rendered);
+    }
     const badgeText = type === 'badge' ? getText('adjacentText').trim() : '';
     if (type === 'badge') {
       rendered = badgeText
