@@ -1,4 +1,4 @@
-import { componentLabels, normalizeOptions, popupTypes } from './componentOptions.ts';
+import { componentLabels, nameExample, normalizeOptions, popupTypes } from './componentOptions.ts';
 import type { Block, Item, Option, Setting } from './componentOptions.ts';
 import styles from './Composer.module.scss';
 
@@ -137,6 +137,20 @@ export function ComposerOption({
 }) {
   const { name, label, kind, choices, items: listName } = option;
   const value = block.settings[name];
+  if (name === 'accessibleName') {
+    const example = nameExample(block);
+    return (
+      <label>
+        <span>{label}</span>
+        <input
+          value={String(value)}
+          placeholder={example}
+          onChange={(event) => onChange(event.target.value)}
+        />
+        <small>비워 두면 예시로 ‘{example}’을 사용합니다. 실제 기능에 맞게 적어 주세요.</small>
+      </label>
+    );
+  }
   if (kind === 'multiline')
     return (
       <label>

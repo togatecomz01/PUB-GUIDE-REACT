@@ -1,5 +1,5 @@
 import { iconNames, iconSizes } from '../../../components/common/Icon/Icon.tsx';
-import { exampleDomains } from '../../mobile/fields/fieldExamples.ts';
+import { exampleDomains, inputKinds } from '../../mobile/fields/fieldExamples.ts';
 import { componentItems } from '../../catalog/catalogData.ts';
 
 export type Item = {
@@ -69,9 +69,10 @@ const checked = toggle('defaultChecked', '처음부터 선택');
 const iconNamesWithDefault = ['', ...iconNames];
 const buttonType = select('type', '버튼 유형', 'button', ['button', 'submit', 'reset']);
 const buttonOptions = [text('children', '버튼 문구', '확인'), disabled, buttonType, target()];
+const accessibleName = text('accessibleName', '레이블이 없을 때 읽을 이름');
 const fieldOptions = [
   label('입력 항목'),
-  text('accessibleName', '레이블이 없을 때 읽을 이름'),
+  accessibleName,
   text('placeholder', '입력 힌트', '내용을 입력하세요'),
   text('helperText', '안내문구'),
   status,
@@ -82,6 +83,7 @@ const fieldOptions = [
 const textOptions = [text('defaultValue', '초기 입력값'), toggle('readOnly', '읽기 전용')];
 const choiceOptions = [
   label('선택 항목'),
+  accessibleName,
   select('size', '크기', 's', ['s', 'm']),
   checked,
   disabled,
@@ -391,8 +393,35 @@ export function makeBlock(id: number, type: ComponentId, options: Block['setting
   return { id, type, settings: { ...defaults, ...options } };
 }
 
+/* 레이블과 읽을 이름을 모두 비웠을 때 사용할 가이드 예시 */
+export function nameExample({ type, settings }: Block) {
+  switch (type) {
+    case 'textfield':
+      if (settings.kind === 'basic') {
+        if (settings.inputType === 'email') return '이메일';
+        if (settings.inputType === 'tel') return '전화번호';
+        if (settings.inputType === 'password') return '비밀번호';
+        if (settings.inputType === 'url') return '웹 주소';
+      }
+      return inputKinds.find((item) => item.kind === settings.kind)?.label ?? '이름';
+    case 'searchfield':
+      return '검색어';
+    case 'selectfield':
+      return '문의 유형';
+    case 'checkbox':
+      return '이용약관 동의';
+    case 'radio':
+      return '문자로 받기';
+    case 'switch':
+      return '입금 알림 받기';
+    default:
+      return '';
+  }
+}
+
 export function visibleOptions(block: Block) {
-  return definitions[block.type].options.filter(({ when }) => {
+  return definitions[block.type].options.filter(({ name: optionName, when }) => {
+    if (optionName === 'accessibleName') return !String(block.settings.label).trim();
     if (!when) return true;
     const [name, expected] = when;
     const current =

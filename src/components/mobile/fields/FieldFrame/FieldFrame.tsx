@@ -43,9 +43,20 @@ export function getFieldIds(id: string, options: FieldName & FieldOptions): Fiel
     id,
     describedBy,
     invalid: status === 'error' ? true : undefined,
-    accessibleName: options['aria-label'] ?? label ?? '',
-    labelledBy: options['aria-labelledby'],
+    accessibleName: options['aria-label']?.trim() || label?.trim() || '',
+    labelledBy: options['aria-labelledby']?.trim() || undefined,
   };
+}
+
+/* 외부 레이블 뒤에 각 입력칸이나 버튼의 이름을 이어서 읽도록 연결 */
+export function getPartLabel(ids: FieldIds, part: string, name: string) {
+  const id = part === 'input' ? ids.id : ids.id + '-' + part;
+
+  // 자신의 ID를 마지막에 넣으면 외부 문구 다음에 자신의 aria-label을 읽습니다.
+  if (ids.labelledBy) {
+    return { id, 'aria-labelledby': cx(ids.labelledBy, id), 'aria-label': name };
+  }
+  return { id, 'aria-label': cx(ids.accessibleName, name) };
 }
 
 /* 입력창에 레이블과 안내문구 배치 */

@@ -87,10 +87,11 @@ export default function FieldUsageGuide({ search = false }: { search?: boolean }
         <summary>레이블·안내문구 각각 빼기 — 4가지 작성 예시</summary>
         <p className={ui.muted}>
           label은 위쪽 레이블, helperText는 아래쪽 안내문구입니다. 필요 없는 속성을 작성하지 않으면
-          해당 태그와 여백도 없어집니다. 레이블을 빼면 aria-label로 입력 목적을 알려주세요.
+          해당 태그와 여백도 없어집니다. 레이블을 빼면 aria-label로 입력 목적을 알려주세요. 화면에
+          제목이 이미 있다면 aria-labelledby에 제목의 id를 넣어도 됩니다.
           {search
-            ? ' 검색 필드도 동일한 방식입니다.'
-            : ' 모든 kind와 variant에 같은 방식으로 적용합니다.'}
+            ? ' 지우기와 검색 버튼도 제목을 함께 읽습니다.'
+            : ' 이메일처럼 여러 칸으로 나뉘면 제목 뒤에 아이디, 도메인 선택 등 각 칸의 역할을 함께 읽습니다.'}
         </p>
         <div className={ui.twoColumn}>
           {labelCombinations.map(({ title, label, help }) => (

@@ -1,5 +1,6 @@
 import {
   definitions,
+  nameExample,
   componentLabels,
   normalizeOptions,
   popupTypes,
@@ -189,11 +190,9 @@ export function buildScreen(blocks: Block[]): ScreenBlock[] {
       }
     }
 
-    if (type === 'textfield' || type === 'searchfield' || type === 'selectfield') {
-      if (!getText('label').trim()) {
-        delete props.label;
-        props['aria-label'] = getText('accessibleName').trim() || componentLabels[type];
-      }
+    if (usedOptions.some((option) => option.name === 'accessibleName')) {
+      delete props.label;
+      props['aria-label'] = getText('accessibleName').trim() || nameExample(block);
     }
     if (type === 'textfield') {
       if (settings.kind === 'basic' && settings.inputType !== 'text')
@@ -284,9 +283,6 @@ export function buildScreen(blocks: Block[]): ScreenBlock[] {
       }
     }
     if (type === 'radio' && !props.name) props.name = 'options';
-    if ((type === 'checkbox' || type === 'radio' || type === 'switch') && !props.label) {
-      props['aria-label'] = componentLabels[type];
-    }
     if (type === 'modal' || type === 'bottomsheet' || type === 'accordion')
       props.title ??= componentLabels[type];
     if (type === 'toast') props.message ??= componentLabels[type];

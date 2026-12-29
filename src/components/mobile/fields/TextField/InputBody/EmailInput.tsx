@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { getPartLabel } from '../../FieldFrame/FieldFrame.tsx';
 import type { ChangeEvent, ClipboardEvent } from 'react';
 import Icon from '../../../../common/Icon/Icon.tsx';
 import type { InputPartProps } from './inputParts.ts';
@@ -73,6 +74,7 @@ export default function EmailInput({
         </span>
         <input
           {...inputProps}
+          {...getPartLabel(ids, 'input', '아이디')}
           type="text"
           placeholder={placeholder}
           value={user}
@@ -88,8 +90,7 @@ export default function EmailInput({
           <input
             {...domainProps}
             className={styles.input}
-            id={`${ids.id}-domain`}
-            aria-label={`${ids.accessibleName} 도메인 직접 입력`}
+            {...getPartLabel(ids, 'domain', '도메인 직접 입력')}
             type="text"
             inputMode="email"
             placeholder="직접 입력"
@@ -103,8 +104,7 @@ export default function EmailInput({
           <>
             <select
               {...domainProps}
-              id={`${ids.id}-domain-list`}
-              aria-label={`${ids.accessibleName} 도메인 선택`}
+              {...getPartLabel(ids, 'domain-list', '도메인 선택')}
               data-empty={!domain || undefined}
               data-direct={isDirect || undefined}
               value={isDirect ? '@direct' : domain}

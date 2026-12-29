@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import type { ComponentPropsWithRef, ReactNode } from 'react';
-import FieldFrame, { getFieldIds } from '../FieldFrame/FieldFrame.tsx';
+import FieldFrame, { getFieldIds, getPartLabel } from '../FieldFrame/FieldFrame.tsx';
 import type { FieldName, FieldOptions } from '../FieldFrame/FieldFrame.tsx';
 import FormButton from '../../buttons/FormButton/FormButton.tsx';
 import Icon from '../../../common/Icon/Icon.tsx';
@@ -127,7 +127,7 @@ export default function TextField(props: TextFieldProps) {
             type="button"
             className={styles.clear}
             data-part="clear-button"
-            aria-label={`${ids.accessibleName} 지우기`}
+            {...getPartLabel(ids, 'clear', '지우기')}
             onMouseDown={(event) => event.preventDefault()}
             onClick={clearValue}
           >
@@ -146,6 +146,7 @@ export default function TextField(props: TextFieldProps) {
               </span>
             )}
             <FormButton
+              {...getPartLabel(ids, 'action', actionLabel?.trim() || '시간연장')}
               className={styles.action}
               disabled={disabled || input.readOnly}
               onClick={onAction}

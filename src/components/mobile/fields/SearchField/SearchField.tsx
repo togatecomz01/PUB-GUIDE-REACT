@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import type { ComponentPropsWithRef, KeyboardEvent } from 'react';
-import FieldFrame, { getFieldIds } from '../FieldFrame/FieldFrame.tsx';
+import FieldFrame, { getFieldIds, getPartLabel } from '../FieldFrame/FieldFrame.tsx';
 import type { FieldName, FieldOptions } from '../FieldFrame/FieldFrame.tsx';
 import Icon from '../../../common/Icon/Icon.tsx';
 import clearIcon from '../../../../assets/icons/fields/ico_input_clear_focus.svg';
@@ -114,7 +114,7 @@ export default function SearchField(props: SearchFieldProps) {
             className={styles.clear}
             data-part="clear-button"
             type="button"
-            aria-label={`${ids.accessibleName} 지우기`}
+            {...getPartLabel(ids, 'clear', '지우기')}
             onMouseDown={(event) => event.preventDefault()}
             onClick={clearValue}
           >
@@ -125,7 +125,7 @@ export default function SearchField(props: SearchFieldProps) {
           <button
             className={styles['search-button']}
             type="button"
-            aria-label={`${ids.accessibleName} 검색`}
+            {...getPartLabel(ids, 'search', '검색')}
             disabled={disabled}
             onClick={searchValue}
           >

@@ -1,3 +1,4 @@
+import { getPartLabel } from '../../FieldFrame/FieldFrame.tsx';
 import type { ChangeEvent } from 'react';
 import FormButton from '../../../buttons/FormButton/FormButton.tsx';
 import Icon from '../../../../common/Icon/Icon.tsx';
@@ -40,7 +41,9 @@ export default function PhoneInput({
     <>
       <span className={styles.prefix}>
         <select
-          aria-label={`${ids.accessibleName} 앞자리`}
+          {...getPartLabel(ids, 'prefix', '앞자리 선택')}
+          aria-describedby={ids.describedBy}
+          aria-invalid={ids.invalid}
           value={prefix}
           disabled={isActionDisabled}
           onChange={changePrefix}
@@ -55,6 +58,7 @@ export default function PhoneInput({
       </span>
       <input
         {...inputProps}
+        {...getPartLabel(ids, 'input', '나머지 번호')}
         type="tel"
         inputMode="numeric"
         placeholder={inputProps.placeholder ?? "'-' 없이 입력"}
@@ -62,7 +66,12 @@ export default function PhoneInput({
         value={number}
         onChange={changeNumber}
       />
-      <FormButton className={styles.action} disabled={isActionDisabled} onClick={onAction}>
+      <FormButton
+        {...getPartLabel(ids, 'action', actionLabel?.trim() || '요청')}
+        className={styles.action}
+        disabled={isActionDisabled}
+        onClick={onAction}
+      >
         {actionLabel ?? '요청'}
       </FormButton>
     </>

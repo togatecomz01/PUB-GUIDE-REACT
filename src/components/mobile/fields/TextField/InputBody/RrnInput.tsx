@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { getPartLabel } from '../../FieldFrame/FieldFrame.tsx';
 import type { ChangeEvent } from 'react';
 import { digits } from './inputParts.ts';
 import type { InputPartProps } from './inputParts.ts';
@@ -41,6 +42,7 @@ export default function RrnInput({ ids, inputProps, value, onValueChange }: Inpu
     <>
       <input
         {...inputProps}
+        {...getPartLabel(ids, 'input', '앞 6자리')}
         type="text"
         inputMode="numeric"
         autoComplete="off"
@@ -60,8 +62,7 @@ export default function RrnInput({ ids, inputProps, value, onValueChange }: Inpu
         )}
         <input
           className={styles['first-digit']}
-          id={`${ids.id}-first`}
-          aria-label={`${ids.accessibleName} 뒷자리 첫 숫자`}
+          {...getPartLabel(ids, 'first', '뒷자리 첫 숫자')}
           aria-describedby={ids.describedBy}
           aria-invalid={ids.invalid}
           type="text"
@@ -77,8 +78,7 @@ export default function RrnInput({ ids, inputProps, value, onValueChange }: Inpu
         <input
           ref={secretRef}
           className={styles.secret}
-          id={`${ids.id}-secret`}
-          aria-label={`${ids.accessibleName} 뒷자리 나머지 6자리`}
+          {...getPartLabel(ids, 'secret', '뒷자리 나머지 6자리')}
           aria-describedby={ids.describedBy}
           aria-invalid={ids.invalid}
           type="password"
