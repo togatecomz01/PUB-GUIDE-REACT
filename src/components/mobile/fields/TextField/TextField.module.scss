@@ -16,14 +16,16 @@
 
   &:focus-within {
     border-color: $border-focus;
-
-    .clear {
-      display: inline-flex;
-    }
   }
 
   &[data-status='error'] {
     border-color: $border-error;
+
+    // 오류 테두리를 유지하고 초점은 바깥 선으로 표시합니다.
+    &:focus-within {
+      outline: 2px solid $border-focus;
+      outline-offset: 2px;
+    }
   }
 
   &[data-disabled] {
@@ -236,7 +238,6 @@
   flex-shrink: 0;
   align-items: center;
   gap: 8px;
-  order: 2;
 }
 
 .timer {
@@ -247,7 +248,7 @@
 }
 
 .clear {
-  display: none;
+  display: inline-flex;
   flex: 0 0 $icon-24;
   align-items: center;
   justify-content: center;

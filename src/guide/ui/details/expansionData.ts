@@ -430,7 +430,7 @@ export const expansionPages = [
         'status / disabled',
         'default | error | success / boolean',
         'default / false',
-        'error는 오류 표시. success에 별도 성공 아이콘이나 스타일은 없음',
+        'error 상태에서 초점을 두면 빨간 테두리 바깥에 파란 선이 표시됩니다. success에는 별도 표시가 없습니다.',
       ),
       prop('name / required / ref', '기본 select 속성', '생략', '폼 연동과 HTMLSelectElement ref'),
     ],

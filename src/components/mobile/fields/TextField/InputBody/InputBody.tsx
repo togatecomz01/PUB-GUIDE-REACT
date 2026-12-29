@@ -1,5 +1,4 @@
 import type { ChangeEvent } from 'react';
-import FormButton from '../../../buttons/FormButton/FormButton.tsx';
 import EmailInput from './EmailInput.tsx';
 import RrnInput from './RrnInput.tsx';
 import PhoneInput from './PhoneInput.tsx';
@@ -13,7 +12,6 @@ type InputBodyProps = InputPartProps & {
   emailDomains: string[];
   phonePrefixes: string[];
   unit: string;
-  remainingTime?: string;
   actionLabel?: string;
   onAction?: () => void;
 };
@@ -27,11 +25,9 @@ export default function InputBody({
   emailDomains,
   phonePrefixes,
   unit,
-  remainingTime,
   actionLabel,
   onAction,
 }: InputBodyProps) {
-  const isActionDisabled = inputProps.disabled || inputProps.readOnly;
   const common = {
     ...inputProps,
     id: ids.id,
@@ -98,18 +94,6 @@ export default function InputBody({
         onChange={changeValue}
       />
       {isPrice && <span className={styles.unit}>{unit}</span>}
-      {isCode && (
-        <span className={styles['code-actions']}>
-          {remainingTime && (
-            <span className={styles.timer} aria-label={`남은 시간 ${remainingTime}`}>
-              {remainingTime}
-            </span>
-          )}
-          <FormButton className={styles.action} disabled={isActionDisabled} onClick={onAction}>
-            {actionLabel ?? '시간연장'}
-          </FormButton>
-        </span>
-      )}
     </>
   );
 }

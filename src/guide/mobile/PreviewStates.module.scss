@@ -29,10 +29,6 @@
 .fieldLine {
   > [data-part='field-control'] {
     border: 1px solid $border-focus;
-
-    > [data-part='clear-button'] {
-      display: flex;
-    }
   }
 }
 

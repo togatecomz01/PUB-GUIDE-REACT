@@ -2,6 +2,7 @@ import { useId } from 'react';
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 import FieldFrame, { getFieldIds } from '../FieldFrame/FieldFrame.tsx';
 import type { FieldName, FieldOptions } from '../FieldFrame/FieldFrame.tsx';
+import FormButton from '../../buttons/FormButton/FormButton.tsx';
 import Icon from '../../../common/Icon/Icon.tsx';
 import { cx } from '../../../../utils/cx.ts';
 import { useValue } from '../../../../hooks/useValue.ts';
@@ -118,7 +119,6 @@ export default function TextField(props: TextFieldProps) {
           emailDomains={emailDomains}
           phonePrefixes={phonePrefixes}
           unit={unit}
-          remainingTime={remainingTime}
           actionLabel={actionLabel}
           onAction={onAction}
         />
@@ -138,6 +138,22 @@ export default function TextField(props: TextFieldProps) {
           <Icon className={styles.success} name="check" size={24} label="확인 완료" />
         )}
         {endAdornment}
+        {kind === 'code' && (
+          <span className={styles['code-actions']}>
+            {remainingTime && (
+              <span className={styles.timer} aria-label={`남은 시간 ${remainingTime}`}>
+                {remainingTime}
+              </span>
+            )}
+            <FormButton
+              className={styles.action}
+              disabled={disabled || input.readOnly}
+              onClick={onAction}
+            >
+              {actionLabel ?? '시간연장'}
+            </FormButton>
+          </span>
+        )}
       </div>
     </FieldFrame>
   );
